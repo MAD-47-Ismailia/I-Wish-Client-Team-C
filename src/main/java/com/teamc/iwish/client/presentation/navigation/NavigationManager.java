@@ -34,7 +34,7 @@ public class NavigationManager implements Navigator {
             
             loader.setControllerFactory(controllerClass -> {
                 if (controllerClass == LoginScreenController.class) {
-                    return new LoginScreenController(authRepository);
+                    return new LoginScreenController(authRepository,this);
                 }
 
                 try {
@@ -48,9 +48,10 @@ public class NavigationManager implements Navigator {
             Parent root = loader.load();
             scene.setRoot(root);
             
-        } catch (IOException e) {
-            System.out.println("Failed to navigate to: " + screen);
-        }
+        }  catch (IOException e) {
+                 e.printStackTrace();
+}
+        
     }
     
 }

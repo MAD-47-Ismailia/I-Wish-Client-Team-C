@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
  */
-package com.teamc.iwish.client;
+package com.teamc.iwish.client.presentation.controller;
 
 import com.teamc.iwish.client.data.remote.AuthRepositoryImpl;
 import com.teamc.iwish.client.domain.repository.AuthRepository;
@@ -20,7 +20,7 @@ import javafx.scene.control.TextField;
  *
  * @author DAR_MR
  */
-public class PrimaryController implements Initializable {
+public class SignupScreenController implements Initializable {
 
     private SignupUseCase signupUseCase;
     @FXML
@@ -38,14 +38,14 @@ public class PrimaryController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
           AuthRepository authRepo =new AuthRepositoryImpl();
-          signupUseCase =new SignupUseCase(authRepo);
+         
        
     }  
     
 
     @FXML
     private void onCreateAccountClicked(ActionEvent event) {
-        SignupUseCase signupUseCase=new SignupUseCase(authRepo);
+       // SignupUseCase signupUseCase=new SignupUseCase(authRepo);
     }
     
 }

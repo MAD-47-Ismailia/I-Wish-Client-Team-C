@@ -4,5 +4,8 @@ module com.teamc.iwish.client {
     requires java.base;
 
     opens com.teamc.iwish.client to javafx.fxml;
+    opens com.teamc.iwish.client.presentation.controller to javafx.fxml;
+    
     exports com.teamc.iwish.client;
+    exports com.teamc.iwish.client.presentation.controller;
 }

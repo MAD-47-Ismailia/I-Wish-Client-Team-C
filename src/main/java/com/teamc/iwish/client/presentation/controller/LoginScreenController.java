@@ -1,0 +1,62 @@
+    /*
+     * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+     * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
+     */
+    package com.teamc.iwish.client.presentation.controller;
+
+    import com.teamc.iwish.client.domain.repository.AuthRepository;
+    import java.net.URL;
+    import java.util.ResourceBundle;
+    import javafx.event.ActionEvent;
+    import javafx.fxml.FXML;
+    import javafx.fxml.Initializable;
+    import javafx.scene.control.Button;
+    import javafx.scene.control.TextField;
+
+    /**
+     * FXML Controller class
+     *
+     * @author youssefmohamed
+     */
+    public class LoginScreenController implements Initializable {
+
+        @FXML
+        private TextField emailTextField;
+        @FXML
+        private TextField passwordTextField;
+        @FXML
+        private Button loginButton;
+        @FXML
+        private Button signUpButton;
+
+        private AuthRepository authRepo;
+
+        /**
+         * Initializes the controller class.
+         */
+        public LoginScreenController(AuthRepository authRepository) {
+            this.authRepo = authRepository;
+        }
+
+        @Override
+        public void initialize(URL url, ResourceBundle rb) {
+            // TODO
+        }    
+
+        @FXML
+        private void onLoginButtonClicked(ActionEvent event) {
+            authRepo.login(getEmailField(), getPasswordField());
+        }
+
+        @FXML
+        private void onNavigateToSignupButtonClicked(ActionEvent event) {
+        }
+
+        private String getEmailField() {
+            return emailTextField.getText();
+        }
+
+        private String getPasswordField() {
+            return passwordTextField.getText();
+        }
+    }

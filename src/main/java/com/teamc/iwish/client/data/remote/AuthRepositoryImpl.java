@@ -4,10 +4,28 @@
  */
 package com.teamc.iwish.client.data.remote;
 
+import com.teamc.iwish.client.domain.repository.AuthRepository;
+
+
 /**
  *
- * @author DAR_MR
+ * @author youssefmohamed
  */
-public class AuthRepositoryImpl {
-    
+public class AuthRepositoryImpl implements AuthRepository {
+
+    @Override
+    public void login(String email, String password) {
+        
+    }
+
+    @Override
+    public void signup(String name, String username, String email, String password) {
+        
+    }
+
+    @Override
+    public void logout() {
+        
+    }
+
 }

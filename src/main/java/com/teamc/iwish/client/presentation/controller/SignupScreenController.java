@@ -14,6 +14,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Alert;
 
 /**
  * FXML Controller class
@@ -37,15 +38,34 @@ public class SignupScreenController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-          AuthRepository authRepo =new AuthRepositoryImpl();
-         
+         //dependecy inversion which means usecase do not depend in any impl it just depend om the contract(authRepo)
+         AuthRepository  authRepo=new AuthRepositoryImpl();    
+         signupUseCase =new SignupUseCase(authRepo);
        
     }  
     
 
     @FXML
     private void onCreateAccountClicked(ActionEvent event) {
-       // SignupUseCase signupUseCase=new SignupUseCase(authRepo);
+        String fullName = fullNameField.getText();
+        String userName = usernameField.getText();
+       String email = emailField.getText();
+       String password = passwordField.getText();
+       boolean isValid= signupUseCase.execute(fullName, userName, email, password);
+       
+       if(isValid) {
+       Alert myAlert1=new Alert(Alert.AlertType.INFORMATION);
+       myAlert1.setTitle("Signup Successful");
+       myAlert1.setContentText("Your data passed validation successfully.");
+       myAlert1.showAndWait();
+       
+       }
+       else{
+        Alert myAlert2=new Alert(Alert.AlertType.INFORMATION);
+       myAlert2.setTitle("Signup Failed");
+       myAlert2.setContentText("Invalid data,Please check your entered data");
+       myAlert2.showAndWait();
+       }
     }
     
 }

@@ -28,4 +28,14 @@ public class AuthRepositoryImpl implements AuthRepository {
         
     }
 
+    @Override
+    public boolean isEmailTaken(String email) {
+       return true;
+    }
+
+    @Override
+    public boolean isUsernameTaken(String username) {
+       return true;
+    }
+
 }

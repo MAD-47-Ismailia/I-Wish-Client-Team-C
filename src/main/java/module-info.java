@@ -5,7 +5,8 @@ module com.teamc.iwish.client {
 
     opens com.teamc.iwish.client to javafx.fxml;
     opens com.teamc.iwish.client.presentation.controller to javafx.fxml;
-    
+    opens com.teamc.iwish.client.presentation.controller.wishlist to javafx.fxml;
+
     exports com.teamc.iwish.client;
     exports com.teamc.iwish.client.presentation.controller;
 }

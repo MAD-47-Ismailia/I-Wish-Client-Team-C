@@ -6,6 +6,7 @@ package com.teamc.iwish.client.presentation.navigation;
 
 import com.teamc.iwish.client.domain.repository.AuthRepository;
 import com.teamc.iwish.client.presentation.controller.LoginScreenController;
+import com.teamc.iwish.client.presentation.controller.wishlist.MainController;
 import java.io.IOException;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -19,39 +20,39 @@ public class NavigationManager implements Navigator {
 
     private final Scene scene;
     private final AuthRepository authRepository;
-    
+
     public NavigationManager(Scene scene, AuthRepository authRepository) {
         this.scene = scene;
         this.authRepository = authRepository;
     }
-    
+
     @Override
     public void navigateTo(String screen) {
         try {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/com/teamc/iwish/client/" + screen + ".fxml")
             );
-            
-            loader.setControllerFactory(controllerClass -> {
+
+               loader.setControllerFactory(controllerClass -> {
                 if (controllerClass == LoginScreenController.class) {
-                    return new LoginScreenController(authRepository,this);
+                    return new LoginScreenController(authRepository, this);
+                }
+                if (controllerClass == MainController.class) {
+                      return new MainController(this);
                 }
 
                 try {
                     return controllerClass.getDeclaredConstructor().newInstance();
-                } catch (Exception e) {
+                           } catch (Exception e) {
                     throw new RuntimeException("Failed to create controller: " + controllerClass.getName(), e);
-                }
-            
-            });
-            
+                }    
+                      });
+
             Parent root = loader.load();
             scene.setRoot(root);
-            
-        }  catch (IOException e) {
-                 e.printStackTrace();
-}
-        
+
+              } catch (IOException e) {
+              e.printStackTrace();
+        }
     }
-    
 }

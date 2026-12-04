@@ -1,0 +1,31 @@
+.root {
+    -fx-color-primary: #F0789C;
+    -fx-color-primary-hover: #D7557A;
+    -fx-color-primary-soft: #FFEAF1;
+    
+    -fx-color-secondary: #FFB800;
+    -fx-color-secondary-soft: #FFF4CC;
+    
+    -fx-color-accent: #FF3B6B;
+    -fx-color-accent-soft: #FFE4EC;
+    
+    -fx-color-background: #FFF9FA;
+    
+    -fx-color-surface-muted: #FFF2F6;
+    -fx-color-card: #FFFFFF;
+    -fx-color-rail: #261714;
+    -fx-color-rail-hover: #3B2520;
+    
+    -fx-color-ink: #2B1B17;
+    -fx-color-ink-muted: #7A5C52;
+    -fx-color-border: #F7DDE6;
+    
+    -fx-color-danger: #D92D20;
+    -fx-color-danger-soft: #FEE4E2;
+    
+    -fx-color-success: #D97706;
+    -fx-color-success-soft: #FEF3C7;
+    
+    -fx-background-color: -fx-color-background;
+    -fx-font-family: "Nunito";
+}

@@ -119,3 +119,39 @@
     -fx-border-color: -color-primary;
     -fx-border-width: 1.5px;
 }
+
+.label {
+    -fx-text-fill: -color-ink;
+    -fx-font-family: -font-body;
+}
+
+.sidebar {
+    -fx-background-color: -color-rail;
+}
+
+.sidebar-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-background-radius: 12px;
+    -fx-cursor: hand;
+}
+
+.sidebar-button:hover {
+    -fx-background-color: -color-rail-hover;
+}
+
+.text-danger {
+    -fx-text-fill: -color-danger;
+}
+
+.text-success {
+    -fx-text-fill: -color-success;
+}
+
+.bg-danger {
+    -fx-background-color: -color-danger-soft;
+}
+
+.bg-success {
+    -fx-background-color: -color-success-soft;
+}

@@ -1,6 +1,7 @@
 module com.teamc.iwish.client {
     requires javafx.controls;
     requires javafx.fxml;
+    requires java.net.http;
     requires java.base;
 
     opens com.teamc.iwish.client to javafx.fxml;

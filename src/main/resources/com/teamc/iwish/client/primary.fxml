@@ -1,18 +1,75 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Button?>
-<?import javafx.geometry.Insets?>
 
-<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.teamc.iwish.client.PrimaryController">
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<StackPane xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.teamc.iwish.client.presentation.controller.SignupScreenController">
    <children>
-      <Label text="Primary View" />
-      <Button fx:id="primaryButton" text="Switch to Secondary View" onAction="#switchToSecondary"/>
+      <VBox prefHeight="200.0" prefWidth="100.0">
+         <children>
+            <Label alignment="TOP_CENTER" lineSpacing="6.0" nodeOrientation="LEFT_TO_RIGHT" prefHeight="30.0" prefWidth="514.0" text="Join the Gift Squad">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Label>
+            <Label text="Pick your vibe, create your profile, and start wishing." />
+            <HBox prefHeight="100.0" prefWidth="200.0">
+               <children>
+                  <Button mnemonicParsing="false" text="emoje" />
+                  <Button mnemonicParsing="false" text="emoje" />
+                  <Button alignment="CENTER" mnemonicParsing="false" text="emoje" />
+                  <Button alignment="CENTER" mnemonicParsing="false" prefHeight="26.0" prefWidth="144.0" text="Upload from Gallery">
+                     <HBox.margin>
+                        <Insets left="250.0" right="20.0" />
+                     </HBox.margin>
+                  </Button>
+               </children>
+            </HBox>
+            <HBox>
+               <children>
+                  <VBox>
+                     <children>
+                        <Label text="full name" />
+                        <TextField fx:id="fullNameField">
+                           <VBox.margin>
+                              <Insets />
+                           </VBox.margin>
+                        </TextField>
+                     </children>
+                  </VBox>
+                  <VBox>
+                     <children>
+                        <Label text="user name">
+                           <VBox.margin>
+                              <Insets left="180.0" />
+                           </VBox.margin>
+                        </Label>
+                        <TextField fx:id="usernameField">
+                           <VBox.margin>
+                              <Insets left="180.0" />
+                           </VBox.margin>
+                        </TextField>
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <Label text="email" />
+            <TextField fx:id="emailField" prefHeight="30.0" prefWidth="386.0" />
+            <Label text="password" />
+            <PasswordField fx:id="passwordField" prefHeight="26.0" prefWidth="334.0" />
+            <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#onCreateAccountClicked" text="Create My Wishlist Accounton" />
+            <Label alignment="CENTER" prefHeight="30.0" prefWidth="221.0" text="Already have an account? Sign Inbel" />
+         </children>
+      </VBox>
    </children>
-   <padding>
-      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-   </padding>
-   <Button text="Test server" onAction="#onTest" />
-   <Label fx:id="resultLabel" text="..." />
-</VBox>
+</StackPane>
+
+

@@ -5,6 +5,9 @@
     package com.teamc.iwish.client.presentation.controller;
 
     import com.teamc.iwish.client.domain.repository.AuthRepository;
+import com.teamc.iwish.client.presentation.navigation.NavigationManager;
+import com.teamc.iwish.client.presentation.navigation.NavigationRoutes;
+import com.teamc.iwish.client.presentation.navigation.Navigator;
     import java.net.URL;
     import java.util.ResourceBundle;
     import javafx.event.ActionEvent;
@@ -30,12 +33,15 @@
         private Button signUpButton;
 
         private AuthRepository authRepo;
+        private Navigator navigator;
 
         /**
          * Initializes the controller class.
          */
-        public LoginScreenController(AuthRepository authRepository) {
+        public LoginScreenController(AuthRepository authRepository,Navigator navigator) {
             this.authRepo = authRepository;
+            this.navigator=navigator;
+            
         }
 
         @Override
@@ -50,6 +56,8 @@
 
         @FXML
         private void onNavigateToSignupButtonClicked(ActionEvent event) {
+          
+            navigator.navigateTo(NavigationRoutes.Signup);
         }
 
         private String getEmailField() {

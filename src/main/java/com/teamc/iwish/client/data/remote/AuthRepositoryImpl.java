@@ -38,4 +38,9 @@ public class AuthRepositoryImpl implements AuthRepository {
        return true;
     }
 
+    @Override
+    public void addProductToUserProductTable(int userId, int productId) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
 }

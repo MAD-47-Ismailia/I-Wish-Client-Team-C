@@ -38,7 +38,7 @@ public class NavigationManager implements Navigator {
                     return new LoginScreenController(authRepository, this);
                 }
                 if (controllerClass == MainController.class) {
-                      return new MainController(this);
+                   return new MainController(this, authRepository);
                 }
 
                 try {

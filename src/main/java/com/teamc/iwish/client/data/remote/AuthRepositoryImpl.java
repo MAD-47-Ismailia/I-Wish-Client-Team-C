@@ -15,32 +15,31 @@ public class AuthRepositoryImpl implements AuthRepository {
 
     @Override
     public void login(String email, String password) {
-        
+
     }
 
     @Override
     public void signup(String name, String username, String email, String password) {
-        
+
     }
 
     @Override
     public void logout() {
-        
+
     }
 
     @Override
     public boolean isEmailTaken(String email) {
-       return true;
+        return true;
     }
 
     @Override
     public boolean isUsernameTaken(String username) {
-       return true;
+        return true;
     }
 
     @Override
     public void addProductToUserProductTable(int userId, int productId) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
 
+    }
 }

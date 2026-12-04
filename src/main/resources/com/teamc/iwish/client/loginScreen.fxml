@@ -8,25 +8,28 @@
 <?import javafx.scene.layout.VBox?>
 
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.teamc.iwish.client.presentation.controller.LoginScreenController">
+<VBox 
+    stylesheets="@styles.css"
+    maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.teamc.iwish.client.presentation.controller.LoginScreenController">
    <children>
       <HBox prefHeight="100.0" prefWidth="200.0">
          <children>
             <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" />
-            <Label text="i-Wish" />
+            <Label text="i-Wish" styleClass="lable" />
          </children>
       </HBox>
-      <Label text="Welcome Back, Gift Hero!" />
-      <Label text="Sign in to check your friends' wishes and spark some joy." />
-      <Label text="Email or Username" />
-      <TextField fx:id="emailTextField" />
-      <Label layoutX="10.0" layoutY="61.0" text="Password" />
-      <TextField fx:id="passwordTextField" />
-      <Button fx:id="loginButton" mnemonicParsing="false" onAction="#onLoginButtonClicked" text="Sign In &amp; Spread Joy" />
-      <HBox prefHeight="100.0" prefWidth="200.0">
+      <Label text="Welcome Back, Gift Hero!" styleClass="heading" />
+      <Label text="Sign in to check your friends' wishes and spark some joy." styleClass="body-text"/>
+      <Label text="Email or Username" styleClass="label"/>
+      <TextField fx:id="emailTextField" styleClass="text-field"/>
+      <Label layoutX="10.0" layoutY="61.0" text="Password" styleClass="label"/>
+      <TextField fx:id="passwordTextField" styleClass="text-field"/>
+      <Button fx:id="loginButton" mnemonicParsing="false" styleClass="btn-primary" prefHeight="48.0"
+            maxWidth="Infinity" onAction="#onLoginButtonClicked" text="Sign In &amp; Spread Joy" />
+      <HBox prefHeight="100.0" prefWidth="200.0" alignment="CENTER" >
          <children>
-            <Label text="New to i-Wish?" />
-            <Button fx:id="signUpButton" onAction="#onNavigateToSignupButtonClicked" text="Create an Account" />
+            <Label text="New to i-Wish?" styleClass="label"/>
+            <Button fx:id="signUpButton" onAction="#onNavigateToSignupButtonClicked" styleClass="text-button" text="Create an Account" />
          </children>
       </HBox>
    </children>

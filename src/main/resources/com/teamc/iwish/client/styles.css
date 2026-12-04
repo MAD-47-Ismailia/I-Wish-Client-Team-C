@@ -27,7 +27,11 @@
     -fx-color-success-soft: #FEF3C7;
     
     -fx-background-color: -fx-color-background;
-    -fx-font-family: "Nunito";
+    
+    -font-heading: "Fredoka";
+    -font-body: "Nunito";
+    
+    -fx-font-family: -font-body;
 }
 
 .btn-primary {
@@ -66,4 +70,18 @@
 
 .btn-secondary:hover {
     -fx-background-color: -color-secondary-soft;
+}
+
+.heading {
+    -fx-font-family: -font-heading;
+    -fx-text-fill: -color-ink;
+}
+
+.body-text {
+    -fx-font-family: -font-body;
+    -fx-text-fill: -color-ink;
+}
+
+.muted-text {
+    -fx-text-fill: -color-ink-muted;
 }

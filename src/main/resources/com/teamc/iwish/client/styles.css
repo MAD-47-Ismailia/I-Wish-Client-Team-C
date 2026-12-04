@@ -1,0 +1,187 @@
+.root {
+    -fx-color-primary: #F0789C;
+    -fx-color-primary-hover: #D7557A;
+    -fx-color-primary-soft: #FFEAF1;
+
+    -fx-color-secondary: #FFB800;
+    -fx-color-secondary-soft: #FFF4CC;
+
+    -fx-color-accent: #FF3B6B;
+    -fx-color-accent-soft: #FFE4EC;
+
+    -fx-color-background: #FFF9FA;
+    -fx-color-surface-muted: #FFF2F6;
+    -fx-color-card: #FFFFFF;
+    -fx-color-rail: #261714;
+    -fx-color-rail-hover: #3B2520;
+
+    -fx-color-ink: #2B1B17;
+    -fx-color-ink-muted: #7A5C52;
+    -fx-color-border: #F7DDE6;
+
+    -fx-color-danger: #D92D20;
+    -fx-color-danger-soft: #FEE4E2;
+
+    -fx-color-success: #D97706;
+    -fx-color-success-soft: #FEF3C7;
+
+    -fx-background-color: -fx-color-background;
+    -fx-font-family: "Nunito";
+    -fx-font-size: 14px;
+}
+
+.label {
+    -fx-font-family: "Nunito";
+    -fx-font-size: 14px;
+    -fx-text-fill: -fx-color-ink;
+}
+
+.heading {
+    -fx-font-family: "Fredoka";
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-color-ink;
+}
+
+.subheading {
+    -fx-font-family: "Fredoka";
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-color-ink;
+}
+
+.body-text {
+    -fx-font-family: "Nunito";
+    -fx-font-size: 14px;
+    -fx-font-weight: normal;
+    -fx-text-fill: -fx-color-ink-muted;
+}
+
+.muted-text {
+    -fx-font-family: "Nunito";
+    -fx-font-size: 12px;
+    -fx-text-fill: -fx-color-ink-muted;
+}
+
+.form-label {
+    -fx-font-family: "Nunito";
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-color-ink;
+}
+
+.brand-wordmark {
+    -fx-font-family: "Fredoka";
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-color-primary;
+}
+
+.btn-primary {
+    -fx-background-color: -fx-color-primary;
+    -fx-text-fill: white;
+    -fx-background-radius: 12px;
+    -fx-padding: 10px 20px;
+    -fx-font-family: "Nunito";
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(240, 120, 156, 0.28), 12, 0, 0, 4);
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: -fx-color-primary-hover;
+}
+
+.btn-primary:pressed {
+    -fx-background-color: -fx-color-accent;
+}
+
+.btn-secondary {
+    -fx-background-color: -fx-color-secondary;
+    -fx-text-fill: -fx-color-ink;
+    -fx-background-radius: 12px;
+    -fx-padding: 10px 20px;
+    -fx-cursor: hand;
+}
+
+.text-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-color-primary;
+    -fx-font-family: "Nunito";
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 3px;
+    -fx-cursor: hand;
+}
+
+.text-button:hover {
+    -fx-text-fill: -fx-color-primary-hover;
+    -fx-underline: true;
+}
+
+.card {
+    -fx-background-color: -fx-color-card;
+    -fx-background-radius: 16px;
+    -fx-border-color: -fx-color-border;
+    -fx-border-radius: 16px;
+    -fx-effect: dropshadow(gaussian, rgba(43, 27, 23, 0.06), 16, 0, 0, 4);
+    -fx-padding: 16px;
+}
+
+.card:hover {
+    -fx-effect: dropshadow(gaussian, rgba(240, 120, 156, 0.18), 26, 0, 0, 10);
+}
+
+.text-field, .text-area, .combo-box, .password-field {
+    -fx-background-color: -fx-color-card;
+    -fx-text-fill: -fx-color-ink;
+    -fx-font-family: "Nunito";
+    -fx-font-size: 14px;
+    -fx-border-color: -fx-color-border;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.text-field:focused, .text-area:focused, .combo-box:focused, .password-field:focused {
+    -fx-border-color: -fx-color-primary;
+    -fx-border-width: 1.5px;
+}
+
+.sidebar {
+    -fx-background-color: -fx-color-rail;
+}
+
+.sidebar-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-background-radius: 12px;
+    -fx-font-family: "Nunito";
+    -fx-cursor: hand;
+}
+
+.sidebar-button:hover {
+    -fx-background-color: -fx-color-rail-hover;
+}
+
+.text-danger {
+    -fx-text-fill: -fx-color-danger;
+}
+
+.text-success {
+    -fx-text-fill: -fx-color-success;
+}
+
+.bg-danger {
+    -fx-background-color: -fx-color-danger-soft;
+}
+
+.bg-success {
+    -fx-background-color: -fx-color-success-soft;
+}
+
+.login-container {
+    -fx-padding: 30px;
+    -fx-spacing: 12px;
+    -fx-background-color: -fx-color-background;
+}

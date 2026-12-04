@@ -29,3 +29,41 @@
     -fx-background-color: -fx-color-background;
     -fx-font-family: "Nunito";
 }
+
+.btn-primary {
+    -fx-background-color: -color-primary;
+    -fx-text-fill: white;
+    -fx-background-radius: 12px;
+    -fx-padding: 10px 20px;
+    
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    
+    -fx-effect: dropshadow(
+        guassian,
+        rgba(240, 120, 156, 0.28),
+        12, 0, 0, 4
+        );
+    
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: -color-primary-hover;
+}
+
+.btn-primary:pressed {
+    -fx-background-color: -color-accent;
+}
+
+.btn-secondary {
+    -fx-background-color: -color-secondary;
+    -fx-text-fill: -color-ink;
+    -fx-background-radius: 12px;
+    -fx-padding: 10px 20px;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: -color-secondary-soft;
+}

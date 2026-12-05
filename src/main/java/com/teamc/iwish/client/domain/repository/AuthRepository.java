@@ -18,4 +18,5 @@ public interface AuthRepository {
     boolean isEmailTaken(String email);
 
     boolean isUsernameTaken(String username);
+    public void addProductToUserProductTable(int userId, int productId);
 }

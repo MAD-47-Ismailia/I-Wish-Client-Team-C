@@ -7,6 +7,8 @@ package com.teamc.iwish.client.presentation.controller;
 import com.teamc.iwish.client.data.remote.AuthRepositoryImpl;
 import com.teamc.iwish.client.domain.repository.AuthRepository;
 import com.teamc.iwish.client.domain.usecase.SignupUseCase;
+import com.teamc.iwish.client.presentation.navigation.NavigationRoutes;
+import com.teamc.iwish.client.presentation.navigation.Navigator;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
@@ -32,10 +34,14 @@ public class SignupScreenController implements Initializable {
     private TextField emailField;
     @FXML
     private PasswordField passwordField;
+    private Navigator navigator;
+    private AuthRepository authRepo;
 
-    /**
-     * Initializes the controller class.
-     */
+  public SignupScreenController(AuthRepository authRepository, Navigator navigator) {
+    this.navigator=navigator;
+    this.authRepo=authRepository;
+    
+}
     @Override
     public void initialize(URL url, ResourceBundle rb) {
          //dependecy inversion which means usecase do not depend in any impl it just depend om the contract(authRepo)
@@ -43,7 +49,11 @@ public class SignupScreenController implements Initializable {
          signupUseCase =new SignupUseCase(authRepo);
        
     }  
-    
+    @FXML
+    private void onNavigateToLoginButtonClicked(ActionEvent event) {
+        navigator.navigateTo(NavigationRoutes.login);
+      
+    }
 
     @FXML
     private void onCreateAccountClicked(ActionEvent event) {

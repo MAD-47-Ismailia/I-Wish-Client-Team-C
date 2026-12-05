@@ -4,6 +4,7 @@
  */
 package com.teamc.iwish.client.presentation.navigation;
 
+import com.teamc.iwish.client.presentation.controller.SignupScreenController;
 import com.teamc.iwish.client.domain.repository.AuthRepository;
 import com.teamc.iwish.client.presentation.controller.LoginScreenController;
 import com.teamc.iwish.client.presentation.controller.wishlist.MainController;
@@ -39,6 +40,10 @@ public class NavigationManager implements Navigator {
                 }
                 if (controllerClass == MainController.class) {
                    return new MainController(this, authRepository);
+                }
+                if(controllerClass ==SignupScreenController.class) {
+                    return new SignupScreenController(authRepository, this);
+                
                 }
 
                 try {

@@ -2,6 +2,7 @@ package com.teamc.iwish.client;
 
 import com.teamc.iwish.client.data.remote.AuthRepositoryImpl;
 import com.teamc.iwish.client.domain.repository.AuthRepository;
+import com.teamc.iwish.client.domain.repository.WishListRepository;
 import com.teamc.iwish.client.presentation.navigation.NavigationManager;
 import com.teamc.iwish.client.presentation.navigation.NavigationRoutes;
 import javafx.application.Application;
@@ -18,6 +19,7 @@ public class App extends Application {
     
     private AuthRepository authRepo;
     private NavigationManager navigationManager;
+    private WishListRepository wishListRepository;
     
     @Override
     public void start(Stage stage) throws IOException {
@@ -25,7 +27,7 @@ public class App extends Application {
         
         Scene scene = new Scene(new StackPane(), 1024, 800);
         
-        navigationManager = new NavigationManager(scene, authRepo);
+        navigationManager = new NavigationManager(scene, authRepo,wishListRepository);
         stage.setScene(scene);
         navigationManager.navigateTo(NavigationRoutes.login);
 

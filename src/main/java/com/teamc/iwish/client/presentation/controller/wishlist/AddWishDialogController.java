@@ -7,6 +7,7 @@ package com.teamc.iwish.client.presentation.controller.wishlist;
 import com.teamc.iwish.client.domain.entity.MockWishItem;
 import com.teamc.iwish.client.domain.entity.User;
 import com.teamc.iwish.client.domain.repository.AuthRepository;
+import com.teamc.iwish.client.domain.repository.WishListRepository;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
@@ -44,7 +45,7 @@ public class AddWishDialogController implements Initializable {
     
     private List<MockWishItem> products;
     private MockWishItem selectedProduct;
-    private AuthRepository authRepository;
+    private WishListRepository wishListRepository;
    private int userId;
 
     @Override
@@ -96,8 +97,8 @@ public class AddWishDialogController implements Initializable {
     categoryField.setText(product.getCategory());
 
 }
-public void setAuthRepository(AuthRepository authRepository) {
-    this.authRepository = authRepository;
+public void setWishListRepository(WishListRepository wishListRepository) {
+    this.wishListRepository = wishListRepository;
 }
 public void setUserId(int userId) {
     this.userId = userId;
@@ -116,7 +117,7 @@ public void setUserId(int userId) {
         return;
     }
       int productId = selectedProduct.getProductId();
- authRepository.addProductToUserProductTable(userId,productId);
+ wishListRepository.addProductToUserProductTable(userId,productId);
 
     onCancel(event);
       

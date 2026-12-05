@@ -4,6 +4,7 @@
  */
 package com.teamc.iwish.client.presentation.controller.wishlist;
 import com.teamc.iwish.client.domain.repository.AuthRepository;
+import com.teamc.iwish.client.domain.repository.WishListRepository;
 import com.teamc.iwish.client.presentation.navigation.NavigationRoutes;
 import com.teamc.iwish.client.presentation.navigation.Navigator;
 import java.io.IOException;
@@ -29,10 +30,10 @@ import javafx.stage.Stage;
  */
 public class MainController implements Initializable {
          private Navigator navigator;
-         private AuthRepository authRepository;
-    public MainController(Navigator navigator, AuthRepository authRepository) {
+         private WishListRepository wishListRepository;
+    public MainController(Navigator navigator, WishListRepository wishListRepository) {
     this.navigator = navigator;
-    this.authRepository = authRepository;
+    this.wishListRepository = wishListRepository;
 }
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -49,7 +50,7 @@ private void onAddWish(ActionEvent event) {
         ((Region) dialog).setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
 
         AddWishDialogController controller = loader.getController();
-        controller.setAuthRepository(authRepository);
+        controller.setWishListRepository(wishListRepository);
 
         StackPane root = (StackPane) ((Node) event.getSource()).getScene().getRoot();
         StackPane overlay = new StackPane(dialog);

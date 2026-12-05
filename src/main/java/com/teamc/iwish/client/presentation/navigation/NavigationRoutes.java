@@ -13,7 +13,8 @@ public class NavigationRoutes {
     public static String Signup ="primary";
     public static String wishlistMain = "wishList/MainPage";
     public static String wishlistDialog = "wishList/AddWishDialog";
-    public static String FriendWishCard = "components/FriendWishCard";
+    public static String HomePage = "home/Home";
+
     
 
 }

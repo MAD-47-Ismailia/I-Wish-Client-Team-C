@@ -6,8 +6,10 @@ package com.teamc.iwish.client.presentation.navigation;
 
 import com.teamc.iwish.client.presentation.controller.SignupScreenController;
 import com.teamc.iwish.client.domain.repository.AuthRepository;
+import com.teamc.iwish.client.domain.repository.WishListRepository;
 import com.teamc.iwish.client.presentation.controller.LoginScreenController;
 import com.teamc.iwish.client.presentation.controller.components.FriendWishCardController;
+import com.teamc.iwish.client.presentation.controller.home.HomeController;
 import com.teamc.iwish.client.presentation.controller.wishlist.MainController;
 import java.io.IOException;
 import javafx.fxml.FXMLLoader;
@@ -22,10 +24,12 @@ public class NavigationManager implements Navigator {
 
     private final Scene scene;
     private final AuthRepository authRepository;
+    private final WishListRepository wishListRepository;
 
-    public NavigationManager(Scene scene, AuthRepository authRepository) {
+    public NavigationManager(Scene scene, AuthRepository authRepository,WishListRepository wishListRepository) {
         this.scene = scene;
         this.authRepository = authRepository;
+        this.wishListRepository = wishListRepository;
     }
 
     @Override
@@ -40,14 +44,14 @@ public class NavigationManager implements Navigator {
                     return new LoginScreenController(authRepository, this);
                 }
                 if (controllerClass == MainController.class) {
-                   return new MainController(this, authRepository);
+                   return new MainController(this, wishListRepository);
                 }
                 if(controllerClass ==SignupScreenController.class) {
                     return new SignupScreenController(authRepository, this);
                 
                 }
-                 if(controllerClass ==FriendWishCardController.class) {
-                    return new FriendWishCardController(authRepository,this);
+                if(controllerClass ==HomeController.class) {
+                    return new HomeController(wishListRepository, this);
                 
                 }
 

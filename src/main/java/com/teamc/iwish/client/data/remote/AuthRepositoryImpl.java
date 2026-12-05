@@ -38,8 +38,6 @@ public class AuthRepositoryImpl implements AuthRepository {
         return true;
     }
 
-    @Override
-    public void addProductToUserProductTable(int userId, int productId) {
-
-    }
+    
+    
 }

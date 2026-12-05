@@ -52,6 +52,8 @@ import com.teamc.iwish.client.presentation.navigation.Navigator;
         @FXML
         private void onLoginButtonClicked(ActionEvent event) {
             authRepo.login(getEmailField(), getPasswordField());
+            navigator.navigateTo(NavigationRoutes.HomePage);
+            
         }
 
         @FXML

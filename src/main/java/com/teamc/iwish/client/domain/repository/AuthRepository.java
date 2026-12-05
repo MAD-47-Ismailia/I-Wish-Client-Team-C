@@ -15,4 +15,8 @@ public interface AuthRepository {
     public void signup(String name, String username, String email, String password);
     
     public void logout();
+    boolean isEmailTaken(String email);
+
+    boolean isUsernameTaken(String username);
+    public void addProductToUserProductTable(int userId, int productId);
 }

@@ -1,0 +1,65 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : Dec 5, 2026, 8:33:53 PM
+    Author     : DAR_MR
+*/
+
+.home { -fx-background-color: #FFF9FA; }
+.home-scroll, .home-scroll > .viewport { -fx-background-color: #FFF9FA; -fx-padding: 0; }
+
+.rail { -fx-background-color: #261714; }
+.logo {
+    -fx-background-color: #FF3B6B; -fx-background-radius: 18px;
+    -fx-min-width: 65px; -fx-min-height: 65px; -fx-alignment: center; -fx-font-size: 26px;
+}
+.nav-btn {
+    -fx-background-color: transparent; -fx-background-radius: 18px;
+    -fx-min-width: 75px; -fx-min-height: 75px;
+    -fx-text-fill: white; -fx-font-size: 24px; -fx-cursor: hand;
+}
+.nav-btn:hover, .nav-active { -fx-background-color: #3B2520; }
+.badge {
+    -fx-background-color: #FF3B6B; -fx-background-radius: 12px;
+    -fx-min-width: 24px; -fx-min-height: 24px; -fx-alignment: center;
+    -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold;
+}
+.me {
+    -fx-background-color: #FFB800; -fx-background-radius: 33px;
+    -fx-min-width: 65px; -fx-min-height: 65px; -fx-alignment: center;
+    -fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;
+}
+
+.home-title { -fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #2B1B17; }
+.home-subtitle { -fx-font-size: 16px; -fx-text-fill: #7A5C52; }
+.home-link { -fx-text-fill: #D7557A; -fx-font-weight: bold; -fx-border-color: transparent; -fx-underline: false; }
+
+.filters {
+    -fx-background-color: white; -fx-background-radius: 28px;
+    -fx-border-color: #F7DDE6; -fx-border-radius: 28px; -fx-padding: 6px;
+}
+.filter {
+    -fx-background-color: transparent; -fx-background-radius: 22px;
+    -fx-padding: 10px 34px; -fx-text-fill: #7A5C52; -fx-font-weight: bold; -fx-cursor: hand;
+}
+.filter-active { -fx-background-color: #FF3B6B; -fx-text-fill: white; }
+
+.panel {
+    -fx-background-color: white; -fx-background-radius: 20px;
+    -fx-border-color: #F7DDE6; -fx-border-radius: 20px; -fx-padding: 24px;
+}
+.panel-tag { -fx-text-fill: #FF3B6B; -fx-font-size: 13px; -fx-font-weight: bold; }
+.panel-title { -fx-text-fill: #2B1B17; -fx-font-size: 23px; -fx-font-weight: bold; }
+.panel-text { -fx-text-fill: #7A5C52; -fx-font-size: 13px; }
+
+.mini-card { -fx-border-color: #F7DDE6; -fx-border-radius: 14px; -fx-padding: 16px; }
+.mini-name { -fx-text-fill: #2B1B17; -fx-font-weight: bold; }
+.mini-percent { -fx-text-fill: #D7557A; -fx-font-weight: bold; }
+.mini-progress { -fx-pref-height: 10px; }
+.mini-progress > .track { -fx-background-color: #FFF2F6; -fx-background-radius: 5px; }
+.mini-progress > .bar {
+    -fx-background-color: linear-gradient(to right, #F0789C, #FFB800);
+    -fx-background-radius: 5px; -fx-background-insets: 0; -fx-padding: 5px;
+}

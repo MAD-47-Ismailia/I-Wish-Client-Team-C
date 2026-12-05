@@ -1,0 +1,56 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : Dec 5, 2026, 7:36:39 PM
+    Author     : DAR_MR
+*/
+.wish-card {
+    -fx-background-color: white;
+    -fx-background-radius: 20px;
+    -fx-border-color: #F7DDE6;
+    -fx-border-radius: 20px;
+    -fx-effect: dropshadow(gaussian, rgba(43, 27, 23, 0.08), 16, 0, 0, 4);
+}
+.wish-card .label { -fx-text-fill: #2B1B17; }
+.wish-card .avatar { -fx-background-color: #F0789C; -fx-background-radius: 22px; }
+.wish-card .initials { -fx-text-fill: white; -fx-font-weight: bold; }
+.wish-card .friend-name { -fx-font-size: 16px; -fx-font-weight: bold; }
+.wish-card .muted { -fx-font-size: 13px; -fx-text-fill: #7A5C52; }
+.wish-card .category {
+    -fx-background-color: #FFF4CC;
+    -fx-background-radius: 14px;
+    -fx-padding: 6px 14px;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+.wish-card .item-box { -fx-background-color: #FFEAF1; -fx-background-radius: 16px; }
+.wish-card .placeholder { -fx-font-size: 44px; }
+.wish-card .price {
+    -fx-background-color: #261714;
+    -fx-background-radius: 16px;
+    -fx-padding: 6px 14px;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.wish-card .item-name { -fx-font-size: 19px; -fx-font-weight: bold; }
+.wish-card .raised { -fx-font-size: 13px; -fx-font-weight: bold; }
+.wish-card .left { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #D7557A; }
+.wish-card .progress-bar { -fx-pref-height: 10px; }
+.wish-card .progress-bar .track { -fx-background-color: #FFF2F6; -fx-background-radius: 5px; }
+.wish-card .progress-bar .bar {
+    -fx-background-color: linear-gradient(to right, #F0789C, #FFB800);
+    -fx-background-radius: 5px;
+    -fx-background-insets: 0;
+    -fx-padding: 5px;
+}
+.wish-card .chat-btn, .wish-card .chip-btn {
+    -fx-pref-height: 52px;
+    -fx-background-radius: 14px;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.wish-card .chat-btn { -fx-background-color: #FFEAF1; -fx-text-fill: #D7557A; }
+.wish-card .chip-btn { -fx-background-color: #FF3B6B; -fx-text-fill: white; }

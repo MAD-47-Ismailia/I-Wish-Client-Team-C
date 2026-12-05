@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.teamc.iwish.client.presentation.controller.components.FriendWishCardController"
+      styleClass="wish-card" spacing="8"
+      prefWidth="474" maxWidth="474" maxHeight="-Infinity">
+  <stylesheets>
+    <URL value="@friend_card.css"/>
+  </stylesheets>
+  <padding><Insets top="18" right="18" bottom="6" left="18"/></padding>
+
+  <HBox spacing="10" alignment="CENTER_LEFT">
+    <StackPane styleClass="avatar" minWidth="44" minHeight="44" maxWidth="44" maxHeight="44">
+      <Label fx:id="initialsLabel" text="SA" styleClass="initials"/>
+      <ImageView fx:id="friendImageView" fitWidth="44" fitHeight="44"/>
+    </StackPane>
+    <VBox>
+      <Label fx:id="friendNameLabel" text="Sara Adel" styleClass="friend-name"/>
+      <Label fx:id="addedLabel" text="Added 2h ago" styleClass="muted"/>
+    </VBox>
+    <Region HBox.hgrow="ALWAYS"/>
+    <Label fx:id="categoryLabel" text="Games &amp; Fun" styleClass="category"/>
+  </HBox>
+
+  <StackPane styleClass="item-box" minHeight="112" prefHeight="112">
+    <Label fx:id="itemPlaceholder" text="🎮" styleClass="placeholder"/>
+    <ImageView fx:id="itemImageView" fitWidth="200" fitHeight="100" preserveRatio="true"/>
+    <Label fx:id="priceLabel" text="\$300" styleClass="price" StackPane.alignment="BOTTOM_RIGHT">      <StackPane.margin><Insets right="14" bottom="6"/></StackPane.margin>
+    </Label>
+  </StackPane>
+
+  <Label fx:id="itemNameLabel" text="Nintendo Switch OLED" styleClass="item-name"/>
+  <Label fx:id="descriptionLabel" text="Zelda nights incoming!" styleClass="muted"/>
+
+  <ProgressBar fx:id="progressBar" progress="0.88" maxWidth="Infinity"/>
+
+  <HBox>
+    <Label fx:id="raisedLabel" text="\$265 raised (88%)" styleClass="raised"/>    <Region HBox.hgrow="ALWAYS"/>
+    <Label fx:id="leftLabel" text="\$35 left" styleClass="left"/>  
+  </HBox>
+
+  <HBox spacing="14">
+    <Button text="💬 Secret Chat" styleClass="chat-btn" onAction="#onSecretChat"
+            prefWidth="210" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+    <Button text="Chip In $" styleClass="chip-btn" onAction="#onChipIn"
+            prefWidth="210" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+  </HBox>
+</VBox>

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.teamc.iwish.client.presentation.controller.home.HomeController"
+            styleClass="home" prefWidth="1600" prefHeight="1000">
+  <stylesheets>
+    <URL value="@home.css"/>
+  </stylesheets>
+
+  <left>
+    <VBox styleClass="rail" alignment="TOP_CENTER" spacing="30" prefWidth="120" minWidth="120">
+      <padding><Insets top="28" bottom="60"/></padding>
+      <Label text="🎁" styleClass="logo"/>
+      <Button text="🏠" styleClass="nav-btn, nav-active"/>
+      <StackPane maxWidth="75">
+        <Button text="👥" styleClass="nav-btn"/>
+        <Label text="2" styleClass="badge" StackPane.alignment="TOP_RIGHT"/>
+      </StackPane>
+      <StackPane maxWidth="75">
+        <Button text="💬" styleClass="nav-btn"/>
+        <Label text="3" styleClass="badge" StackPane.alignment="TOP_RIGHT"/>
+      </StackPane>
+      <StackPane maxWidth="75">
+        <Button text="🔔" styleClass="nav-btn"/>
+        <Label text="4" styleClass="badge" StackPane.alignment="TOP_RIGHT"/>
+      </StackPane>
+      <Button text="👤" styleClass="nav-btn"/>
+      <Region VBox.vgrow="ALWAYS"/>
+      <Label text="MA" styleClass="me"/>
+    </VBox>
+  </left>
+
+  <center>
+    <ScrollPane fitToWidth="true" styleClass="home-scroll">
+      <VBox spacing="48">
+        <padding><Insets top="40" right="40" bottom="40" left="40"/></padding>
+
+        <HBox>
+          <VBox spacing="8">
+            <Label text="Friends' Fresh Wishes ✨" styleClass="home-title"/>
+            <Label text="See what your friends are dreaming about and help cross the finish line!" styleClass="home-subtitle"/>
+          </VBox>
+          <Region HBox.hgrow="ALWAYS"/>
+          <VBox spacing="14" alignment="TOP_RIGHT">
+            <HBox styleClass="filters" maxWidth="-Infinity">
+              <Button text="All Wishes" styleClass="filter, filter-active"/>
+              <Button text="Almost Funded 🔥" styleClass="filter"/>
+              <Button text="Just Added" styleClass="filter"/>
+            </HBox>
+            <Hyperlink text="View empty state →" styleClass="home-link"/>
+          </VBox>
+        </HBox>
+
+        <HBox spacing="32">
+          <VBox spacing="26">
+            <HBox spacing="32">
+              <fx:include source="../components/FriendWishCard.fxml"/>
+              <fx:include source="../components/FriendWishCard.fxml"/>
+            </HBox>
+            <HBox spacing="32">
+              <fx:include source="../components/FriendWishCard.fxml"/>
+              <fx:include source="../components/FriendWishCard.fxml"/>
+            </HBox>
+          </VBox>
+
+          <VBox styleClass="panel" spacing="12" prefWidth="368" minWidth="368">
+            <Label text="🏁 MILESTONE WATCH" styleClass="panel-tag"/>
+            <Label text="Almost Completed" styleClass="panel-title"/>
+            <Label text="Items closest to 100% — one small boost makes someone's day!" wrapText="true" styleClass="panel-text"/>
+
+            <VBox styleClass="mini-card" spacing="10">
+              <VBox.margin><Insets top="22"/></VBox.margin>
+              <HBox>
+                <Label text="🎮 Nintendo Switch OLED" styleClass="mini-name"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="88%" styleClass="mini-percent"/>
+              </HBox>
+              <ProgressBar progress="0.88" maxWidth="Infinity" styleClass="mini-progress"/>
+              <HBox alignment="CENTER_LEFT">
+                <Label text="For Sara • $35 to go" styleClass="panel-text"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Hyperlink text="Boost →" styleClass="home-link"/>
+              </HBox>
+            </VBox>
+
+            <VBox styleClass="mini-card" spacing="10">
+              <HBox>
+                <Label text="🎵 Turntable Vinyl Player" styleClass="mini-name"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="88%" styleClass="mini-percent"/>
+              </HBox>
+              <ProgressBar progress="0.88" maxWidth="Infinity" styleClass="mini-progress"/>
+              <HBox alignment="CENTER_LEFT">
+                <Label text="For Mona • $20 to go" styleClass="panel-text"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Hyperlink text="Boost →" styleClass="home-link"/>
+              </HBox>
+            </VBox>
+
+            <VBox styleClass="mini-card" spacing="10">
+              <HBox>
+                <Label text="⌨ Mechanical Numpad" styleClass="mini-name"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="85%" styleClass="mini-percent"/>
+              </HBox>
+              <ProgressBar progress="0.85" maxWidth="Infinity" styleClass="mini-progress"/>
+              <HBox alignment="CENTER_LEFT">
+                <Label text="For Omar • $12 to go" styleClass="panel-text"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Hyperlink text="Boost →" styleClass="home-link"/>
+              </HBox>
+            </VBox>
+          </VBox>
+        </HBox>
+      </VBox>
+    </ScrollPane>
+  </center>
+</BorderPane>

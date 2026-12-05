@@ -57,7 +57,7 @@ import com.teamc.iwish.client.presentation.navigation.Navigator;
         @FXML
         private void onNavigateToSignupButtonClicked(ActionEvent event) {
           
-            navigator.navigateTo(NavigationRoutes.wishlistMain);                        //to test
+            navigator.navigateTo(NavigationRoutes.Signup);                       
         }
 
         private String getEmailField() {

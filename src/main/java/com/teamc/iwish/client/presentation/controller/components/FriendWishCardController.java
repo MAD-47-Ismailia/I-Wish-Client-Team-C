@@ -49,18 +49,15 @@ public class FriendWishCardController implements Initializable {
     private Label raisedLabel;
     @FXML
     private Label leftLabel;
-     private AuthRepository authRepo;
-        private Navigator navigator;
+   
     /**
      * Initializes the controller class.
      */
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
     }    
-    public FriendWishCardController(AuthRepository authRepository,Navigator navigator) {
-            this.authRepo = authRepository;
-            this.navigator=navigator;
-            
+    public FriendWishCardController() {
+        
         }
     @FXML
     private void onSecretChat(ActionEvent event) {

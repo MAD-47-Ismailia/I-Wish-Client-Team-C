@@ -7,6 +7,7 @@ package com.teamc.iwish.client.presentation.navigation;
 import com.teamc.iwish.client.presentation.controller.SignupScreenController;
 import com.teamc.iwish.client.domain.repository.AuthRepository;
 import com.teamc.iwish.client.presentation.controller.LoginScreenController;
+import com.teamc.iwish.client.presentation.controller.components.FriendWishCardController;
 import com.teamc.iwish.client.presentation.controller.wishlist.MainController;
 import java.io.IOException;
 import javafx.fxml.FXMLLoader;
@@ -43,6 +44,10 @@ public class NavigationManager implements Navigator {
                 }
                 if(controllerClass ==SignupScreenController.class) {
                     return new SignupScreenController(authRepository, this);
+                
+                }
+                 if(controllerClass ==FriendWishCardController.class) {
+                    return new FriendWishCardController(authRepository,this);
                 
                 }
 

@@ -23,7 +23,7 @@ public class App extends Application {
     public void start(Stage stage) throws IOException {
         authRepo = new AuthRepositoryImpl();
         
-        Scene scene = new Scene(new StackPane(), 640, 480);
+        Scene scene = new Scene(new StackPane(), 1024, 800);
         
         navigationManager = new NavigationManager(scene, authRepo);
         stage.setScene(scene);

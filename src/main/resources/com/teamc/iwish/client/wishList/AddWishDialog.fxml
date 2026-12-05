@@ -1,15 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 
 <VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.teamc.iwish.client.presentation.controller.wishlist.AddWishDialogController"
-      spacing="12" prefWidth="620" styleClass="dialog-card"
-      stylesheets="@style.css">
-  <padding><Insets top="24" right="30" bottom="24" left="30"/></padding>
+      spacing="6" prefWidth="620" styleClass="dialog-card"
+      maxWidth="-Infinity" maxHeight="-Infinity">
+  <stylesheets>
+    <URL value="@../styles.css"/>
+    <URL value="@wishlist.css"/>
+  </stylesheets>
+  <padding><Insets top="24" right="32" bottom="32" left="32"/></padding>
 
   <HBox alignment="CENTER_LEFT">
     <Label text="Add New Wish Item ✨" styleClass="dialog-title"
@@ -19,40 +23,46 @@
 
   <VBox fx:id="dropZone" alignment="CENTER" prefHeight="130" spacing="8"
         styleClass="drop-zone" onMouseClicked="#onBrowse">
+    <VBox.margin><Insets top="8"/></VBox.margin>
     <Label text="📷" styleClass="drop-icon"/>
     <Label text="Click to browse gallery or drag and drop photo here" styleClass="drop-text"/>
   </VBox>
 
-  <Label text="Or choose from trending wishlist gallery:" styleClass="field-label"/>
+  <Label text="Or choose from trending wishlist gallery:" styleClass="gallery-title">
+    <VBox.margin><Insets top="10"/></VBox.margin>
+  </Label>
 
   <!-- بتتملي من الكنترولر بالصور اللي جاية من الداتابيز -->
-  <FlowPane fx:id="galleryPane" hgap="12" vgap="12"/>
+  <FlowPane fx:id="galleryPane" hgap="12" vgap="12">
+    <VBox.margin><Insets top="2" bottom="8"/></VBox.margin>
+  </FlowPane>
 
-  <HBox spacing="20">
-    <VBox spacing="6" HBox.hgrow="ALWAYS">
+  <HBox spacing="16">
+    <VBox spacing="4" HBox.hgrow="ALWAYS">
       <Label text="Item Name" styleClass="field-label"/>
       <TextField fx:id="nameField"/>
     </VBox>
-    <VBox spacing="6" prefWidth="260">
+    <VBox spacing="4" prefWidth="280" minWidth="280">
       <Label text="Price ($)" styleClass="field-label"/>
       <TextField fx:id="priceField"/>
     </VBox>
   </HBox>
 
-  <VBox spacing="6">
+  <VBox spacing="4">
     <Label text="Category" styleClass="field-label"/>
     <TextField fx:id="categoryField"/>
   </VBox>
 
-  <VBox spacing="6">
+  <VBox spacing="4">
     <Label text="Why I'd Love This" styleClass="field-label"/>
     <TextField fx:id="reasonField"/>
   </VBox>
 
-  <HBox spacing="20">
+  <HBox spacing="16">
+    <VBox.margin><Insets top="4"/></VBox.margin>
     <Button fx:id="cancelButton" text="Cancel" styleClass="btn-cancel"
-            maxWidth="Infinity" HBox.hgrow="ALWAYS" onAction="#onCancel"/>
+            prefWidth="270" maxWidth="Infinity" HBox.hgrow="ALWAYS" onAction="#onCancel"/>
     <Button fx:id="saveButton" text="Save Wish" styleClass="btn-save"
-            maxWidth="Infinity" HBox.hgrow="ALWAYS" onAction="#onSave"/>
+            prefWidth="270" maxWidth="Infinity" HBox.hgrow="ALWAYS" onAction="#onSave"/>
   </HBox>
 </VBox>

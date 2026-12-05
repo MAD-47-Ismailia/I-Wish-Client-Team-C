@@ -1,15 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<?import java.net.URL?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
 <StackPane xmlns="http://javafx.com/javafx"
            xmlns:fx="http://javafx.com/fxml"
-          fx:controller="com.teamc.iwish.client.presentation.controller.wishlist.MainController"
+           fx:controller="com.teamc.iwish.client.presentation.controller.wishlist.MainController"
            prefWidth="1000" prefHeight="700"
-           style="-fx-background-color:#f6e4ea;"
-           stylesheets="@style.css">
+           style="-fx-background-color:#f6e4ea;">
+  <stylesheets>
+    <URL value="@../styles.css"/>
+    <URL value="@wishlist.css"/>
+  </stylesheets>
+
   <Button fx:id="addWishButton" text="Add Wish Item"
           styleClass="btn-add" onAction="#onAddWish"/>
 </StackPane>
-
-

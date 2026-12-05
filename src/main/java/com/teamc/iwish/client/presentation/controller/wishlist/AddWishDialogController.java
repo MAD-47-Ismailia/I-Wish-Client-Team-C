@@ -40,6 +40,7 @@ public class AddWishDialogController implements Initializable {
     @FXML private TextField reasonField;
     @FXML private Button cancelButton;
     @FXML private Button saveButton;
+    private Runnable onClose;
     
     private List<MockWishItem> products;
     private MockWishItem selectedProduct;
@@ -123,8 +124,12 @@ public void setUserId(int userId) {
 
     @FXML
     private void onCancel(ActionEvent event) {
-        Stage stage=(Stage) ((Node) event.getSource()).getScene().getWindow();
-        
-        stage.close();
+         if (onClose != null) {
+        onClose.run();
     }
+    }
+    
+    public void setOnClose(Runnable onClose) {
+    this.onClose = onClose;
+}
 }

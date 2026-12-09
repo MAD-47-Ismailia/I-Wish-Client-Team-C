@@ -7,7 +7,11 @@ package com.teamc.iwish.client.data.remote;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.teamc.iwish.client.data.remote.request.LoginRequest;
+import com.teamc.iwish.client.data.remote.request.SignupRequest;
+import com.teamc.iwish.client.data.remote.request.ValidateEmailRequest;
+import com.teamc.iwish.client.data.remote.request.ValidateUsernameRequest;
 import com.teamc.iwish.client.domain.repository.AuthRepository;
+import java.util.Map;
 
 
 /**
@@ -30,8 +34,8 @@ public class AuthRepositoryImpl implements AuthRepository {
     }
 
     @Override
-    public void signup(String name, String username, String email, String password) {
-
+    public void signup(String fullname, String username, String email, String password) {
+          ApiResponse response= apiClient.post("auth/signup", gson.toJson(new SignupRequest(fullname,username,email,password)));
     }
 
     @Override
@@ -41,12 +45,38 @@ public class AuthRepositoryImpl implements AuthRepository {
 
     @Override
     public boolean isEmailTaken(String email) {
-        return true;
+    ApiResponse response = apiClient.post(
+        "auth/email",
+        gson.toJson(new ValidateEmailRequest(email))
+    );
+
+    Map<String, Object> result =
+        gson.fromJson(response.getBody(), Map.class);
+
+    if (!result.containsKey("available")) {
+        throw new RuntimeException("Invalid server response: " + response.getBody());
+    }
+
+    return !((Boolean) result.get("available"));
     }
 
     @Override
     public boolean isUsernameTaken(String username) {
-        return true;
+    ApiResponse response = apiClient.post(
+        "auth/username",
+        gson.toJson(new ValidateUsernameRequest(username))
+    );
+
+    System.out.println("Username Response: " + response.getBody());
+
+    Map<String, Object> result =
+        gson.fromJson(response.getBody(), Map.class);
+
+    if (!result.containsKey("available")) {
+        throw new RuntimeException("Invalid server response: " + response.getBody());
+    }
+
+    return !((Boolean) result.get("available"));
     }
 
     

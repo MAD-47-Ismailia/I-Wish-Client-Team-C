@@ -7,7 +7,7 @@ package com.teamc.iwish.client.domain.usecase;
 import com.teamc.iwish.client.domain.repository.AuthRepository;
 import java.util.regex.Pattern;
 import java.util.regex.Matcher;
-import javafx.scene.control.Alert;
+
 /**
  *
  * @author DAR_MR
@@ -22,14 +22,42 @@ public class SignupUseCase {
     
 public boolean execute(String fullName, String userName, String email, String password) {
 
-    if (!isFullNameValid(fullName)) return false;
-    if (!isUserNameValid(userName)) return false;
-    if (!isEmailValid(email)) return false;
-    if (!isPssswordValid(password)) return false;
-    if (!authRepo.isEmailTaken(email)) return false;
-    if (!authRepo.isUsernameTaken(userName)) return false;
+    String errorMessage = null;
+
+    if (!isFullNameValid(fullName)) {
+        errorMessage = "Invalid Full Name";
+        return false;
+    }
+
+    if (!isUserNameValid(userName)) {
+        errorMessage = "Invalid Username";
+        return false;
+    }
+
+    if (!isEmailValid(email)) {
+        errorMessage = "Invalid Email";
+        return false;
+    }
+
+    if (!isPssswordValid(password)) {
+        errorMessage = "Invalid Password";
+        return false;
+    }
+
+    if (authRepo.isEmailTaken(email)) {
+        errorMessage = "Email already exists. Please enter another email.";
+        return false;
+    }
+
+    if (authRepo.isUsernameTaken(userName)) {
+        errorMessage = "Username already exists. Please enter another username.";
+        return false;
+    }
+
     return true;
 }
+
+
 public void signup(String fullName, String userName, String email, String password) {
     authRepo.signup(fullName, userName, email, password);
         

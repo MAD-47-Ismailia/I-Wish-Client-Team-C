@@ -1,5 +1,6 @@
 package com.teamc.iwish.client;
 
+import com.teamc.iwish.client.data.remote.ApiClient;
 import com.teamc.iwish.client.data.remote.AuthRepositoryImpl;
 import com.teamc.iwish.client.domain.repository.AuthRepository;
 import com.teamc.iwish.client.domain.repository.WishListRepository;
@@ -23,7 +24,8 @@ public class App extends Application {
     
     @Override
     public void start(Stage stage) throws IOException {
-        authRepo = new AuthRepositoryImpl();
+        ApiClient apiClient = new ApiClient();
+        authRepo = new AuthRepositoryImpl(apiClient);
         
         Scene scene = new Scene(new StackPane(), 1024, 800);
         

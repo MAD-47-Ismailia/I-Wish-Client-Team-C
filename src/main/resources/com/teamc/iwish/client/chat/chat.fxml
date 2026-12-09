@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.teamc.iwish.client.presentation.controller.ChatController"
+            styleClass="msg-page" prefWidth="1600" prefHeight="1000">
+  <stylesheets>
+    <URL value="@messages.css"/>
+  </stylesheets>
+
+  <left>
+    <VBox styleClass="rail" alignment="TOP_CENTER" spacing="30" prefWidth="120" minWidth="120">
+      <padding><Insets top="28" bottom="60"/></padding>
+      <Label text="🎁" styleClass="logo"/>
+      <Button text="🏠" styleClass="nav-btn"/>
+      <StackPane maxWidth="75">
+        <Button text="👥" styleClass="nav-btn"/>
+        <Label text="2" styleClass="badge" StackPane.alignment="TOP_RIGHT"/>
+      </StackPane>
+      <StackPane maxWidth="75">
+        <Button text="💬" styleClass="nav-btn, nav-active"/>
+        <Label text="3" styleClass="badge" StackPane.alignment="TOP_RIGHT"/>
+      </StackPane>
+      <StackPane maxWidth="75">
+        <Button text="🔔" styleClass="nav-btn"/>
+        <Label text="4" styleClass="badge" StackPane.alignment="TOP_RIGHT"/>
+      </StackPane>
+      <Button text="👤" styleClass="nav-btn"/>
+      <Region VBox.vgrow="ALWAYS"/>
+      <Label text="YM" styleClass="me"/>
+    </VBox>
+  </left>
+
+  <center>
+    <HBox>
+      <!-- قايمة المحادثات -->
+      <VBox styleClass="conv-panel" spacing="20" prefWidth="400" minWidth="400" maxWidth="400">
+        <padding><Insets top="40" right="16" bottom="24" left="16"/></padding>
+        <Label text="Messages 💬" styleClass="msg-title"/>
+        <HBox styleClass="filters" maxWidth="-Infinity">
+          <Button text="All" styleClass="filter, filter-active"/>
+          <Button text="1-to-1" styleClass="filter"/>
+          <Button text="Secret Squad" styleClass="filter"/>
+        </HBox>
+        <VBox styleClass="conv-selected">
+          <fx:include source="../components/ConversationItem.fxml"/>
+        </VBox>
+        <fx:include source="../components/ConversationItem.fxml"/>
+        <fx:include source="../components/ConversationItem.fxml"/>
+        <Region VBox.vgrow="ALWAYS"/>
+        <Hyperlink text="Empty chat view →" styleClass="home-link"/>
+      </VBox>
+
+      <!-- المحادثة -->
+      <VBox HBox.hgrow="ALWAYS">
+        <HBox styleClass="chat-header" spacing="16" alignment="CENTER_LEFT">
+          <padding><Insets top="20" right="30" bottom="20" left="30"/></padding>
+          <StackPane styleClass="header-avatar" minWidth="60" minHeight="60" maxWidth="60" maxHeight="60">
+            <Label text="SA" styleClass="conv-initials"/>
+          </StackPane>
+          <VBox spacing="4">
+            <Label text="Sara Adel" styleClass="chat-name"/>
+            <Label text="@sara_a • online" styleClass="conv-preview"/>
+          </VBox>
+        </HBox>
+
+        <ScrollPane fitToWidth="true" styleClass="msg-scroll" VBox.vgrow="ALWAYS">
+          <VBox spacing="26">
+            <padding><Insets top="40" right="40" bottom="40" left="30"/></padding>
+            <fx:include source="../components/ReceivedMessage.fxml"/>
+            <fx:include source="../components/SentMessage.fxml"/>
+            <fx:include source="../components/ReceivedMessage.fxml"/>
+          </VBox>
+        </ScrollPane>
+
+        <HBox spacing="20" alignment="CENTER">
+          <padding><Insets top="16" right="40" bottom="24" left="30"/></padding>
+          <TextField promptText="Type a message..." styleClass="msg-input" HBox.hgrow="ALWAYS"/>
+          <Button text="Send" styleClass="send-btn"/>
+        </HBox>
+      </VBox>
+    </HBox>
+  </center>
+</BorderPane>

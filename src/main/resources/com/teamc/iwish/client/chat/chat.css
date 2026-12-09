@@ -1,0 +1,28 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : Dec 9, 2026, 5:24:02 PM
+    Author     : DAR_MR
+*/
+
+.msg-page { -fx-background-color: #FFF9FA; }
+.conv-panel { -fx-background-color: white; -fx-border-color: transparent #F7DDE6 transparent transparent; }
+.msg-title { -fx-text-fill: #2B1B17; -fx-font-size: 32px; -fx-font-weight: bold; }
+.conv-selected { -fx-background-color: #FFEAF1; -fx-background-radius: 18px; }
+
+.chat-header { -fx-background-color: white; -fx-border-color: transparent transparent #F7DDE6 transparent; }
+.header-avatar { -fx-background-color: #F0789C; -fx-background-radius: 30px; }
+.chat-name { -fx-text-fill: #2B1B17; -fx-font-size: 22px; -fx-font-weight: bold; }
+
+.msg-scroll, .msg-scroll > .viewport { -fx-background-color: #FFF9FA; -fx-padding: 0; }
+.msg-input {
+    -fx-background-color: white; -fx-background-radius: 30px;
+    -fx-border-color: #F7DDE6; -fx-border-radius: 30px;
+    -fx-padding: 16px 30px; -fx-font-size: 16px;
+}
+.send-btn {
+    -fx-background-color: #FF3B6B; -fx-text-fill: white; -fx-font-weight: bold;
+    -fx-font-size: 17px; -fx-background-radius: 30px; -fx-padding: 16px 36px; -fx-cursor: hand;
+}

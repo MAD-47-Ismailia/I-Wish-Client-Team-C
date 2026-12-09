@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      alignment="CENTER_LEFT">
+  <stylesheets>
+    <URL value="@message-components.css"/>
+  </stylesheets>
+  <Label text="Hey! Did you pick the espresso maker yet?"
+         styleClass="bubble, bubble-received" wrapText="true" maxWidth="480"/>
+</HBox>

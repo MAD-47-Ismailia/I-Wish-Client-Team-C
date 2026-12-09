@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      styleClass="conv-item" spacing="16" alignment="CENTER_LEFT">
+  <stylesheets>
+    <URL value="@message-components.css"/>
+  </stylesheets>
+  <padding><Insets top="14" right="16" bottom="14" left="16"/></padding>
+
+  <StackPane styleClass="conv-avatar" minWidth="60" minHeight="60" maxWidth="60" maxHeight="60">
+    <Label text="SA" styleClass="conv-initials"/>
+  </StackPane>
+  <VBox spacing="4">
+    <Label text="Sara Adel" styleClass="conv-name"/>
+    <Label text="Let's surprise Mona with..." styleClass="conv-preview"/>
+  </VBox>
+</HBox>

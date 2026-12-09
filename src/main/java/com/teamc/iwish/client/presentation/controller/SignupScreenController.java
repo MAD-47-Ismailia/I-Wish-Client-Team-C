@@ -37,20 +37,19 @@ public class SignupScreenController implements Initializable {
     private Navigator navigator;
     private AuthRepository authRepo;
 
-  public SignupScreenController(AuthRepository authRepository, Navigator navigator) {
-    this.navigator=navigator;
-    this.authRepo=authRepository;
-    
-}
+    public SignupScreenController(AuthRepository authRepository, Navigator navigator) {
+      this.navigator = navigator;
+      this.authRepo = authRepository;
+      this.signupUseCase = new SignupUseCase(authRepository);
+    }
     @Override
     public void initialize(URL url, ResourceBundle rb) {
          //dependecy inversion which means usecase do not depend in any impl it just depend om the contract(authRepo)
-         AuthRepository  authRepo=new AuthRepositoryImpl();    
-         signupUseCase =new SignupUseCase(authRepo);
        
     }  
     @FXML
     private void onNavigateToLoginButtonClicked(ActionEvent event) {
+       
         navigator.navigateTo(NavigationRoutes.login);
       
     }
@@ -59,23 +58,19 @@ public class SignupScreenController implements Initializable {
     private void onCreateAccountClicked(ActionEvent event) {
         String fullName = fullNameField.getText();
         String userName = usernameField.getText();
-       String email = emailField.getText();
-       String password = passwordField.getText();
-       boolean isValid= signupUseCase.execute(fullName, userName, email, password);
-       
-       if(isValid) {
-       Alert myAlert1=new Alert(Alert.AlertType.INFORMATION);
-       myAlert1.setTitle("Signup Successful");
-       myAlert1.setContentText("Your data passed validation successfully.");
-       myAlert1.showAndWait();
-       
-       }
-       else{
-        Alert myAlert2=new Alert(Alert.AlertType.INFORMATION);
-       myAlert2.setTitle("Signup Failed");
-       myAlert2.setContentText("Invalid data,Please check your entered data");
-       myAlert2.showAndWait();
-       }
+        String email = emailField.getText();
+        String password = passwordField.getText();
+        boolean success = signupUseCase.execute(fullName, userName, email, password);
+
+        if (success) {
+            signupUseCase.signup(fullName, userName, email, password);
+          navigator.navigateTo(NavigationRoutes.login);
+    }  else {
+            Alert myAlert2 = new Alert(Alert.AlertType.INFORMATION);
+            myAlert2.setTitle("Signup Failed");
+            myAlert2.setContentText("Invalid data,Please check your entered data");
+            myAlert2.showAndWait();
+        }
     }
     
 }

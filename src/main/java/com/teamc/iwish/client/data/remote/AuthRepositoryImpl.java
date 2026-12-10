@@ -48,24 +48,8 @@ public class AuthRepositoryImpl implements AuthRepository {
     }
 
     @Override
-    public void signup(String fullname, String username, String email, String password) throws AuthException{
-        try {
-            ApiResponse response = apiClient.post(
-                    "auth/signup",
-                    gson.toJson(new SignupRequest(
-                            fullname, username, email, password
-                    ))
-            );
-
-            ensureSuccessful(response);
-
-        } catch (AuthException ex) {
-            throw ex;
-        } catch (Exception ex) {
-            throw new AuthException(
-                    "An error occurred while creating your account.", ex
-            );
-        }
+     public void signup(String fullname, String username, String email, String password) {
+          ApiResponse response= apiClient.post("auth/signup", gson.toJson(new SignupRequest(fullname,username,email,password)));
     }
 
     @Override

@@ -32,7 +32,6 @@
     <VBox.margin><Insets top="10"/></VBox.margin>
   </Label>
 
-  <!-- بتتملي من الكنترولر بالصور اللي جاية من الداتابيز -->
   <FlowPane fx:id="galleryPane" hgap="12" vgap="12">
     <VBox.margin><Insets top="2" bottom="8"/></VBox.margin>
   </FlowPane>
@@ -49,14 +48,13 @@
   </HBox>
 
   <VBox spacing="4">
-    <Label text="Category" styleClass="field-label"/>
-    <TextField fx:id="categoryField"/>
+    <Label text="Description" styleClass="field-label"/>
+    <TextField fx:id="descriptionField"/>
   </VBox>
-
-  <VBox spacing="4">
-    <Label text="Why I'd Love This" styleClass="field-label"/>
-    <TextField fx:id="reasonField"/>
-  </VBox>
+  <Button fx:id="addWishButton" text="+  Add Wish" styleClass="btn-add"
+          maxWidth="Infinity" onAction="#onAddWish">
+    <VBox.margin><Insets top="10"/></VBox.margin>
+  </Button>
 
   <HBox spacing="16">
     <VBox.margin><Insets top="4"/></VBox.margin>

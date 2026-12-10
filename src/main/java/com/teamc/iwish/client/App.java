@@ -2,6 +2,7 @@ package com.teamc.iwish.client;
 
 import com.teamc.iwish.client.data.remote.ApiClient;
 import com.teamc.iwish.client.data.remote.AuthRepositoryImpl;
+import com.teamc.iwish.client.data.remote.WishListRepositoryImpl;
 import com.teamc.iwish.client.domain.repository.AuthRepository;
 import com.teamc.iwish.client.domain.repository.WishListRepository;
 import com.teamc.iwish.client.presentation.navigation.NavigationManager;
@@ -26,12 +27,12 @@ public class App extends Application {
     public void start(Stage stage) throws IOException {
         ApiClient apiClient = new ApiClient();
         authRepo = new AuthRepositoryImpl(apiClient);
-        
+        wishListRepository = new WishListRepositoryImpl();
         Scene scene = new Scene(new StackPane(), 1024, 800);
         
         navigationManager = new NavigationManager(scene, authRepo,wishListRepository);
         stage.setScene(scene);
-        navigationManager.navigateTo(NavigationRoutes.login);
+       navigationManager.navigateTo(NavigationRoutes.wishlistMain);
 
         stage.show();
     }

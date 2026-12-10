@@ -16,7 +16,6 @@ import java.io.IOException;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-
 /**
  *
  * @author youssefmohamed
@@ -56,7 +55,7 @@ public class NavigationManager implements Navigator {
                 
                 }
                  if(controllerClass == ChatController.class) {
-                    return new ChatController();
+                    return new ChatController(this);
                 
                 }
                 

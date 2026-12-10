@@ -37,7 +37,7 @@ public class AddWishDialogController implements Initializable {
     @FXML private FlowPane galleryPane;
     @FXML private TextField nameField;
     @FXML private TextField priceField;
-    @FXML private TextField categoryField;
+    @FXML private TextField descriptionField;
     @FXML private TextField reasonField;
     @FXML private Button cancelButton;
     @FXML private Button saveButton;
@@ -46,7 +46,7 @@ public class AddWishDialogController implements Initializable {
     private List<MockWishItem> products;
     private MockWishItem selectedProduct;
     private WishListRepository wishListRepository;
-   private int userId;
+    private int userId;
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -85,7 +85,7 @@ public class AddWishDialogController implements Initializable {
      nameField.setEditable(false);
       priceField.setEditable(false);
        nameField.setEditable(false);
-       categoryField.setEditable(false);
+       descriptionField.setEditable(false);
        
     }
     private void selectProduct(MockWishItem product) {
@@ -94,7 +94,7 @@ public class AddWishDialogController implements Initializable {
 
     nameField.setText(product.getName());
     priceField.setText(String.valueOf(product.getPrice()));
-    categoryField.setText(product.getCategory());
+    descriptionField.setText(product.getCategory());
 
 }
 public void setWishListRepository(WishListRepository wishListRepository) {
@@ -132,5 +132,9 @@ public void setUserId(int userId) {
     
     public void setOnClose(Runnable onClose) {
     this.onClose = onClose;
+}
+    @FXML
+private void onAddWish(ActionEvent event) {
+
 }
 }

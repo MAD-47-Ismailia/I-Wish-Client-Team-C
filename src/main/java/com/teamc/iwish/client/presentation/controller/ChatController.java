@@ -4,8 +4,11 @@
  */
 package com.teamc.iwish.client.presentation.controller;
 
+import com.teamc.iwish.client.presentation.navigation.NavigationRoutes;
+import com.teamc.iwish.client.presentation.navigation.Navigator;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 
 /**
@@ -15,10 +18,23 @@ import javafx.fxml.Initializable;
  */
 public class ChatController implements Initializable {
 
+    private final Navigator navigator;
+
+    public ChatController(Navigator navigator) {
+        this.navigator = navigator;
+    }
+
     @Override
     public void initialize(URL url, ResourceBundle rb) {
     }
 
-  
-    
+    @FXML
+    private void goHome() {
+        navigator.navigateTo(NavigationRoutes.HomePage);
+    }
+
+    @FXML
+    private void goProfile() {
+        navigator.navigateTo(NavigationRoutes.wishlistMain);
+    }
 }

@@ -35,6 +35,6 @@ public class ChatController implements Initializable {
 
     @FXML
     private void goProfile() {
-        navigator.navigateTo(NavigationRoutes.wishlistMain);
+       
     }
 }

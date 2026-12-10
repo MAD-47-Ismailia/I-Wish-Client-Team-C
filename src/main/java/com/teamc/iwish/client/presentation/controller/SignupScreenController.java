@@ -45,7 +45,7 @@ public class SignupScreenController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
          //dependecy inversion which means usecase do not depend in any impl it just depend om the contract(authRepo)
-         AuthRepository  authRepo=new AuthRepositoryImpl();    
+      //   AuthRepository  authRepo=new AuthRepositoryImpl();    
          signupUseCase =new SignupUseCase(authRepo);
        
     }  

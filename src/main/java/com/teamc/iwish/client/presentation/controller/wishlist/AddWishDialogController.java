@@ -32,11 +32,7 @@ public class AddWishDialogController implements Initializable {
     @FXML private TextField nameField;
     @FXML private TextField priceField;
     @FXML private TextField descriptionField;
-
-    @FXML private TextField reasonField;
-
     @FXML private Button addWishButton;
-
     @FXML private Button cancelButton;
     @FXML private Button saveButton;
     private Runnable onClose;
@@ -48,45 +44,6 @@ public class AddWishDialogController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-
-      products = new ArrayList<>();
-
-      products.add(new MockWishItem(
-        1, "Laptop", "High performance laptop",
-        25000.0, "Electronics", "I need it for programming"
-       ));
-     products.add(new MockWishItem(
-        2, "Headphones", "Wireless noise cancelling headphones",
-        1500.0, "Electronics", "I need them for studying"
-     ));
-
-      products.add(new MockWishItem(
-        3, "Smart Watch", "Smart watch with fitness tracking",
-        3500.0, "Accessories", "I want to track my daily activity"
-      ));
-
-     products.add(new MockWishItem(
-        4, "Camera", "Digital camera with high resolution",
-        12000.0, "Photography", "I love taking photos"
-      ));
-     for(MockWishItem product:products){
-     
-     VBox card =new VBox(5);
-     
-     Label name=new Label(product.getName());
-     Label price =new Label(product.getPrice()+"EGP");
-     
-    card.getChildren().addAll(name,price);
-    galleryPane.getChildren().add(card);
-    card.setOnMouseClicked(event -> selectProduct(product));
-    
-     }
-     nameField.setEditable(false);
-      priceField.setEditable(false);
-       nameField.setEditable(false);
-       descriptionField.setEditable(false);
-       
-
         nameField.setEditable(false);
         priceField.setEditable(false);
         descriptionField.setEditable(false);
@@ -114,7 +71,6 @@ public class AddWishDialogController implements Initializable {
             card.setOnMouseClicked(event -> selectProduct(product));
             galleryPane.getChildren().add(card);
         }
-
     }
 
     private void selectProduct(Product product) {
@@ -124,15 +80,9 @@ public class AddWishDialogController implements Initializable {
         descriptionField.setText(product.getDescription());
     }
 
-
-    nameField.setText(product.getName());
-    priceField.setText(String.valueOf(product.getPrice()));
-    descriptionField.setText(product.getCategory());
-
     public void setUserId(int userId) {
         this.userId = userId;
     }
-
 
     @FXML
     private void onBrowse(MouseEvent event) {
@@ -166,16 +116,6 @@ public class AddWishDialogController implements Initializable {
     }
 
     public void setOnClose(Runnable onClose) {
-
-    this.onClose = onClose;
-}
-    @FXML
-private void onAddWish(ActionEvent event) {
-
-}
-}
-
         this.onClose = onClose;
     }
 }
-

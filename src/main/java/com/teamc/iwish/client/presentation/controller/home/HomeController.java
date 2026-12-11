@@ -6,9 +6,11 @@ package com.teamc.iwish.client.presentation.controller.home;
 
 import com.teamc.iwish.client.domain.repository.AuthRepository;
 import com.teamc.iwish.client.domain.repository.WishListRepository;
+import com.teamc.iwish.client.presentation.navigation.NavigationRoutes;
 import com.teamc.iwish.client.presentation.navigation.Navigator;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 
 
@@ -32,6 +34,10 @@ public class HomeController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
-    }    
+    }  
+    @FXML
+    private void goChat() {
+    navigator.navigateTo(NavigationRoutes.ChatPage);
+}
     
 }

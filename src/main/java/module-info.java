@@ -10,6 +10,7 @@ module com.teamc.iwish.client {
     opens com.teamc.iwish.client.presentation.controller.wishlist to javafx.fxml;
     opens com.teamc.iwish.client.presentation.controller.components to javafx.fxml;
     opens com.teamc.iwish.client.presentation.controller.home to javafx.fxml;
+   
 
     opens com.teamc.iwish.client.data.remote.request to com.google.gson;
     

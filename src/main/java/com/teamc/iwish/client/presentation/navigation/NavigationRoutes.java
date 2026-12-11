@@ -14,6 +14,7 @@ public class NavigationRoutes {
     public static String wishlistMain = "wishList/MainPage";
     public static String wishlistDialog = "wishList/AddWishDialog";
     public static String HomePage = "home/Home";
+    public static String ChatPage = "chat/chat";
 
     
 

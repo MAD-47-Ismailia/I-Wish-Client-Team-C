@@ -37,7 +37,12 @@ public class App extends Application {
         
         navigationManager = new NavigationManager(scene, authRepo,wishListRepository);
         stage.setScene(scene);
+
+       navigationManager.navigateTo(NavigationRoutes.ChatPage);
+
+
        navigationManager.navigateTo(NavigationRoutes.login);
+
 
         stage.show();
     }

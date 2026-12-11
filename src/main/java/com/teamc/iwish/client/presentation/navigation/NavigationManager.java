@@ -7,6 +7,7 @@ package com.teamc.iwish.client.presentation.navigation;
 import com.teamc.iwish.client.presentation.controller.SignupScreenController;
 import com.teamc.iwish.client.domain.repository.AuthRepository;
 import com.teamc.iwish.client.domain.repository.WishListRepository;
+import com.teamc.iwish.client.presentation.controller.ChatController;
 import com.teamc.iwish.client.presentation.controller.LoginScreenController;
 import com.teamc.iwish.client.presentation.controller.components.FriendWishCardController;
 import com.teamc.iwish.client.presentation.controller.home.HomeController;
@@ -15,7 +16,6 @@ import java.io.IOException;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-
 /**
  *
  * @author youssefmohamed
@@ -54,6 +54,11 @@ public class NavigationManager implements Navigator {
                     return new HomeController(wishListRepository, this);
                 
                 }
+                 if(controllerClass == ChatController.class) {
+                    return new ChatController(this);
+                
+                }
+                
 
                 try {
                     return controllerClass.getDeclaredConstructor().newInstance();

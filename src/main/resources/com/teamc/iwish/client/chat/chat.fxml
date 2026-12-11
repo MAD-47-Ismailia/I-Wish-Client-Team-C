@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.teamc.iwish.client.presentation.controller.ChatController"
+            styleClass="msg-page" prefWidth="1600" prefHeight="1000">
+  <stylesheets>
+    <URL value="@../home/home.css"/>
+    <URL value="@chat.css"/>
+    <URL value="@../components/message-components.css"/>
+  </stylesheets>
+
+  <left>
+    <VBox styleClass="rail" alignment="TOP_CENTER" spacing="30" prefWidth="120" minWidth="120">
+      <padding><Insets top="28" bottom="60"/></padding>
+      <Label text="🎁" styleClass="logo"/>
+      <Button text="🏠" styleClass="nav-btn" onAction="#goHome"/>
+      <StackPane maxWidth="75">
+        <Button text="👥" styleClass="nav-btn"/>
+        <Label text="2" styleClass="badge" StackPane.alignment="TOP_RIGHT" mouseTransparent="true"/>
+      </StackPane>
+      <StackPane maxWidth="75">
+        <Button text="💬" styleClass="nav-btn, nav-active"/>
+        <Label text="3" styleClass="badge" StackPane.alignment="TOP_RIGHT" mouseTransparent="true"/>
+      </StackPane>
+      <StackPane maxWidth="75">
+        <Button text="🔔" styleClass="nav-btn"/>
+        <Label text="4" styleClass="badge" StackPane.alignment="TOP_RIGHT" mouseTransparent="true"/>
+      </StackPane>
+      <Button text="👤" styleClass="nav-btn" onAction="#goProfile"/>
+      <Region VBox.vgrow="ALWAYS"/>
+      <Label text="YM" styleClass="me"/>
+    </VBox>
+  </left>
+
+  <center>
+    <HBox>
+      <VBox styleClass="conv-panel" spacing="20" prefWidth="410" minWidth="410" maxWidth="410">
+        <padding><Insets top="40" right="16" bottom="24" left="16"/></padding>
+        <Label text="Messages 💬" styleClass="msg-title"/>
+        <HBox styleClass="filters" maxWidth="-Infinity">
+          <Button text="All" styleClass="filter, filter-active"/>
+          <Button text="1-to-1" styleClass="filter"/>
+          <Button text="Secret Squad" styleClass="filter"/>
+        </HBox>
+
+        <HBox styleClass="conv-item, conv-selected" spacing="16" alignment="CENTER_LEFT">
+          <padding><Insets top="14" right="16" bottom="14" left="16"/></padding>
+          <StackPane styleClass="conv-avatar" minWidth="60" minHeight="60" maxWidth="60" maxHeight="60">
+            <Label text="SA" styleClass="conv-initials"/>
+          </StackPane>
+          <VBox spacing="4">
+            <Label text="Sara Adel" styleClass="conv-name"/>
+            <Label text="Let’s surprise Mona with…" styleClass="conv-preview"/>
+          </VBox>
+        </HBox>
+
+        <HBox styleClass="conv-item" spacing="16" alignment="CENTER_LEFT">
+          <padding><Insets top="14" right="16" bottom="14" left="16"/></padding>
+          <StackPane styleClass="conv-avatar" style="-fx-background-color: #FFB800;" minWidth="60" minHeight="60" maxWidth="60" maxHeight="60">
+            <Label text="OK" styleClass="conv-initials"/>
+          </StackPane>
+          <VBox spacing="4">
+            <Label text="Omar Khaled" styleClass="conv-name"/>
+            <Label text="Sent you a photo 📷" styleClass="conv-preview"/>
+          </VBox>
+        </HBox>
+
+        <HBox styleClass="conv-item" spacing="16" alignment="CENTER_LEFT">
+          <padding><Insets top="14" right="16" bottom="14" left="16"/></padding>
+          <StackPane styleClass="conv-avatar" style="-fx-background-color: transparent;" minWidth="60" minHeight="60" maxWidth="60" maxHeight="60">
+            <Label text="🤫" style="-fx-font-size: 28px;"/>
+          </StackPane>
+          <VBox spacing="4">
+            <Label text="🤫 Secret Squad: 4 Friends" styleClass="conv-name"/>
+            <Label text="Keyboard gift plan" styleClass="conv-preview"/>
+          </VBox>
+        </HBox>
+
+        <Region VBox.vgrow="ALWAYS"/>
+        <Hyperlink text="Empty chat view →" styleClass="home-link"/>
+      </VBox>
+
+      <VBox HBox.hgrow="ALWAYS">
+        <HBox styleClass="chat-header" spacing="16" alignment="CENTER_LEFT">
+          <padding><Insets top="20" right="30" bottom="20" left="30"/></padding>
+          <StackPane styleClass="header-avatar" minWidth="60" minHeight="60" maxWidth="60" maxHeight="60">
+            <Label text="SA" styleClass="conv-initials"/>
+          </StackPane>
+          <VBox spacing="4">
+            <Label text="Sara Adel" styleClass="chat-name"/>
+            <Label text="@sara_a • online" styleClass="conv-preview"/>
+          </VBox>
+        </HBox>
+
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="msg-scroll" VBox.vgrow="ALWAYS">
+          <VBox spacing="26">
+            <padding><Insets top="40" right="40" bottom="40" left="30"/></padding>
+            <HBox alignment="CENTER_LEFT">
+              <Label text="Hey! Did you pick the espresso maker yet?" styleClass="bubble, bubble-received" wrapText="true" maxWidth="480"/>
+            </HBox>
+            <HBox alignment="CENTER_RIGHT">
+              <Label text="Almost — Karim wants to chip in too 🎉" styleClass="bubble, bubble-sent" wrapText="true" maxWidth="480"/>
+            </HBox>
+            <HBox alignment="CENTER_LEFT">
+              <Label text="Perfect, let’s do a reveal video 🎬" styleClass="bubble, bubble-received" wrapText="true" maxWidth="480"/>
+            </HBox>
+          </VBox>
+        </ScrollPane>
+
+        <HBox spacing="20" alignment="CENTER">
+          <padding><Insets top="16" right="40" bottom="24" left="30"/></padding>
+          <TextField promptText="Type a message..." styleClass="msg-input" HBox.hgrow="ALWAYS"/>
+          <Button text="Send" styleClass="send-btn"/>
+        </HBox>
+      </VBox>
+    </HBox>
+  </center>
+</BorderPane>

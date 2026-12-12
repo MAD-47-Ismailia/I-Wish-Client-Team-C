@@ -1,5 +1,5 @@
 
-package com.teamc.iwish.client.data.remote;
+package com.teamc.iwish.client.data.remote.clients;
 
 import java.net.http.HttpClient;
 import java.time.Duration;

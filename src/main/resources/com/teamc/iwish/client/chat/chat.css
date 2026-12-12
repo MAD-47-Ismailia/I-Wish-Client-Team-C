@@ -26,3 +26,76 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to ed
     -fx-background-color: #FF3B6B; -fx-text-fill: white; -fx-font-weight: bold;
     -fx-font-size: 17px; -fx-background-radius: 30px; -fx-padding: 16px 36px; -fx-cursor: hand;
 }
+
+.conv-item {
+    -fx-background-color: transparent;
+    -fx-background-radius: 18px;
+    -fx-cursor: hand;
+}
+
+.conv-item:hover {
+    -fx-background-color: #FFF0F4;
+}
+
+.conv-selected {
+    -fx-background-color: #FFEAF1;
+    -fx-background-radius: 18px;
+}
+
+.filter {
+    -fx-background-color: #FFF0F4;
+    -fx-text-fill: #8B5366;
+    -fx-background-radius: 20px;
+    -fx-padding: 10px 16px;
+    -fx-cursor: hand;
+}
+
+.filter-active {
+    -fx-background-color: #FF3B6B;
+    -fx-text-fill: white;
+}
+
+.empty-chat {
+    -fx-background-color: #FFF9FA;
+    -fx-padding: 40px;
+}
+
+.empty-chat-icon {
+    -fx-font-size: 70px;
+}
+
+.empty-chat-title {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2B1B17;
+    -fx-text-alignment: center;
+}
+
+.empty-chat-description {
+    -fx-font-size: 15px;
+    -fx-text-fill: #987E85;
+    -fx-text-alignment: center;
+    -fx-max-width: 400px;
+}
+
+.chat-content {
+    -fx-background-color: #FFF9FA;
+}
+
+.bubble {
+    -fx-padding: 15px 20px;
+    -fx-background-radius: 18px;
+    -fx-font-size: 15px;
+}
+
+.bubble-sent {
+    -fx-background-color: #FF3B6B;
+    -fx-text-fill: white;
+}
+
+.bubble-received {
+    -fx-background-color: white;
+    -fx-text-fill: #2B1B17;
+    -fx-border-color: #F7DDE6;
+    -fx-border-radius: 18px;
+}

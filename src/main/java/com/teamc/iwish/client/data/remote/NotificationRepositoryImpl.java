@@ -4,6 +4,8 @@
  */
 package com.teamc.iwish.client.data.remote;
 
+import com.teamc.iwish.client.data.remote.clients.ApiResponse;
+import com.teamc.iwish.client.data.remote.clients.ApiClient;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import com.teamc.iwish.client.domain.entity.Notification;

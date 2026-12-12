@@ -2,9 +2,11 @@ package com.teamc.iwish.client;
 
 import com.teamc.iwish.client.data.remote.ApiClient;
 import com.teamc.iwish.client.data.remote.AuthRepositoryImpl;
+import com.teamc.iwish.client.data.remote.NotificationRepositoryImpl;
 import com.teamc.iwish.client.data.remote.WishListRepositoryImpl;
 import com.teamc.iwish.client.domain.Exceptions.AuthException;
 import com.teamc.iwish.client.domain.repository.AuthRepository;
+import com.teamc.iwish.client.domain.repository.NotificationRepository;
 import com.teamc.iwish.client.domain.repository.WishListRepository;
 import com.teamc.iwish.client.presentation.navigation.NavigationManager;
 import com.teamc.iwish.client.presentation.navigation.NavigationRoutes;
@@ -35,7 +37,8 @@ public class App extends Application {
         wishListRepository = new WishListRepositoryImpl();
         Scene scene = new Scene(new StackPane(), 1024, 800);
         
-        navigationManager = new NavigationManager(scene, authRepo,wishListRepository);
+        NotificationRepository notificationRepository = new NotificationRepositoryImpl(apiClient);
+        navigationManager = new NavigationManager(scene, authRepo, wishListRepository, notificationRepository);
         stage.setScene(scene);
 
        navigationManager.navigateTo(NavigationRoutes.ChatPage);

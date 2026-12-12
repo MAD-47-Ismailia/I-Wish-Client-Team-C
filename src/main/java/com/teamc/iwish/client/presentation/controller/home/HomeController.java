@@ -38,6 +38,10 @@ public class HomeController implements Initializable {
     @FXML
     private void goChat() {
     navigator.navigateTo(NavigationRoutes.ChatPage);
+} 
+    @FXML
+    private void goNotifications() {
+    navigator.navigateTo(NavigationRoutes.NotificationPage);
 }
     
 }

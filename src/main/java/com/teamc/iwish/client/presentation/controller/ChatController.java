@@ -39,6 +39,6 @@ public class ChatController implements Initializable {
     }
     @FXML
     private void goNotifications() {
-    navigator.navigateTo(NavigationRoutes.NotificationPage);
-}
+        navigator.navigateTo(NavigationRoutes.NotificationPage);
+    }
 }

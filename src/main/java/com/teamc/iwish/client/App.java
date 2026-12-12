@@ -1,6 +1,6 @@
 package com.teamc.iwish.client;
 
-import com.teamc.iwish.client.data.remote.ApiClient;
+import com.teamc.iwish.client.data.remote.clients.ApiClient;
 import com.teamc.iwish.client.data.remote.AuthRepositoryImpl;
 import com.teamc.iwish.client.data.remote.NotificationRepositoryImpl;
 import com.teamc.iwish.client.data.remote.WishListRepositoryImpl;

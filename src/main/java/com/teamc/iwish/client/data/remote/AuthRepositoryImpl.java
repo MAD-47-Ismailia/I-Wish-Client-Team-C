@@ -11,6 +11,7 @@ import com.teamc.iwish.client.data.remote.request.SignupRequest;
 import com.teamc.iwish.client.data.remote.request.ValidateEmailRequest;
 import com.teamc.iwish.client.data.remote.request.ValidateUsernameRequest;
 import com.teamc.iwish.client.domain.Exceptions.AuthException;
+import com.teamc.iwish.client.domain.entity.CurrentUser;
 import com.teamc.iwish.client.domain.repository.AuthRepository;
 import java.util.Map;
 
@@ -30,22 +31,24 @@ public class AuthRepositoryImpl implements AuthRepository {
 
     @Override
     public void login(String email, String password) throws AuthException{
-        try {
-            ApiResponse response = apiClient.post(
-                    "auth/login",
-                    gson.toJson(new LoginRequest(email, password))
-            );
+    try {
+        ApiResponse response = apiClient.post(
+                "auth/login",
+                gson.toJson(new LoginRequest(email, password))
+        );
 
-            ensureSuccessful(response);
-        } catch (AuthException ex) {
-            
-            throw ex;
-        } catch (Exception ex) {
-            throw new AuthException(
-                    "An error occurred while logging in.", ex
-            );
-        }    
+        ensureSuccessful(response);
+
+        Map<String, Object> result = gson.fromJson(response.getBody(), Map.class);
+        Map<String, Object> user = (Map<String, Object>) result.get("user");
+        CurrentUser.setId(((Number) user.get("id")).intValue());
+
+    } catch (AuthException ex) {
+        throw ex;
+    } catch (Exception ex) {
+        throw new AuthException("An error occurred while logging in.", ex);
     }
+}
 
     @Override
      public void signup(String fullname, String username, String email, String password) {

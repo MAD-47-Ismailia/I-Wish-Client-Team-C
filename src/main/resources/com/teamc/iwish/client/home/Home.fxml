@@ -26,7 +26,7 @@
         <Label text="3" styleClass="badge" StackPane.alignment="TOP_RIGHT"/>
       </StackPane>
       <StackPane maxWidth="75">
-        <Button text="🔔" styleClass="nav-btn"/>
+        <Button text="🔔" styleClass="nav-btn" onAction="#goNotifications"/>
         <Label text="4" styleClass="badge" StackPane.alignment="TOP_RIGHT"/>
       </StackPane>
       <Button text="👤" styleClass="nav-btn"/>

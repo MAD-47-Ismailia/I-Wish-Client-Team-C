@@ -34,7 +34,7 @@ public class ChatWebSocketClient extends WebSocketClient {
     }
 
     public ChatWebSocketClient(Listener listener) {
-        super(URI.create("ws://localhost:8001"));
+        super(URI.create("http://localhost:8001"));
 
         if (listener == null) {
             throw new IllegalArgumentException(

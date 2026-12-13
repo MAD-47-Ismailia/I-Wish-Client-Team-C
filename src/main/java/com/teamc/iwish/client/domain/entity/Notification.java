@@ -22,6 +22,7 @@ public class Notification {
     private int contributionId;
 
     private String message;
+    private String type;
 
     public Notification(int id, int userId, int contributionId, String message) {
         this.id = id;
@@ -34,4 +35,5 @@ public class Notification {
     public int getUserId() { return userId; }
     public int getContributionId() { return contributionId; }
     public String getMessage() { return message; }
+    public String getType() { return type; }
 }

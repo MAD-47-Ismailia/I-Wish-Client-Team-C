@@ -9,7 +9,7 @@
             styleClass="home" prefWidth="1600" prefHeight="1000">
   <stylesheets>
     <URL value="@../home/home.css"/>
-    <URL value="@notifications.css"/>
+    <URL value="@notification.css"/>
   </stylesheets>
 
   <left>
@@ -45,19 +45,6 @@
             <Label text="Notifications &amp; Activity 🔔" styleClass="home-title"/>
             <Label text="Gift completions, reveal videos, recent messages, and friend request updates." styleClass="home-subtitle"/>
           </VBox>
-          <Region HBox.hgrow="ALWAYS"/>
-          <Hyperlink text="View empty state →" styleClass="home-link" alignment="TOP_RIGHT"/>
-        </HBox>
-
-        <HBox alignment="CENTER_LEFT">
-          <HBox styleClass="filters" maxWidth="-Infinity">
-            <Button text="All" styleClass="filter, filter-active"/>
-            <Button text="Gifts &amp; Videos" styleClass="filter"/>
-            <Button text="Recent Messages" styleClass="filter"/>
-            <Button text="Friend Status" styleClass="filter"/>
-          </HBox>
-          <Region HBox.hgrow="ALWAYS"/>
-          <Button text="Mark All Read" styleClass="mark-read-btn"/>
         </HBox>
 
         <VBox fx:id="notificationList" styleClass="notif-panel"/>

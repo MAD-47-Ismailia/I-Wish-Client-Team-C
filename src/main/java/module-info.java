@@ -1,10 +1,12 @@
 module com.teamc.iwish.client {
     requires javafx.controls;
     requires javafx.fxml;
+    requires javafx.media;
     requires java.net.http;
     requires java.base;
     requires com.google.gson;
     requires org.java_websocket;
+  
 
     opens com.teamc.iwish.client to javafx.fxml;
     opens com.teamc.iwish.client.presentation.controller to javafx.fxml;

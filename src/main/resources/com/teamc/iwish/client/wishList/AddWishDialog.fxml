@@ -21,14 +21,8 @@
     <Button fx:id="closeButton" text="✕" styleClass="close-btn" onAction="#onCancel"/>
   </HBox>
 
-  <VBox fx:id="dropZone" alignment="CENTER" prefHeight="130" spacing="8"
-        styleClass="drop-zone" onMouseClicked="#onBrowse">
-    <VBox.margin><Insets top="8"/></VBox.margin>
-    <Label text="📷" styleClass="drop-icon"/>
-    <Label text="Click to browse gallery or drag and drop photo here" styleClass="drop-text"/>
-  </VBox>
 
-  <Label text="Or choose from trending wishlist gallery:" styleClass="gallery-title">
+  <Label text="Choose from the wishlist gallery:" styleClass="gallery-title">
     <VBox.margin><Insets top="10"/></VBox.margin>
   </Label>
 
@@ -51,10 +45,7 @@
     <Label text="Description" styleClass="field-label"/>
     <TextField fx:id="descriptionField"/>
   </VBox>
-  <Button fx:id="addWishButton" text="+  Add Wish" styleClass="btn-add"
-          maxWidth="Infinity" onAction="#onAddWish">
-    <VBox.margin><Insets top="10"/></VBox.margin>
-  </Button>
+
 
   <HBox spacing="16">
     <VBox.margin><Insets top="4"/></VBox.margin>

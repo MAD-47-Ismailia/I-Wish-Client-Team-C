@@ -39,7 +39,7 @@ public class ApiResponse {
         return statusCode == -1;
     }
 
-    public String getError() {
+   public String getError() {
         if (error != null) {
             return error;
         }

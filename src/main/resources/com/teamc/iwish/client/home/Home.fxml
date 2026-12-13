@@ -29,7 +29,7 @@
         <Button text="🔔" styleClass="nav-btn" onAction="#goNotifications"/>
         <Label text="4" styleClass="badge" StackPane.alignment="TOP_RIGHT"/>
       </StackPane>
-      <Button text="👤" styleClass="nav-btn"/>
+     <Button text="👤" styleClass="nav-btn" onAction="#goProfile"/>
       <Region VBox.vgrow="ALWAYS"/>
       <Label text="MA" styleClass="me"/>
     </VBox>

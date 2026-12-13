@@ -1,0 +1,63 @@
+.profile-panel, .wish-item {
+    -fx-background-color: white; -fx-background-radius: 20px;
+    -fx-border-color: #F7DDE6; -fx-border-radius: 20px;
+    -fx-effect: dropshadow(gaussian, rgba(43,27,23,0.08), 16, 0, 0, 4);
+}
+.wish-item { -fx-padding: 20px; }
+
+.profile-avatar {
+    -fx-background-color: #FFB800; -fx-background-radius: 65px;
+    -fx-min-width: 130px; -fx-min-height: 130px; -fx-alignment: center;
+    -fx-text-fill: white; -fx-font-size: 46px;
+}
+.profile-bio { -fx-text-fill: #2B1B17; -fx-font-size: 16px; }
+.stat-number { -fx-text-fill: #2B1B17; -fx-font-size: 26px; }
+
+.wish-image {
+    -fx-background-color: #FFEAF1; -fx-background-radius: 16px;
+    -fx-min-width: 150px; -fx-min-height: 150px;
+    -fx-max-width: 150px; -fx-max-height: 150px;
+}
+.wish-icon { -fx-font-size: 54px; }
+.empty-icon { -fx-font-size: 58px; }
+.wish-name { -fx-text-fill: #2B1B17; -fx-font-size: 19px; }
+
+.add-btn, .outline-btn, .remove-btn {
+    -fx-background-radius: 14px; -fx-border-radius: 14px;
+    -fx-font-size: 16px; -fx-padding: 0; -fx-cursor: hand;
+}
+.add-btn { -fx-background-color: #FF3B6B; -fx-text-fill: white; }
+.outline-btn { -fx-background-color: white; -fx-border-color: #F7DDE6; -fx-border-width: 2px; -fx-text-fill: #2B1B17; }
+.remove-btn { -fx-background-color: #D92D20; -fx-text-fill: white; }
+
+.home-title, .panel-title, .stat-number, .wish-name, .profile-avatar {
+    -fx-font-family: "Fredoka"; -fx-font-weight: bold;
+}
+.home-subtitle, .panel-text, .profile-bio, .home-link { -fx-font-family: "Nunito"; }
+.add-btn, .outline-btn, .remove-btn { -fx-font-family: "Nunito"; -fx-font-weight: bold; }
+
+.remove-dialog {
+    -fx-background-color: white;
+    -fx-background-radius: 28;
+}
+.remove-dialog-icon { -fx-font-size: 44px; }
+.remove-dialog-title { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2b1810; }
+.remove-dialog-text { -fx-font-size: 15px; -fx-text-fill: #7a5a50; }
+.keep-btn {
+    -fx-background-color: white;
+    -fx-border-color: #fbd5e0;
+    -fx-border-width: 2;
+    -fx-border-radius: 18;
+    -fx-background-radius: 18;
+    -fx-font-weight: bold;
+    -fx-padding: 14 0;
+    -fx-cursor: hand;
+}
+.confirm-remove-btn {
+    -fx-background-color: #dc2f1f;
+    -fx-text-fill: white;
+    -fx-background-radius: 18;
+    -fx-font-weight: bold;
+    -fx-padding: 14 0;
+    -fx-cursor: hand;
+}

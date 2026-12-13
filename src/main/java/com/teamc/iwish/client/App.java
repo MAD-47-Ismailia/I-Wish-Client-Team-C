@@ -49,7 +49,7 @@ public class App extends Application {
        navigationManager.navigateTo(NavigationRoutes.ChatPage);
 
 
-       navigationManager.navigateTo(NavigationRoutes.login);
+       navigationManager.navigateTo(NavigationRoutes.Signup);
 
 
         stage.show();

@@ -44,4 +44,9 @@ public class HomeController implements Initializable {
     navigator.navigateTo(NavigationRoutes.NotificationPage);
 }
     
+        @FXML
+    private void goProfile() {
+        navigator.navigateTo("profile/Profile");
+    }
+    
 }

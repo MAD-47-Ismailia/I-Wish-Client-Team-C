@@ -12,6 +12,7 @@ import com.teamc.iwish.client.domain.repository.WishListRepository;
 import com.teamc.iwish.client.presentation.controller.ChatController;
 import com.teamc.iwish.client.presentation.controller.auth.LoginScreenController;
 import com.teamc.iwish.client.presentation.controller.NotificationController;
+import com.teamc.iwish.client.presentation.controller.ProfileController;
 import com.teamc.iwish.client.presentation.controller.home.HomeController;
 import com.teamc.iwish.client.presentation.controller.wishlist.MainController;
 import java.io.IOException;
@@ -71,6 +72,9 @@ public class NavigationManager implements Navigator {
                 }
                 if (controllerClass == NotificationController.class) {
                     return new NotificationController(this, notificationRepository);
+                }
+                if (controllerClass == ProfileController.class) {
+                    return new ProfileController(this);
                 }
 
                 try {

@@ -12,6 +12,7 @@ import com.teamc.iwish.client.domain.repository.WishListRepository;
 import com.teamc.iwish.client.presentation.controller.ChatController;
 import com.teamc.iwish.client.presentation.controller.auth.LoginScreenController;
 import com.teamc.iwish.client.presentation.controller.NotificationController;
+import com.teamc.iwish.client.presentation.controller.ProfileController;
 import com.teamc.iwish.client.presentation.controller.home.HomeController;
 import com.teamc.iwish.client.presentation.controller.wishlist.MainController;
 import java.io.IOException;
@@ -99,59 +100,43 @@ public class NavigationManager implements Navigator {
                     )
             );
 
-            loader.setControllerFactory(this::createController);
+            loader.setControllerFactory(controllerClass -> {
 
+                if (controllerClass == LoginScreenController.class) {
+                    return new LoginScreenController(authRepository, this);
+                }
+                if (controllerClass == MainController.class) {
+                   return new MainController(this, wishListRepository);
+                }
+                if(controllerClass == SignupScreenController.class) {
+                    return new SignupScreenController(authRepository, this);
+                }
+                if(controllerClass == HomeController.class) {
+                    return new HomeController(wishListRepository, this);
+                }
+                if (controllerClass == ChatController.class) {
+                    return new ChatController(this, chatRepository);
+                }
+                if (controllerClass == NotificationController.class) {
+                    return new NotificationController(this, notificationRepository);
+                }
+                if (controllerClass == ProfileController.class) {
+                    return new ProfileController(this);
+                }
+
+                try {
+                    return controllerClass.getDeclaredConstructor().newInstance();
+                } catch (Exception e) {
+                    throw new RuntimeException("Failed to create controller: " + controllerClass.getName(), e);
+                }    
+            });
+            
             Parent root = loader.load();
             contentContainer.getChildren().setAll(root);
 
         } catch (IOException e) {
             System.err.println("Failed to navigate to: " + screen);
             e.printStackTrace();
-        }
-    }
-
-    private Object createController(Class<?> controllerClass) {
-
-        if (controllerClass == LoginScreenController.class) {
-            return new LoginScreenController(authRepository, this);
-        }
-
-        if (controllerClass == SignupScreenController.class) {
-            return new SignupScreenController(authRepository, this);
-        }
-
-        if (controllerClass == MainController.class) {
-            return new MainController(this, wishListRepository);
-        }
-
-        if (controllerClass == HomeController.class) {
-            return new HomeController(wishListRepository, this);
-        }
-
-        if (controllerClass == ChatController.class) {
-            return new ChatController(
-                    this,
-                    chatRepository,
-                    connectionManager
-            );
-        }
-
-        if (controllerClass == NotificationController.class) {
-            return new NotificationController(
-                    this,
-                    notificationRepository
-            );
-        }
-
-        try {
-            return controllerClass.getDeclaredConstructor().newInstance();
-
-        } catch (Exception e) {
-            throw new RuntimeException(
-                    "Failed to create controller: "
-                    + controllerClass.getName(),
-                    e
-            );
         }
     }
 

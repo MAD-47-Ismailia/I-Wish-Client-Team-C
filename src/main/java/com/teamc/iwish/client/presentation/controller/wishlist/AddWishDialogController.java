@@ -6,6 +6,8 @@ package com.teamc.iwish.client.presentation.controller.wishlist;
 
 import com.teamc.iwish.client.domain.entity.Product;
 import com.teamc.iwish.client.domain.repository.WishListRepository;
+import com.teamc.iwish.client.presentation.controller.components.AppDialog;
+import com.teamc.iwish.client.presentation.controller.components.ProductImage;
 import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
@@ -18,6 +20,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
 /**
@@ -59,15 +62,11 @@ public class AddWishDialogController implements Initializable {
         galleryPane.getChildren().clear();
 
         for (Product product : products) {
-            VBox card = new VBox(5);
+                        Label gift = new Label("🎁");
+            gift.getStyleClass().add("card-placeholder");
 
-            Label image = new Label("🎁");
-            image.getStyleClass().add("card-placeholder");
-
-            Label name = new Label(product.getName());
-            Label price = new Label(product.getPrice() + " EGP");
-
-            card.getChildren().addAll(image, name, price);
+            StackPane card = new StackPane(gift);
+            ProductImage.load(card, product.getImageUrl(), 56);
             card.setOnMouseClicked(event -> selectProduct(product));
             galleryPane.getChildren().add(card);
         }
@@ -94,18 +93,43 @@ public class AddWishDialogController implements Initializable {
         // TODO
     }
 
-    @FXML
+   // @FXML
+//    private void onSave(ActionEvent event) {
+//        if (selectedProduct == null) {
+//            Alert alert = new Alert(Alert.AlertType.WARNING);
+//            alert.setContentText("Please select a product first.");
+//            alert.showAndWait();
+//            return;
+//        }
+//        int productId = selectedProduct.getId();
+//        wishListRepository.addProductToUserProductTable(userId, productId);
+//
+//        onCancel(event);
+//    }
+    
+        @FXML
+   
     private void onSave(ActionEvent event) {
         if (selectedProduct == null) {
-            Alert alert = new Alert(Alert.AlertType.WARNING);
-            alert.setContentText("Please select a product first.");
-            alert.showAndWait();
+            showError("Pick a product", "Please select a product first.");
             return;
         }
-        int productId = selectedProduct.getId();
-        wishListRepository.addProductToUserProductTable(userId, productId);
+        try {
+            wishListRepository.addProductToUserProductTable(userId, selectedProduct.getId());
+            onCancel(event);
+        } catch (RuntimeException ex) {
+            System.out.println("Add wish failed: " + ex.getMessage());
+            String text = ex.getMessage() == null ? "" : ex.getMessage();
+            if (text.contains("409") || text.contains("already")) {
+                showError("Already on your wishlist", "You've already added this item. Pick a different one!");
+            } else {
+                showError("Couldn't add the wish", "Something went wrong. Please try again.");
+            }
+        }
+    }
 
-        onCancel(event);
+    private void showError(String title, String message) {
+        AppDialog.notice(saveButton.getScene().getWindow(), "😕", title, message);
     }
 
     @FXML
@@ -118,4 +142,6 @@ public class AddWishDialogController implements Initializable {
     public void setOnClose(Runnable onClose) {
         this.onClose = onClose;
     }
+    
+    
 }

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      alignment="CENTER" spacing="12" prefWidth="480"
+      styleClass="app-dialog" maxWidth="-Infinity" maxHeight="-Infinity">
+  <stylesheets>
+    <URL value="@dialog.css"/>
+  </stylesheets>
+  <padding><Insets top="32" right="32" bottom="32" left="32"/></padding>
+
+  <Label fx:id="iconLabel" styleClass="app-dialog-icon"/>
+  <Label fx:id="titleLabel" styleClass="app-dialog-title"/>
+  <Label fx:id="messageLabel" styleClass="app-dialog-text"
+         wrapText="true" textAlignment="CENTER"/>
+
+  <HBox spacing="16">
+    <VBox.margin><Insets top="16"/></VBox.margin>
+    <Button fx:id="noButton" styleClass="app-btn-light"
+            maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+    <Button fx:id="yesButton" styleClass="app-btn-primary"
+            maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+  </HBox>
+</VBox>

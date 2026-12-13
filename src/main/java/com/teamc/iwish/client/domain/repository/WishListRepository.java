@@ -3,6 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
  */
 package com.teamc.iwish.client.domain.repository;
+import com.teamc.iwish.client.data.remote.clients.ApiClient;
+import com.teamc.iwish.client.data.remote.clients.ApiResponse;
 
 import com.teamc.iwish.client.domain.entity.Product;
 import java.util.List;

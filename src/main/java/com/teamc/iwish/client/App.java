@@ -68,8 +68,7 @@ public class App extends Application {
         stage.setTitle("i-Wish");
         stage.setScene(scene);
 
-        // Start at login.
-        navigationManager.navigateTo(NavigationRoutes.login);
+       navigationManager.navigateTo(NavigationRoutes.Signup);
 
         stage.show();
     }

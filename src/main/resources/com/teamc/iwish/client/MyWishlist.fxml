@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.teamc.iwish.client.MyWishlistController"
+            styleClass="home" prefWidth="1600" prefHeight="1000">
+  <stylesheets>
+    <URL value="@styles.css"/>
+    <URL value="@home/home.css"/>
+  </stylesheets>
+
+  <left>
+    <VBox styleClass="rail" alignment="TOP_CENTER" spacing="30" prefWidth="120" minWidth="120">
+      <padding><Insets top="28" bottom="60"/></padding>
+      <Label text="🎁" styleClass="logo"/>
+      <Button text="🏠" styleClass="nav-btn" onAction="#goHome"/>
+      <Region VBox.vgrow="ALWAYS"/>
+      <Label text="MA" styleClass="me"/>
+    </VBox>
+  </left>
+
+  <center>
+    <ScrollPane fitToWidth="true" styleClass="home-scroll">
+      <VBox spacing="32">
+        <padding><Insets top="40" right="40" bottom="40" left="40"/></padding>
+
+        <VBox spacing="8">
+          <Label text="My Wishlist 🎁" styleClass="home-title"/>
+          <Label text="Progress bars show how close your friends are to surprising you." styleClass="home-subtitle"/>
+        </VBox>
+
+        <FlowPane fx:id="wishGrid" hgap="24" vgap="24"/>
+      </VBox>
+    </ScrollPane>
+  </center>
+</BorderPane>

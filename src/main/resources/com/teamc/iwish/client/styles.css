@@ -288,3 +288,42 @@
     -fx-text-fill: -fx-color-ink-muted;
     -fx-font-size: 14px;
 }
+
+/* Invalid input */
+.input-invalid {
+    -fx-border-color: -fx-color-danger !important;
+    -fx-border-width: 1.5px;
+}
+
+/* Validation error message */
+.validation-error {
+    -fx-text-fill: -fx-color-danger;
+    -fx-font-family: "Nunito";
+    -fx-font-size: 11px;
+}
+
+/* Password visibility button */
+.password-toggle {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-color-ink-muted;
+    -fx-font-size: 17px;
+    -fx-padding: 5px 10px;
+    -fx-cursor: hand;
+}
+
+.password-toggle:hover {
+    -fx-text-fill: -fx-color-primary;
+}
+
+/* Password input container */
+.password-container {
+    -fx-background-color: white;
+    -fx-background-radius: 8px;
+    -fx-border-color: -fx-color-border;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+}
+
+.password-container:focused-within {
+    -fx-border-color: -fx-color-primary;
+}

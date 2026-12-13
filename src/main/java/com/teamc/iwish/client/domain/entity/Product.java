@@ -13,6 +13,7 @@ public class Product {
     String name;
     String description;
     Double price;
+    String imageUrl;     
     
     public Product(
             int id,
@@ -41,4 +42,6 @@ public class Product {
     public Double getPrice() {
         return this.price;
     }
+    public String getImageUrl() { return imageUrl; }
+
 }

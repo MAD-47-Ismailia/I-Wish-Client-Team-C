@@ -4,10 +4,14 @@
  */
 package com.teamc.iwish.client.domain.repository;
 
+import com.teamc.iwish.client.domain.entity.Product;
+import java.util.List;
+
 /**
  *
  * @author DAR_MR
  */
 public interface WishListRepository {
+    public List<Product> getProducts();
     public void addProductToUserProductTable(int userId, int productId);
 }

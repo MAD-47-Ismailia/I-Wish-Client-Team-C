@@ -1,0 +1,32 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : Dec 11, 2026, 2:43:05 PM
+    Author     : DAR_MR
+*/
+
+.notif-panel {
+    -fx-background-color: white; -fx-background-radius: 24px;
+    -fx-border-color: #F7DDE6; -fx-border-radius: 24px;
+    -fx-padding: 12px 30px; -fx-min-height: 300px;
+}
+.notif-row {
+    -fx-padding: 24px 0;
+    -fx-border-color: transparent transparent #F7DDE6 transparent;
+}
+.notif-icon {
+    -fx-background-color: #FFF2F6; -fx-background-radius: 35px;
+    -fx-min-width: 70px; -fx-min-height: 70px;
+    -fx-alignment: center; -fx-font-size: 28px;
+}
+.notif-title { -fx-text-fill: #2B1B17; -fx-font-size: 20px; -fx-font-weight: bold; }
+.notif-message { -fx-text-fill: #7A5C52; -fx-font-size: 15px; }
+.notif-empty { -fx-text-fill: #7A5C52; -fx-font-size: 16px; -fx-padding: 40px 0; }
+.mark-read-btn {
+    -fx-background-color: white; -fx-background-radius: 16px;
+    -fx-border-color: #F7DDE6; -fx-border-radius: 16px; -fx-border-width: 2px;
+    -fx-padding: 14px 44px; -fx-text-fill: #2B1B17;
+    -fx-font-weight: bold; -fx-font-size: 16px; -fx-cursor: hand;
+}

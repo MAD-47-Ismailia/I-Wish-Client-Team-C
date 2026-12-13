@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.teamc.iwish.client.presentation.controller.NotificationController"
+            styleClass="home" prefWidth="1600" prefHeight="1000">
+  <stylesheets>
+    <URL value="@../home/home.css"/>
+    <URL value="@notifications.css"/>
+  </stylesheets>
+
+  <left>
+    <VBox styleClass="rail" alignment="TOP_CENTER" spacing="30" prefWidth="120" minWidth="120">
+      <padding><Insets top="28" bottom="60"/></padding>
+      <Label text="🎁" styleClass="logo"/>
+      <Button text="🏠" styleClass="nav-btn" onAction="#goHome"/>
+      <StackPane maxWidth="75">
+        <Button text="👥" styleClass="nav-btn"/>
+        <Label text="2" styleClass="badge" StackPane.alignment="TOP_RIGHT" mouseTransparent="true"/>
+      </StackPane>
+      <StackPane maxWidth="75">
+        <Button text="💬" styleClass="nav-btn" onAction="#goChat"/>
+        <Label text="3" styleClass="badge" StackPane.alignment="TOP_RIGHT" mouseTransparent="true"/>
+      </StackPane>
+      <StackPane maxWidth="75">
+        <Button text="🔔" styleClass="nav-btn, nav-active"/>
+        <Label text="4" styleClass="badge" StackPane.alignment="TOP_RIGHT" mouseTransparent="true"/>
+      </StackPane>
+      <Button text="👤" styleClass="nav-btn"/>
+      <Region VBox.vgrow="ALWAYS"/>
+      <Label text="YM" styleClass="me"/>
+    </VBox>
+  </left>
+
+  <center>
+    <ScrollPane fitToWidth="true" styleClass="home-scroll">
+      <VBox spacing="26">
+        <padding><Insets top="40" right="40" bottom="40" left="40"/></padding>
+
+        <HBox>
+          <VBox spacing="8">
+            <Label text="Notifications &amp; Activity 🔔" styleClass="home-title"/>
+            <Label text="Gift completions, reveal videos, recent messages, and friend request updates." styleClass="home-subtitle"/>
+          </VBox>
+          <Region HBox.hgrow="ALWAYS"/>
+          <Hyperlink text="View empty state →" styleClass="home-link" alignment="TOP_RIGHT"/>
+        </HBox>
+
+        <HBox alignment="CENTER_LEFT">
+          <HBox styleClass="filters" maxWidth="-Infinity">
+            <Button text="All" styleClass="filter, filter-active"/>
+            <Button text="Gifts &amp; Videos" styleClass="filter"/>
+            <Button text="Recent Messages" styleClass="filter"/>
+            <Button text="Friend Status" styleClass="filter"/>
+          </HBox>
+          <Region HBox.hgrow="ALWAYS"/>
+          <Button text="Mark All Read" styleClass="mark-read-btn"/>
+        </HBox>
+
+        <VBox fx:id="notificationList" styleClass="notif-panel"/>
+      </VBox>
+    </ScrollPane>
+  </center>
+</BorderPane>

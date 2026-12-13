@@ -1,0 +1,22 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : Dec 9, 2026, 5:29:38 PM
+    Author     : DAR_MR
+*/
+
+.conv-item { -fx-background-radius: 18px; -fx-cursor: hand; }
+.conv-item:hover { -fx-background-color: #FFF2F6; }
+.conv-avatar { -fx-background-color: #F0789C; -fx-background-radius: 30px; }
+.conv-initials { -fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold; }
+.conv-name { -fx-text-fill: #2B1B17; -fx-font-size: 18px; -fx-font-weight: bold; }
+.conv-preview { -fx-text-fill: #7A5C52; -fx-font-size: 14px; }
+
+.bubble { -fx-font-size: 17px; -fx-padding: 20px 20px 32px 20px; -fx-background-radius: 20px; }
+.bubble-received {
+    -fx-background-color: white; -fx-text-fill: #2B1B17;
+    -fx-border-color: #F7DDE6; -fx-border-radius: 20px;
+}
+.bubble-sent { -fx-background-color: #FF3B6B; -fx-text-fill: white; }

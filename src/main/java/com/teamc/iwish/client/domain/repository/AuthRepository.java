@@ -4,13 +4,15 @@
  */
 package com.teamc.iwish.client.domain.repository;
 
+import com.teamc.iwish.client.domain.Exceptions.AuthException;
+
 /**
  *
  * @author youssefmohamed
  */
 public interface AuthRepository {
     
-    public void login(String email, String password);
+    public void login(String email, String password) throws AuthException;
     
     public void signup(String name, String username, String email, String password);
     

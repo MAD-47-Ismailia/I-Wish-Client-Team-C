@@ -11,8 +11,14 @@
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.layout.StackPane?>
 
-<StackPane stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.teamc.iwish.client.presentation.controller.auth.SignupScreenController">
-   <children>
+<StackPane
+    stylesheets="@styles.css"
+    styleClass="signup-page"
+    xmlns="http://javafx.com/javafx/26"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.teamc.iwish.client.presentation.controller.auth.SignupScreenController">
+    
+    <children>
       <!-- Background decoration: plain shapes, no images -->
       <Circle fill="#FFF4CC" mouseTransparent="true" radius="170.0" translateX="85.0" translateY="-85.0" StackPane.alignment="TOP_RIGHT" />
       <Circle fill="#FFEAF1" mouseTransparent="true" radius="230.0" translateX="-115.0" translateY="115.0" StackPane.alignment="BOTTOM_LEFT" />

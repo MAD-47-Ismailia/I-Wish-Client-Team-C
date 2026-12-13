@@ -1,5 +1,6 @@
 package com.teamc.iwish.client.presentation.controller;
 
+import com.teamc.iwish.client.core.ConnectionManager;
 import com.teamc.iwish.client.data.remote.clients.ApiClient;
 import com.teamc.iwish.client.data.remote.clients.ApiResponse;
 import com.teamc.iwish.client.data.remote.JsonUtil;
@@ -15,6 +16,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import com.teamc.iwish.client.data.remote.WishListRepositoryImpl;
+import com.teamc.iwish.client.domain.repository.WishListRepository;
 import com.teamc.iwish.client.presentation.controller.components.AppDialog;
 import com.teamc.iwish.client.presentation.controller.wishlist.AddWishDialogController;
 import javafx.fxml.FXMLLoader;
@@ -35,13 +37,15 @@ public class ProfileController {
     @FXML private Label avatarLabel;
     @FXML private Label railAvatarLabel;
 
-    private final ApiClient apiClient = new ApiClient();
+    private final ApiClient apiClient = new ApiClient(new ConnectionManager());
     private final DecimalFormat money = new DecimalFormat("$#,##0.##");
     private final Navigator navigator;
 
-    public ProfileController() { this(null); }
+    public ProfileController() { this(null, null); }
 
-    public ProfileController(Navigator navigator) { this.navigator = navigator; }
+    public ProfileController(Navigator navigator, WishListRepository wishListRepository) { 
+        this.navigator = navigator;
+    }
     private static final Map<Integer, String> memSavPerUsrWishes = new HashMap<>();
 
      @FXML
@@ -54,9 +58,9 @@ public class ProfileController {
 
         String saved = memSavPerUsrWishes.get(userId);
         if (saved != null) {
-            renderWishes(saved);                 // instant, from memory
+            renderWishes(saved);
         } else {
-            messageLabel.setText("Loading...");  // only when nothing is saved yet
+            messageLabel.setText("Loading...");
         }
 
         Thread wishThread = new Thread(() -> {
@@ -83,7 +87,7 @@ public class ProfileController {
     
 
     private void showUser(ApiResponse response, int userId) {
-        if (!response.isSuccess()) return;       // keep the "-" placeholders
+        if (!response.isSuccess()) return;
         try {
             for (User user : JsonUtil.toList(response.getBody(), User.class)) {
                 if (user.getId() == userId) {
@@ -147,7 +151,7 @@ public class ProfileController {
         Button remove = new Button("Remove");
         remove.getStyleClass().add("remove-btn");
         remove.setPrefWidth(119);
-        remove.setDisable(wish.getRaised() > 0);   // locked once anyone has chipped in
+        remove.setDisable(wish.getRaised() > 0);
         remove.setOnAction(e -> {
             if (confirmRemove()) {
                 removeWish(wish);
@@ -178,7 +182,7 @@ public class ProfileController {
         Button button = new Button(text);
         button.getStyleClass().add(style);
         button.setPrefSize(width, 54);
-        button.setDisable(true);     // enable when the feature exists
+        button.setDisable(true);
         return button;
     }
 
@@ -204,20 +208,20 @@ public class ProfileController {
             Parent root = loader.load();
 
             AddWishDialogController controller = loader.getController();
-            controller.setUserId(CurrentUser.getId());                        // Jim's id
-            controller.setWishListRepository(new WishListRepositoryImpl());   // real products
+            controller.setUserId(CurrentUser.getId());
+            controller.setWishListRepository(new WishListRepositoryImpl(apiClient));
 
             Stage dialog = new Stage();
             dialog.initOwner(wishGrid.getScene().getWindow());
             dialog.initModality(Modality.WINDOW_MODAL);
-            dialog.initStyle(StageStyle.TRANSPARENT);          // no title bar
+            dialog.initStyle(StageStyle.TRANSPARENT);
             Scene scene = new Scene(root);
-            scene.setFill(javafx.scene.paint.Color.TRANSPARENT);  // keeps rounded corners
+            scene.setFill(javafx.scene.paint.Color.TRANSPARENT);
             dialog.setScene(scene);
-            controller.setOnClose(dialog::close);      // Cancel, ✕ and Save close it
+            controller.setOnClose(dialog::close);
             dialog.showAndWait();
 
-            initialize();                              // reload the cards
+            initialize();
         } catch (Exception ex) {
             ex.printStackTrace();
             messageLabel.setText("Could not open Add Wish: " + ex.getMessage());
@@ -237,7 +241,7 @@ public class ProfileController {
             ApiResponse response = apiClient.delete(path);
             Platform.runLater(() -> {
                 if (response.isSuccess()) {
-                    initialize();                        // reload the cards
+                    initialize();
                 } else {
                     messageLabel.setText("Could not remove: " + response.getBody());
                 }

@@ -45,7 +45,7 @@ public class App extends Application {
             return;
         }
 
-        wishListRepository = new WishListRepositoryImpl();
+        wishListRepository = new WishListRepositoryImpl(new ApiClient(new ConnectionManager()));
 
         NotificationRepository notificationRepository =
                 new NotificationRepositoryImpl(apiClient);

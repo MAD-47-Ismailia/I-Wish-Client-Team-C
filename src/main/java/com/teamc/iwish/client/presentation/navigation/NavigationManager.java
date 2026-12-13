@@ -115,13 +115,13 @@ public class NavigationManager implements Navigator {
                     return new HomeController(wishListRepository, this);
                 }
                 if (controllerClass == ChatController.class) {
-                    return new ChatController(this, chatRepository);
+                    return new ChatController(this, chatRepository, connectionManager);
                 }
                 if (controllerClass == NotificationController.class) {
                     return new NotificationController(this, notificationRepository);
                 }
                 if (controllerClass == ProfileController.class) {
-                    return new ProfileController(this);
+                    return new ProfileController(this, wishListRepository);
                 }
 
                 try {

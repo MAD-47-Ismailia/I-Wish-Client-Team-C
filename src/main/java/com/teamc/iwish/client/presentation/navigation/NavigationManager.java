@@ -4,15 +4,15 @@
  */
 package com.teamc.iwish.client.presentation.navigation;
 
-import com.teamc.iwish.client.presentation.controller.SignupScreenController;
+import com.teamc.iwish.client.presentation.controller.auth.SignupScreenController;
 import com.teamc.iwish.client.domain.repository.AuthRepository;
+import com.teamc.iwish.client.domain.repository.ChatRepository;
 import com.teamc.iwish.client.domain.repository.NotificationRepository;
 import com.teamc.iwish.client.domain.repository.WishListRepository;
 import com.teamc.iwish.client.presentation.controller.ChatController;
-import com.teamc.iwish.client.presentation.controller.LoginScreenController;
+import com.teamc.iwish.client.presentation.controller.auth.LoginScreenController;
 import com.teamc.iwish.client.presentation.controller.NotificationController;
 import com.teamc.iwish.client.presentation.controller.ProfileController;
-import com.teamc.iwish.client.presentation.controller.components.FriendWishCardController;
 import com.teamc.iwish.client.presentation.controller.home.HomeController;
 import com.teamc.iwish.client.presentation.controller.wishlist.MainController;
 import java.io.IOException;
@@ -29,15 +29,22 @@ public class NavigationManager implements Navigator {
     private final AuthRepository authRepository;
     private final WishListRepository wishListRepository;
     private final NotificationRepository notificationRepository;
+    private final ChatRepository chatRepository;
 
-    public NavigationManager(Scene scene, AuthRepository authRepository,
-                         WishListRepository wishListRepository,
-                         NotificationRepository notificationRepository) {
-    this.scene = scene;
-    this.authRepository = authRepository;
-    this.wishListRepository = wishListRepository;
-    this.notificationRepository = notificationRepository;
-}
+    public NavigationManager(
+            Scene scene,
+            AuthRepository authRepository,
+            WishListRepository wishListRepository,
+            NotificationRepository notificationRepository,
+            ChatRepository chatRepository
+    ) {
+        
+        this.scene = scene;
+        this.authRepository = authRepository;
+        this.wishListRepository = wishListRepository;
+        this.notificationRepository = notificationRepository;
+        this.chatRepository = chatRepository;
+    }
 
     @Override
     public void navigateTo(String screen) {
@@ -46,45 +53,41 @@ public class NavigationManager implements Navigator {
                     getClass().getResource("/com/teamc/iwish/client/" + screen + ".fxml")
             );
 
-               loader.setControllerFactory(controllerClass -> {
+            loader.setControllerFactory(controllerClass -> {
+
                 if (controllerClass == LoginScreenController.class) {
                     return new LoginScreenController(authRepository, this);
                 }
                 if (controllerClass == MainController.class) {
                    return new MainController(this, wishListRepository);
                 }
-                if(controllerClass ==SignupScreenController.class) {
+                if(controllerClass == SignupScreenController.class) {
                     return new SignupScreenController(authRepository, this);
-                
                 }
-                if(controllerClass ==HomeController.class) {
+                if(controllerClass == HomeController.class) {
                     return new HomeController(wishListRepository, this);
-                
                 }
-                 if(controllerClass == ChatController.class) {
-                    return new ChatController(this);
-                
+                if (controllerClass == ChatController.class) {
+                    return new ChatController(this, chatRepository);
                 }
-                 if (controllerClass == NotificationController.class) {
-                     return new NotificationController(this, notificationRepository);
-                 }
+                if (controllerClass == NotificationController.class) {
+                    return new NotificationController(this, notificationRepository);
+                }
                 if (controllerClass == ProfileController.class) {
                     return new ProfileController(this);
                 }
 
-                
-
                 try {
                     return controllerClass.getDeclaredConstructor().newInstance();
-                           } catch (Exception e) {
+                } catch (Exception e) {
                     throw new RuntimeException("Failed to create controller: " + controllerClass.getName(), e);
                 }    
-                      });
+            });
 
             Parent root = loader.load();
             scene.setRoot(root);
 
-              } catch (IOException e) {
+            } catch (IOException e) {
               e.printStackTrace();
         }
     }

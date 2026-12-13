@@ -3,7 +3,7 @@ module com.teamc.iwish.client {
     requires javafx.fxml;
     requires java.net.http;
     requires com.google.gson;
-    requires java.base;
+    requires org.java_websocket;
 
     opens com.teamc.iwish.client to javafx.fxml;
     opens com.teamc.iwish.client.domain.entity to com.google.gson;
@@ -11,6 +11,7 @@ module com.teamc.iwish.client {
     opens com.teamc.iwish.client.presentation.controller.wishlist to javafx.fxml;
     opens com.teamc.iwish.client.presentation.controller.components to javafx.fxml;
     opens com.teamc.iwish.client.presentation.controller.home to javafx.fxml;
+    opens com.teamc.iwish.client.presentation.controller.auth to javafx.fxml;
    
 
     opens com.teamc.iwish.client.data.remote.request to com.google.gson;

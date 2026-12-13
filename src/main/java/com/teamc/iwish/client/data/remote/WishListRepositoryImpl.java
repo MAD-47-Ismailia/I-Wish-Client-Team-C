@@ -3,6 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.teamc.iwish.client.data.remote;
+import com.teamc.iwish.client.data.remote.clients.ApiClient;
+import com.teamc.iwish.client.data.remote.clients.ApiResponse;
 
 import com.google.gson.Gson;
 import com.teamc.iwish.client.domain.entity.Product;

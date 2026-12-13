@@ -9,8 +9,9 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
+<?import javafx.scene.layout.StackPane?>
 
-<StackPane stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.teamc.iwish.client.presentation.controller.SignupScreenController">
+<StackPane stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.teamc.iwish.client.presentation.controller.auth.SignupScreenController">
    <children>
       <!-- Background decoration: plain shapes, no images -->
       <Circle fill="#FFF4CC" mouseTransparent="true" radius="170.0" translateX="85.0" translateY="-85.0" StackPane.alignment="TOP_RIGHT" />
@@ -34,36 +35,91 @@
 
             <!-- Full name + Username side by side -->
             <HBox spacing="20.0">
-               <children>
-                  <VBox spacing="6.0" HBox.hgrow="ALWAYS">
-                     <children>
-                        <Label styleClass="form-label" text="Full Name" />
-                        <TextField fx:id="fullNameField" prefHeight="44.0" />
-                     </children>
-                  </VBox>
-                  <VBox spacing="6.0" HBox.hgrow="ALWAYS">
-                     <children>
-                        <Label styleClass="form-label" text="Username" />
-                        <TextField fx:id="usernameField" prefHeight="44.0" />
-                     </children>
-                  </VBox>
-               </children>
+                <children>
+                    <!-- Full Name -->
+                    <VBox scaleShape="6.0" HBox.hgrow="ALWAYS">
+                        <Label styleClass="form-label" text="Full Name"/>
+
+                        <TextField
+                            fx:id="fullNameField"
+                            prefHeight="44.0"
+                            promptText="Enter your full name"/>
+
+                        <Label
+                            fx:id="fullNameErrorLabel"
+                            styleClass="validation-error"
+                            visible="false"
+                            managed="false"/>
+                    </VBox>
+                    <!-- Username -->
+                    <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                        <Label styleClass="form-label" text="Username"/>
+
+                        <TextField
+                            fx:id="usernameField"
+                            prefHeight="44.0"
+                            promptText="Choose a username"/>
+
+                        <Label
+                            fx:id="usernameErrorLabel"
+                            styleClass="validation-error"
+                            visible="false"
+                            managed="false"/>
+                    </VBox>
+                </children>
             </HBox>
 
+            <!-- Email -->
             <VBox spacing="6.0">
-               <children>
-                  <Label styleClass="form-label" text="Email" />
-                  <TextField fx:id="emailField" prefHeight="44.0" />
-               </children>
+                <Label styleClass="form-label" text="Email"/>
+
+                <TextField
+                    fx:id="emailField"
+                    prefHeight="44.0"
+                    promptText="Enter your email"/>
+
+                <Label
+                    fx:id="emailErrorLabel"
+                    styleClass="validation-error"
+                    visible="false"
+                    managed="false"/>
             </VBox>
 
+            <!-- Password -->
             <VBox spacing="6.0">
-               <children>
-                  <Label styleClass="form-label" text="Password" />
-                  <PasswordField fx:id="passwordField" prefHeight="44.0" />
-               </children>
-            </VBox>
 
+                <Label styleClass="form-label" text="Password"/>
+
+                <StackPane styleClass="password-container">
+
+                    <PasswordField
+                        fx:id="passwordField"
+                        prefHeight="44.0"
+                        promptText="Create a password"/>
+
+                    <TextField
+                        fx:id="passwordVisibleField"
+                        prefHeight="44.0"
+                        promptText="Create a password"
+                        visible="false"
+                        managed="false"/>
+
+                    <Button
+                        fx:id="passwordToggleButton"
+                        text="👁"
+                        onAction="#onTogglePasswordVisibility"
+                        styleClass="password-toggle"
+                        StackPane.alignment="CENTER_RIGHT"/>
+
+                </StackPane>
+
+                <Label
+                    fx:id="passwordErrorLabel"
+                    styleClass="validation-error"
+                    visible="false"
+                    managed="false"/>
+
+            </VBox>
             <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onCreateAccountClicked" prefHeight="48.0" styleClass="btn-primary" text="Create My Wishlist Account">
                <VBox.margin>
                   <Insets top="8.0" />

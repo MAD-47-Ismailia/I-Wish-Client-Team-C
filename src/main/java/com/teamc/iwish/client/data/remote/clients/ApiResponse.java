@@ -1,4 +1,4 @@
-package com.teamc.iwish.client.data.remote;
+package com.teamc.iwish.client.data.remote.clients;
 
 public class ApiResponse {
 

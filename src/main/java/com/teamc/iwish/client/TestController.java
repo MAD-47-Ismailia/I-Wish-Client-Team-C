@@ -1,8 +1,8 @@
 package com.teamc.iwish.client;
 
 import com.google.gson.Gson;
-import com.teamc.iwish.client.data.remote.ApiClient;
-import com.teamc.iwish.client.data.remote.ApiResponse;
+import com.teamc.iwish.client.data.remote.clients.ApiClient;
+import com.teamc.iwish.client.data.remote.clients.ApiResponse;
 import com.teamc.iwish.client.data.remote.JsonUtil;
 import com.teamc.iwish.client.domain.entity.Product;
 import com.teamc.iwish.client.domain.entity.User;

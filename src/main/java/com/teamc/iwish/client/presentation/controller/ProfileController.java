@@ -1,7 +1,7 @@
 package com.teamc.iwish.client.presentation.controller;
 
-import com.teamc.iwish.client.data.remote.ApiClient;
-import com.teamc.iwish.client.data.remote.ApiResponse;
+import com.teamc.iwish.client.data.remote.clients.ApiClient;
+import com.teamc.iwish.client.data.remote.clients.ApiResponse;
 import com.teamc.iwish.client.data.remote.JsonUtil;
 import com.teamc.iwish.client.domain.entity.CurrentUser;
 import com.teamc.iwish.client.domain.entity.User;

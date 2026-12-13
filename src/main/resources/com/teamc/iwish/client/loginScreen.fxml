@@ -7,13 +7,14 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.control.PasswordField?>
 
 <StackPane
     stylesheets="@styles.css"
     styleClass="login-page"
     xmlns="http://javafx.com/javafx/26"
     xmlns:fx="http://javafx.com/fxml/1"
-    fx:controller="com.teamc.iwish.client.presentation.controller.LoginScreenController">
+    fx:controller="com.teamc.iwish.client.presentation.controller.auth.LoginScreenController">
     
     <children>
         <VBox
@@ -46,34 +47,63 @@
             <!-- Login form -->
             <VBox spacing="8.0" styleClass="login-form">
 
-                <Label
-                    text="Email or Username"
-                    styleClass="form-label"/>
+            <Label text="Email or Username" styleClass="form-label"/>
 
-                <TextField
-                    fx:id="emailTextField"
-                    promptText="Enter your email or username"
-                    styleClass="text-field"/>
+            <TextField
+                fx:id="emailTextField"
+                promptText="Enter your email or username"
+                styleClass="text-field"/>
 
-                <Label
-                    text="Password"
-                    styleClass="form-label"/>
+            <Label fx:id="emailErrorLabel"
+                   styleClass="validation-error"
+                   managed="false"
+                   visible="false"/>
 
-                <TextField
-                    fx:id="passwordTextField"
+            <Label text="Password" styleClass="form-label"/>
+
+            <StackPane styleClass="password-container">
+
+                <PasswordField
+                    fx:id="passwordField"
                     promptText="Enter your password"
                     styleClass="password-field"/>
 
-            </VBox>
+                <TextField
+                    fx:id="passwordVisibleField"
+                    promptText="Enter your password"
+                    styleClass="password-field"
+                    visible="false"
+                    managed="false"/>
 
-            <!-- Login button -->
+                <Button
+                    fx:id="passwordToggleButton"
+                    text="👁"
+                    onAction="#onTogglePasswordVisibility"
+                    styleClass="password-toggle"
+                    StackPane.alignment="CENTER_RIGHT"/>
+
+            </StackPane>
+
+            <Label fx:id="passwordErrorLabel"
+                   styleClass="validation-error"
+                   managed="false"
+                   visible="false"/>
+
+        </VBox>
+            <Label
+                fx:id="loginErrorLabel"
+                styleClass="validation-error"
+                visible="false"
+                managed="false"
+                wrapText="true"/>
             <Button
-                fx:id="loginButton"
-                text="Sign In &amp; Spread Joy"
-                maxWidth="Infinity"
-                prefHeight="48.0"
-                onAction="#onLoginButtonClicked"
-                styleClass="btn-primary"/>
+            fx:id="loginButton"
+            text="Sign In &amp; Spread Joy"
+            maxWidth="Infinity"
+            prefHeight="48.0"
+            onAction="#onLoginButtonClicked"
+            styleClass="btn-primary"/>
+
 
             <!-- Footer -->
             <HBox alignment="CENTER" spacing="7.0" styleClass="login-footer">

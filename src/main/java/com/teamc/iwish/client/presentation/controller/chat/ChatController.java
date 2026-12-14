@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
  */
-package com.teamc.iwish.client.presentation.controller;
+package com.teamc.iwish.client.presentation.controller.chat;
 
 import com.google.gson.JsonObject;
 import com.teamc.iwish.client.data.remote.clients.ChatWebSocketClient;

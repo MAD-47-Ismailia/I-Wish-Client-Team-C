@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.VBox?>
 
 <HBox styleClass="home" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.teamc.iwish.client.presentation.controller.FriendsController">
+      fx:controller="com.teamc.iwish.client.presentation.controller.friends.FriendsController">
     <stylesheets>
         <URL value="@../home/home.css" />
         <URL value="@friends.css" />

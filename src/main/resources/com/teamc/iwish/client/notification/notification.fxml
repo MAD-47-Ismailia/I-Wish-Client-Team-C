@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 
 <BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.teamc.iwish.client.presentation.controller.NotificationController"
+            fx:controller="com.teamc.iwish.client.presentation.controller.notification.NotificationController"
             styleClass="home" prefWidth="1600" prefHeight="1000">
   <stylesheets>
     <URL value="@../home/home.css"/>

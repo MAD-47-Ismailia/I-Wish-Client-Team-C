@@ -7,7 +7,7 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.teamc.iwish.client.presentation.controller.ChatController"
+            fx:controller="com.teamc.iwish.client.presentation.controller.chat.ChatController"
             styleClass="msg-page"
             prefWidth="1600"
             prefHeight="1000">

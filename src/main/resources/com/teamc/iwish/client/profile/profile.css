@@ -61,3 +61,8 @@
     -fx-padding: 14 0;
     -fx-cursor: hand;
 }
+.avatar-pink   { -fx-background-color: #f06595; }
+.avatar-amber  { -fx-background-color: #f0a500; }
+.avatar-green  { -fx-background-color: #51cf66; }
+.avatar-blue   { -fx-background-color: #4dabf7; }
+.avatar-purple { -fx-background-color: #9775fa; }

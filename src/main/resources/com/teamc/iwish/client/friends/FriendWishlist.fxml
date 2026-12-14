@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.teamc.iwish.client.presentation.controller.FriendWishlistController"
+            styleClass="home" prefWidth="1600" prefHeight="1000">
+  <stylesheets>
+    <URL value="@../home/home.css"/>
+    <URL value="@../profile/profile.css"/>
+    <URL value="@friend-wishlist.css"/>
+  </stylesheets>
+
+  <left>
+    <VBox styleClass="rail" alignment="TOP_CENTER" spacing="30" prefWidth="120" minWidth="120">
+      <padding><Insets top="28" bottom="60"/></padding>
+      <Label text="🎁" styleClass="logo"/>
+      <Button text="🏠" styleClass="nav-btn" onAction="#goHome"/>
+      <Button text="👥" styleClass="nav-btn, nav-active" onAction="#goFriends"/>
+      <Button text="💬" styleClass="nav-btn" onAction="#goChat"/>
+      <Button text="🔔" styleClass="nav-btn" onAction="#goNotifications"/>
+      <Button text="👤" styleClass="nav-btn" onAction="#goProfile"/>
+      <Region VBox.vgrow="ALWAYS"/>
+      <Label text="-" styleClass="me"/>
+    </VBox>
+  </left>
+
+  <center>
+    <ScrollPane fitToWidth="true" styleClass="home-scroll">
+      <VBox spacing="20" maxWidth="Infinity">
+        <padding><Insets top="30" right="60" bottom="37" left="40"/></padding>
+
+        <!-- Back link -->
+        <Button fx:id="backButton" text="← Back to Friends" styleClass="link-btn" onAction="#goFriends"/>
+
+        <!-- Friend header card -->
+        <HBox styleClass="wish-item" alignment="CENTER_LEFT" spacing="24" maxWidth="Infinity">
+          <padding><Insets top="28" right="40" bottom="28" left="40"/></padding>
+          <Label fx:id="avatarLabel" text="" styleClass="profile-avatar, avatar-pink"/>
+          <VBox alignment="CENTER_LEFT" spacing="4" HBox.hgrow="ALWAYS">
+            <Label fx:id="nameLabel" text="" styleClass="home-title"/>
+            <Label fx:id="usernameLabel" text="" styleClass="panel-text"/>
+          </VBox>
+          <Button fx:id="chatButton" text="💬 Secret Squad Chat" disable="true" styleClass="soft-btn" prefHeight="48"/>
+        </HBox>
+
+        <!-- Section title -->
+        <VBox spacing="4">
+          <Label fx:id="wishlistTitle" text="Wishlist" styleClass="panel-title"/>
+          <Label text="Use the Secret Squad Chat button on any item to coordinate without them knowing!"
+                 styleClass="home-subtitle"/>
+        </VBox>
+
+        <!-- Wish cards are added by FriendWishlistController -->
+        <GridPane fx:id="wishGrid" hgap="22" vgap="22" maxWidth="Infinity">
+          <columnConstraints>
+            <ColumnConstraints percentWidth="33.3" minWidth="300" hgrow="ALWAYS"/>
+            <ColumnConstraints percentWidth="33.3" minWidth="300" hgrow="ALWAYS"/>
+            <ColumnConstraints percentWidth="33.3" minWidth="300" hgrow="ALWAYS"/>
+          </columnConstraints>
+
+        </GridPane>
+
+        <!-- Empty state (hidden by default) -->
+        <VBox fx:id="emptyState" alignment="TOP_CENTER" spacing="14" visible="false" managed="false">
+          <padding><Insets top="60"/></padding>
+          <Label text="🎁" styleClass="empty-icon"/>
+          <Label fx:id="emptyTitle" text="" styleClass="panel-title"/>
+          <Label fx:id="emptyText" text=""
+                 styleClass="home-subtitle" wrapText="true" textAlignment="CENTER" alignment="CENTER" maxWidth="400"/>
+        </VBox>
+      </VBox>
+    </ScrollPane>
+  </center>
+</BorderPane>

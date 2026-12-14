@@ -36,8 +36,8 @@
           <Label fx:id="avatarLabel" text="-" styleClass="profile-avatar" layoutX="135" layoutY="31"/>
           <Label fx:id="nameLabel" text="-" styleClass="panel-title" layoutY="189" prefWidth="400" alignment="CENTER"/>
           <Label fx:id="usernameLabel" text="-" styleClass="panel-text" layoutY="231" prefWidth="400" alignment="CENTER"/>
-          <VBox layoutX="40" layoutY="378" prefWidth="94" alignment="CENTER" spacing="4">
-            <Label text="-" styleClass="stat-number"/>
+            <VBox fx:id="friendsStatBox" layoutX="40" layoutY="378" prefWidth="94" alignment="CENTER" spacing="4" onMouseClicked="#goMyFriends">
+            <Label  fx:id="friendsCountLabel" text="-" styleClass="stat-number"/>
             <Label text="Friends →" styleClass="panel-text"/>
           </VBox>
           <VBox layoutX="149" layoutY="378" prefWidth="94" alignment="CENTER" spacing="4">

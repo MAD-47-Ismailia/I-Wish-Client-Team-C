@@ -36,6 +36,7 @@ public class ProfileController {
     @FXML private Label usernameLabel;
     @FXML private Label avatarLabel;
     @FXML private Label railAvatarLabel;
+    @FXML private Label friendsCountLabel;
 
     private final ApiClient apiClient = new ApiClient(new ConnectionManager());
     private final DecimalFormat money = new DecimalFormat("$#,##0.##");
@@ -83,7 +84,21 @@ public class ProfileController {
         });
         userThread.setDaemon(true);
         userThread.start();
+        
+        Thread friendsThread = new Thread(() -> {
+            ApiResponse friends = apiClient.get("/friends?userId=" + userId);
+            Platform.runLater(() -> {
+                if (friends.isSuccess()) {
+                    List<User> friendList = JsonUtil.toList(friends.getBody(), User.class);
+                    friendsCountLabel.setText(String.valueOf(friendList.size()));
+                }
+                // on failure, leave it as "-" — same quiet-fail pattern as showUser()
+            });
+        });
+        friendsThread.setDaemon(true);
+        friendsThread.start();
     }
+    
     
 
     private void showUser(ApiResponse response, int userId) {
@@ -190,6 +205,7 @@ public class ProfileController {
     @FXML private void goChat()          { go(NavigationRoutes.ChatPage); }
     @FXML private void goNotifications() { go(NavigationRoutes.NotificationPage); }
     @FXML private void goFriends() { go(NavigationRoutes.FriendsPage); }
+    @FXML private void goMyFriends() { go(NavigationRoutes.MyFriendsPage); }
     @FXML
     private void logout() {
         if (confirmLogout()) {

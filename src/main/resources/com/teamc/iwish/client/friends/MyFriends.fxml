@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.teamc.iwish.client.presentation.controller.MyFriendsController"
+            styleClass="home" prefWidth="1600" prefHeight="1000">
+  <stylesheets>
+    <URL value="@../home/home.css"/>
+    <URL value="@../profile/profile.css"/>
+  </stylesheets>
+
+  <left>
+    <VBox styleClass="rail" alignment="TOP_CENTER" spacing="30" prefWidth="120" minWidth="120">
+      <padding><Insets top="28" bottom="60"/></padding>
+      <Label text="🎁" styleClass="logo"/>
+      <Button text="🏠" styleClass="nav-btn" onAction="#goHome"/>
+      <Button text="👥" styleClass="nav-btn, nav-active" onAction="#goFriends"/>
+      <Button text="💬" styleClass="nav-btn" onAction="#goChat"/>
+      <Button text="🔔" styleClass="nav-btn" onAction="#goNotifications"/>
+      <Button text="👤" styleClass="nav-btn" onAction="#goProfile"/>
+      <Region VBox.vgrow="ALWAYS"/>
+      <Label text="-" styleClass="me"/>
+    </VBox>
+  </left>
+
+  <center>
+    <ScrollPane fitToWidth="true" styleClass="home-scroll">
+      <VBox spacing="20" maxWidth="Infinity">
+        <padding><Insets top="40" right="60" bottom="37" left="40"/></padding>
+
+        <AnchorPane prefHeight="80" minHeight="80">
+          <Label fx:id="titleLabel" text="My Friends" styleClass="home-title" layoutY="0"/>
+          <Label text="Click any friend to view their wishlist, chip in, or join a secret gift chat."
+                 styleClass="home-subtitle" layoutY="45"/>
+          <Button text="← Back to Profile" styleClass="outline-btn" prefWidth="180" prefHeight="40"
+                  layoutY="5" AnchorPane.rightAnchor="0" onAction="#goProfile"/>
+        </AnchorPane>
+
+        <!-- Friend cards are added here by MyFriendsController.initialize() -->
+        <GridPane fx:id="friendsGrid" hgap="22" vgap="27" maxWidth="Infinity" prefWidth="1500">
+          <columnConstraints>
+            <ColumnConstraints percentWidth="33.3" minWidth="300" hgrow="ALWAYS"/>
+            <ColumnConstraints percentWidth="33.3" minWidth="300" hgrow="ALWAYS"/>
+            <ColumnConstraints percentWidth="33.3" minWidth="300" hgrow="ALWAYS"/>
+          </columnConstraints>
+        </GridPane>
+
+        <VBox fx:id="emptyState" alignment="TOP_CENTER" spacing="14" visible="false" managed="false">
+          <padding><Insets top="80"/></padding>
+          <Label text="🤝" styleClass="empty-icon"/>
+          <Label text="No Friends Yet" styleClass="panel-title"/>
+          <Label text="Head over to the People tab to accept requests or add friends!"
+                 styleClass="home-subtitle" wrapText="true" textAlignment="CENTER" alignment="CENTER" maxWidth="400"/>
+          <Button text="Browse People" styleClass="add-btn" prefWidth="200" prefHeight="50"/>
+        </VBox>
+      </VBox>
+    </ScrollPane>
+  </center>
+</BorderPane>

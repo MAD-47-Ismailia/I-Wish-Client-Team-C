@@ -1,0 +1,38 @@
+/* New styles only for the Friend Wishlist screen. */
+.link-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #e11d5a;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-padding: 0;
+}
+.soft-btn {
+    -fx-background-color: #ffe4ec;
+    -fx-text-fill: #e11d5a;
+    -fx-font-weight: bold;
+    -fx-background-radius: 14;
+    -fx-padding: 0 24 0 24;
+    -fx-cursor: hand;
+}
+.gift-image {
+    -fx-background-color: #ffe9f0;
+    -fx-background-radius: 14;
+}
+.gift-emoji { -fx-font-size: 44px; }
+.gift-price {
+    -fx-text-fill: #e11d5a;
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+}
+.gift-progress .track {
+    -fx-background-color: #ffe4ec;
+    -fx-background-radius: 6;
+    -fx-background-insets: 0;
+    -fx-pref-height: 8;
+}
+.gift-progress .bar {
+    -fx-background-color: linear-gradient(to right, #f472b6, #fbbf24);
+    -fx-background-radius: 6;
+    -fx-background-insets: 0;
+    -fx-padding: 4;
+}

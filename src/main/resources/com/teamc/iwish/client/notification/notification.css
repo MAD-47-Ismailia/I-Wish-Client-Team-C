@@ -30,3 +30,25 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to ed
     -fx-padding: 14px 44px; -fx-text-fill: #2B1B17;
     -fx-font-weight: bold; -fx-font-size: 16px; -fx-cursor: hand;
 }
+.watch-btn {
+    -fx-background-color: #FFE3EC; -fx-background-radius: 14px;
+    -fx-text-fill: #E83E6B; -fx-font-weight: bold; -fx-font-size: 15px;
+    -fx-padding: 12px 28px; -fx-cursor: hand;
+}
+.buyer-card {
+    -fx-background-color: linear-gradient(to right, #FFF0F5, #FFF8E6);
+    -fx-background-radius: 20px;
+    -fx-border-color: #FFC9DA; -fx-border-radius: 20px;
+    -fx-padding: 22px 24px;
+}
+.buyer-icon {
+    -fx-background-color: linear-gradient(to bottom right, #FF3D6E, #FF8A65);
+    -fx-background-radius: 35px;
+    -fx-min-width: 70px; -fx-min-height: 70px;
+    -fx-alignment: center; -fx-font-size: 30px; -fx-text-fill: white;
+}
+.buyer-badge {
+    -fx-background-color: #E3F7E8; -fx-background-radius: 20px;
+    -fx-text-fill: #1E8E4A; -fx-font-weight: bold; -fx-font-size: 14px;
+    -fx-padding: 8px 18px;
+}

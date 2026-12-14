@@ -23,6 +23,7 @@ import javafx.scene.Scene;
 import com.teamc.iwish.client.core.ConnectionManager;
 import com.teamc.iwish.client.data.remote.clients.ApiClient;
 import com.teamc.iwish.client.data.remote.clients.ApiResponse;
+import com.teamc.iwish.client.domain.repository.ContributionRepository;
 import javafx.application.Platform;
 import java.util.function.Consumer;
 import javafx.concurrent.Task;
@@ -44,7 +45,8 @@ public class NavigationManager implements Navigator {
     private final WishListRepository wishListRepository;
     private final NotificationRepository notificationRepository;
     private final ChatRepository chatRepository;
-
+    private final ContributionRepository contributionRepository;
+    
     private final ConnectionManager connectionManager;
     private final ApiClient apiClient;
 
@@ -63,6 +65,7 @@ public class NavigationManager implements Navigator {
             WishListRepository wishListRepository,
             NotificationRepository notificationRepository,
             ChatRepository chatRepository,
+            ContributionRepository contributionRepository,
             ConnectionManager connectionManager,
             ApiClient apiClient
     ) {
@@ -71,6 +74,7 @@ public class NavigationManager implements Navigator {
         this.wishListRepository = wishListRepository;
         this.notificationRepository = notificationRepository;
         this.chatRepository = chatRepository;
+        this.contributionRepository = contributionRepository;
         this.connectionManager = connectionManager;
         this.apiClient = apiClient;
 
@@ -112,8 +116,14 @@ public class NavigationManager implements Navigator {
                 if(controllerClass == SignupScreenController.class) {
                     return new SignupScreenController(authRepository, this);
                 }
-                if(controllerClass == HomeController.class) {
-                    return new HomeController(wishListRepository, this, chatRepository);
+                if (controllerClass == HomeController.class) {
+                    return new HomeController(
+                            wishListRepository,
+                            contributionRepository,
+                            this,
+                            chatRepository,
+                            apiClient
+                    );
                 }
                 if (controllerClass == ChatController.class) {
                     return new ChatController(this, chatRepository, connectionManager);

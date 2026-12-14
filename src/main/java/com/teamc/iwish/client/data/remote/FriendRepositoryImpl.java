@@ -5,6 +5,7 @@
 package com.teamc.iwish.client.data.remote;
 
 import com.google.gson.Gson;
+import com.teamc.iwish.client.core.ConnectionManager;
 import com.teamc.iwish.client.data.remote.clients.ApiClient;
 import com.teamc.iwish.client.data.remote.clients.ApiResponse;
 import com.teamc.iwish.client.domain.entity.Friend;
@@ -22,7 +23,7 @@ import java.util.Map;
  */
 public class FriendRepositoryImpl  implements FriendRepository{
     
-    private final ApiClient apiClient = new ApiClient();
+    private final ApiClient apiClient = new ApiClient(new ConnectionManager());
     private final Gson gson = new Gson();
 
      @Override

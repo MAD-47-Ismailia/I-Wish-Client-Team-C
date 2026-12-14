@@ -5,6 +5,7 @@ module com.teamc.iwish.client {
     requires java.net.http;
     requires com.google.gson;
     requires org.java_websocket;
+    requires java.base;
   
 
     opens com.teamc.iwish.client to javafx.fxml;

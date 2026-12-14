@@ -92,7 +92,7 @@
             <Button fx:id="finishButton"
                     text="Finish"
                     maxWidth="Infinity"
-                    styleClass="chip-in-amount chip-in-finish"
+                    styleClass="chip-in-amount, chip-in-finish"
                     onAction="#selectRemaining"
                     GridPane.columnIndex="3"
                     GridPane.hgrow="ALWAYS"/>

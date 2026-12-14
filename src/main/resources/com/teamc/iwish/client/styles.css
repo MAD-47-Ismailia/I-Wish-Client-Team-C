@@ -383,3 +383,117 @@
         10
     );
 }
+
+
+.chip-in-title {
+    -fx-font-family: "Fredoka";
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-color-ink;
+}
+
+.chip-in-close {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-color-ink-muted;
+    -fx-font-size: 18px;
+    -fx-cursor: hand;
+}
+
+.chip-in-close:hover {
+    -fx-text-fill: -fx-color-danger;
+}
+
+.chip-in-product {
+    -fx-background-color: -fx-color-surface-muted;
+    -fx-background-radius: 12px;
+    -fx-padding: 12px;
+}
+
+.chip-in-product-name {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+
+.chip-in-product-info {
+    -fx-text-fill: -fx-color-ink-muted;
+    -fx-font-size: 12px;
+}
+
+.chip-in-amount {
+    -fx-background-color: -fx-color-primary-soft;
+    -fx-text-fill: -fx-color-primary-hover;
+    -fx-background-radius: 10px;
+    -fx-font-weight: bold;
+    -fx-pref-height: 40px;
+    -fx-cursor: hand;
+}
+
+.chip-in-amount:hover {
+    -fx-background-color: -fx-color-primary;
+    -fx-text-fill: white;
+}
+
+.chip-in-finish {
+    -fx-background-color: -fx-color-secondary-soft;
+    -fx-text-fill: -fx-color-ink;
+}
+
+.chip-in-label {
+    -fx-font-weight: bold;
+}
+
+.chip-in-input {
+    -fx-background-color: white;
+    -fx-border-color: -fx-color-border;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 10px;
+}
+
+.chip-in-cancel {
+    -fx-background-color: -fx-color-surface-muted;
+    -fx-text-fill: -fx-color-ink;
+    -fx-background-radius: 10px;
+    -fx-padding: 10px 18px;
+    -fx-cursor: hand;
+}
+
+.chip-in-send {
+    -fx-background-radius: 10px;
+    -fx-padding: 10px 18px;
+}
+
+.chip-in-finish {
+    -fx-background-color: -fx-color-secondary-soft;
+    -fx-text-fill: -fx-color-ink;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10px;
+    -fx-cursor: hand;
+}
+
+.chip-in-send {
+    -fx-background-color: -fx-color-primary;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10px;
+    -fx-padding: 10px 18px;
+    -fx-cursor: hand;
+}
+
+.chip-in-send:hover {
+    -fx-background-color: -fx-color-primary-hover;
+}
+
+.chip-in-send:disabled {
+    -fx-opacity: 0.6;
+}
+.chip-in-overlay {
+    -fx-background-color: rgba(0, 0, 0, 0.55);
+    -fx-alignment: center;
+}
+
+.chip-in-dialog {
+    -fx-background-color: white;
+    -fx-background-radius: 18px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 25, 0.2, 0, 8);
+}

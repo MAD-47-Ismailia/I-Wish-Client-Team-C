@@ -14,6 +14,7 @@
 
     <VBox styleClass="chip-in-dialog"
           maxWidth="470"
+          maxHeight="350" 
           spacing="16">
 
         <padding>
@@ -55,36 +56,47 @@
         </HBox>
 
         <!-- Quick contribution amounts -->
-        <GridPane hgap="8" vgap="8">
+        <GridPane hgap="16" vgap="8">
+
             <columnConstraints>
-                <ColumnConstraints percentWidth="25"/>
-                <ColumnConstraints percentWidth="25"/>
-                <ColumnConstraints percentWidth="25"/>
-                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="20" hgrow="ALWAYS"/>
+                <ColumnConstraints percentWidth="20" hgrow="ALWAYS"/>
+                <ColumnConstraints percentWidth="20" hgrow="ALWAYS"/>
+                <ColumnConstraints percentWidth="40" hgrow="ALWAYS"/>
             </columnConstraints>
+
             <Button fx:id="amount10Button"
-                    text="$10"
+                    text="10 $"
+                    maxWidth="Infinity"
                     styleClass="chip-in-amount"
                     onAction="#select10"
-                    GridPane.columnIndex="0"/>
+                    GridPane.columnIndex="0"
+                    GridPane.hgrow="ALWAYS"/>
 
             <Button fx:id="amount25Button"
-                    text="$25"
+                    text="25 $"
+                    maxWidth="Infinity"
                     styleClass="chip-in-amount"
                     onAction="#select25"
-                    GridPane.columnIndex="1"/>
+                    GridPane.columnIndex="1"
+                    GridPane.hgrow="ALWAYS"/>
 
             <Button fx:id="amount50Button"
-                    text="$50"
+                    text="50 $"
+                    maxWidth="Infinity"
                     styleClass="chip-in-amount"
                     onAction="#select50"
-                    GridPane.columnIndex="2"/>
+                    GridPane.columnIndex="2"
+                    GridPane.hgrow="ALWAYS"/>
 
             <Button fx:id="finishButton"
                     text="Finish"
-                    styleClass="chip-in-amount, chip-in-finish"
+                    maxWidth="Infinity"
+                    styleClass="chip-in-amount chip-in-finish"
                     onAction="#selectRemaining"
-                    GridPane.columnIndex="3"/>
+                    GridPane.columnIndex="3"
+                    GridPane.hgrow="ALWAYS"/>
+
         </GridPane>
 
         <!-- Custom amount -->
@@ -112,7 +124,7 @@
 
             <Button fx:id="sendButton"
                     text="Send Contribution ❤️"
-                    styleClass="btn-primary chip-in-send"
+                    styleClass="btn-primary, chip-in-send"
                     onAction="#onSendContribution"/>
         </HBox>
 

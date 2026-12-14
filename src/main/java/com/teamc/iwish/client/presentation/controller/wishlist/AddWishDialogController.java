@@ -14,7 +14,6 @@ import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -92,20 +91,6 @@ public class AddWishDialogController implements Initializable {
     private void onAddWish(ActionEvent event) {
         // TODO
     }
-
-   // @FXML
-//    private void onSave(ActionEvent event) {
-//        if (selectedProduct == null) {
-//            Alert alert = new Alert(Alert.AlertType.WARNING);
-//            alert.setContentText("Please select a product first.");
-//            alert.showAndWait();
-//            return;
-//        }
-//        int productId = selectedProduct.getId();
-//        wishListRepository.addProductToUserProductTable(userId, productId);
-//
-//        onCancel(event);
-//    }
     
         @FXML
    

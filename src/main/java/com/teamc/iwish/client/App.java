@@ -62,14 +62,14 @@ public class App extends Application {
         Scene scene = new Scene(new StackPane(), 1024, 800);
 
         navigationManager = new NavigationManager(
-                scene,
-                authRepo,
-                wishListRepository,
-                notificationRepository,
-                chatRepository,
-                contributionRepository,
-                connectionManager,
-                apiClient
+            scene,
+            authRepo,
+            wishListRepository,
+            notificationRepository,
+            chatRepository,
+            contributionRepository,
+            connectionManager,
+            apiClient
         );
 
         stage.setTitle("i-Wish");

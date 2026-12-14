@@ -7,6 +7,8 @@ package com.teamc.iwish.client.data.remote.clients;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.teamc.iwish.client.core.ConnectionManager;
+import com.teamc.iwish.client.core.ConnectionManager.Source;
 import java.net.URI;
 import org.java_websocket.client.WebSocketClient;
 import org.java_websocket.handshake.ServerHandshake;
@@ -18,9 +20,9 @@ import org.java_websocket.handshake.ServerHandshake;
 public class ChatWebSocketClient extends WebSocketClient {
 
     private static final Gson GSON = new Gson();
-
     private final Listener listener;
-
+    private final ConnectionManager connectionManager;
+    
     public interface Listener {
         void onConnected();
 
@@ -33,20 +35,26 @@ public class ChatWebSocketClient extends WebSocketClient {
         void onDisconnected(String reason);
     }
 
-    public ChatWebSocketClient(Listener listener) {
-        super(URI.create("http://localhost:8001"));
+    public ChatWebSocketClient(Listener listener, ConnectionManager connectionManager) {
+
+        super(URI.create("ws://localhost:8001"));
 
         if (listener == null) {
             throw new IllegalArgumentException(
                     "Listener cannot be null."
             );
         }
+        if (connectionManager == null) {
+            throw new IllegalArgumentException("ConnectionManager cannot be null.");
+        }
 
         this.listener = listener;
+        this.connectionManager = connectionManager;
     }
 
     @Override
     public void onOpen(ServerHandshake handshake) {
+        connectionManager.setAvailable(Source.WEBSOCKET, true);
         listener.onConnected();
     }
 
@@ -105,11 +113,13 @@ public class ChatWebSocketClient extends WebSocketClient {
             String reason,
             boolean remote
     ) {
+        connectionManager.setAvailable(Source.WEBSOCKET, false);
         listener.onDisconnected(reason);
     }
 
     @Override
     public void onError(Exception exception) {
+        connectionManager.setAvailable(Source.WEBSOCKET, false);
         listener.onError(exception.getMessage() == null
                 ? "WebSocket connection error."
                 : exception.getMessage());

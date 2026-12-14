@@ -1,6 +1,7 @@
 package com.teamc.iwish.client;
 
 import com.google.gson.Gson;
+import com.teamc.iwish.client.core.ConnectionManager;
 import com.teamc.iwish.client.data.remote.clients.ApiClient;
 import com.teamc.iwish.client.data.remote.clients.ApiResponse;
 import com.teamc.iwish.client.data.remote.JsonUtil;
@@ -27,7 +28,7 @@ public class TestController {
     @FXML private TextField productIdField;
     @FXML private TextField usernameField;
 
-    private ApiClient apiClient = new ApiClient();
+    private ApiClient apiClient = new ApiClient(new ConnectionManager());
     
     private Navigator navigator;
 

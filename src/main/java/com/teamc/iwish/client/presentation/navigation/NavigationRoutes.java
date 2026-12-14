@@ -16,7 +16,8 @@ public class NavigationRoutes {
     public static String HomePage = "home/Home";
     public static String ChatPage = "chat/chat";
     public static String NotificationPage = "notification/notification";
-
+    public static String ProfilePage = "profile/profile";
+    
     
 
 }

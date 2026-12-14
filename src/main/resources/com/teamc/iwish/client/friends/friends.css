@@ -1,0 +1,52 @@
+/* Friends screen. Rail, panel, title and badge come from home/home.css.
+   Colors match Home: bg #FFF9FA, text #2B1B17, muted #7A5C52, accent #FF3B6B, border #F7DDE6 */
+
+.fr-content { -fx-padding: 36 40 40 40; }
+.panel-title { -fx-font-size: 20px; }
+.fr-count { -fx-font-size: 12px; -fx-text-fill: #7A5C52; }
+
+/* text */
+.fr-name { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2B1B17; }
+.fr-handle { -fx-font-size: 12px; -fx-text-fill: #7A5C52; }
+
+/* avatars */
+.fr-avatar { -fx-min-width: 58; -fx-min-height: 58; -fx-pref-width: 58; -fx-pref-height: 58; -fx-background-radius: 29; }
+.fr-avatar-text { -fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: white; }
+.fr-av-pink   { -fx-background-color: #F57BA0; }
+.fr-av-yellow { -fx-background-color: #FFB800; }
+.fr-av-green  { -fx-background-color: #86C9B0; }
+.fr-av-blue   { -fx-background-color: #8FAEE6; }
+.fr-av-purple { -fx-background-color: #C79BE3; }
+.fr-av-rose   { -fx-background-color: #F0709A; }
+
+/* request cards */
+.fr-request { -fx-background-color: #FFF9FA; -fx-background-radius: 14; -fx-padding: 18; }
+.fr-empty { -fx-padding: 30 10 30 10; }
+.fr-empty-icon { -fx-font-size: 36px; }
+
+/* search */
+.fr-search {
+    -fx-background-color: #FFF2F6; -fx-background-radius: 24; -fx-border-color: #F7DDE6; -fx-border-radius: 24;
+    -fx-padding: 12 18 12 18; -fx-font-size: 14px; -fx-text-fill: #2B1B17;
+}
+.fr-search:focused { -fx-border-color: #FF3B6B; }
+
+/* people rows */
+.fr-person { -fx-background-color: white; -fx-background-radius: 14; -fx-border-color: #F7DDE6; -fx-border-radius: 14; -fx-padding: 14 18 14 18; }
+
+/* buttons */
+.fr-accept-btn, .fr-decline-btn, .fr-add-btn, .fr-pending-btn, .fr-friends-btn {
+    -fx-font-size: 14px; -fx-font-weight: bold;
+    -fx-background-radius: 14; -fx-border-radius: 14; -fx-padding: 11 20 11 20; -fx-cursor: hand;
+}
+.fr-accept-btn { -fx-background-color: #FF3B6B; -fx-text-fill: white; }
+.fr-accept-btn:hover { -fx-background-color: #E8315F; }
+.fr-decline-btn { -fx-background-color: white; -fx-text-fill: #2B1B17; -fx-border-color: #F7DDE6; -fx-border-width: 2; }
+.fr-decline-btn:hover { -fx-background-color: #FFF2F6; }
+.fr-add-btn { -fx-background-color: #FFE4EC; -fx-text-fill: #D7557A; }
+.fr-add-btn:hover { -fx-background-color: #FFD3E1; }
+.fr-pending-btn { -fx-background-color: white; -fx-text-fill: #2B1B17; -fx-border-color: #F7DDE6; -fx-border-width: 2; }
+.fr-friends-btn { -fx-background-color: #E8F6EF; -fx-text-fill: #2E8B64; -fx-opacity: 1; }
+
+/* error / info line under the subtitle */
+.fr-error { -fx-font-size: 13px; -fx-text-fill: #D7557A; }

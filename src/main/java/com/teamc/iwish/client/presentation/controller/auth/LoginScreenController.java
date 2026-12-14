@@ -5,6 +5,7 @@
 package com.teamc.iwish.client.presentation.controller.auth;
 
 import com.teamc.iwish.client.domain.Exceptions.AuthException;
+import com.teamc.iwish.client.domain.entity.CurrentUser;
 import com.teamc.iwish.client.domain.repository.AuthRepository;
 import com.teamc.iwish.client.presentation.navigation.NavigationRoutes;
 import com.teamc.iwish.client.presentation.navigation.Navigator;
@@ -122,6 +123,7 @@ import javafx.scene.control.TextField;
         String password = passwordField.getText();
 
         boolean valid = true;
+        
         if (email.isEmpty()) {
             showError(
                     emailTextField,

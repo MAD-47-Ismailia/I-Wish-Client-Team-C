@@ -18,7 +18,7 @@
       <Label text="🎁" styleClass="logo"/>
       <Button text="🏠" styleClass="nav-btn, nav-active"/>
       <StackPane maxWidth="75">
-        <Button text="👥" styleClass="nav-btn"/>
+        <Button text="👥" styleClass="nav-btn" onAction="#goFriends"/>
         <Label text="2" styleClass="badge" StackPane.alignment="TOP_RIGHT"/>
       </StackPane>
       <StackPane maxWidth="75">

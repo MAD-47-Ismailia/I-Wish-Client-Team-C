@@ -10,6 +10,7 @@ import com.teamc.iwish.client.domain.repository.ChatRepository;
 import com.teamc.iwish.client.domain.repository.NotificationRepository;
 import com.teamc.iwish.client.domain.repository.WishListRepository;
 import com.teamc.iwish.client.presentation.controller.ChatController;
+import com.teamc.iwish.client.presentation.controller.FriendsController;
 import com.teamc.iwish.client.presentation.controller.auth.LoginScreenController;
 import com.teamc.iwish.client.presentation.controller.NotificationController;
 import com.teamc.iwish.client.presentation.controller.ProfileController;
@@ -76,6 +77,9 @@ public class NavigationManager implements Navigator {
                 if (controllerClass == ProfileController.class) {
                     return new ProfileController(this);
                 }
+                if (controllerClass == FriendsController.class) {
+                    return new FriendsController(this);
+                    }       
 
                 try {
                     return controllerClass.getDeclaredConstructor().newInstance();

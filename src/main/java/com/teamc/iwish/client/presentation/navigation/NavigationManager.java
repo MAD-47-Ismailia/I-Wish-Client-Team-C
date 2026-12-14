@@ -15,7 +15,6 @@ import com.teamc.iwish.client.presentation.controller.auth.LoginScreenController
 import com.teamc.iwish.client.presentation.controller.notification.NotificationController;
 import com.teamc.iwish.client.presentation.controller.profile.ProfileController;
 import com.teamc.iwish.client.presentation.controller.home.HomeController;
-import com.teamc.iwish.client.presentation.controller.wishlist.MainController;
 import java.io.IOException;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -109,9 +108,6 @@ public class NavigationManager implements Navigator {
 
                 if (controllerClass == LoginScreenController.class) {
                     return new LoginScreenController(authRepository, this);
-                }
-                if (controllerClass == MainController.class) {
-                   return new MainController(this, wishListRepository);
                 }
                 if(controllerClass == SignupScreenController.class) {
                     return new SignupScreenController(authRepository, this);

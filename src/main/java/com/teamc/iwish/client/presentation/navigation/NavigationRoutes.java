@@ -11,7 +11,6 @@ package com.teamc.iwish.client.presentation.navigation;
 public class NavigationRoutes {
     public static String login = "loginScreen";
     public static String Signup ="primary";
-    public static String wishlistMain = "wishList/MainPage";
     public static String wishlistDialog = "wishList/AddWishDialog";
     public static String HomePage = "home/Home";
     public static String ChatPage = "chat/chat";

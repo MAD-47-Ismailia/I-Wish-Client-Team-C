@@ -8,6 +8,7 @@ import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.reflect.TypeToken;
+import com.teamc.iwish.client.core.ConnectionManager;
 import com.teamc.iwish.client.data.remote.clients.ApiClient;
 import com.teamc.iwish.client.data.remote.clients.ApiResponse;
 import com.teamc.iwish.client.domain.entity.ChatConversation;
@@ -25,11 +26,15 @@ public class ChatRepositoryImpl implements ChatRepository {
 
     private final ApiClient apiClient;
     private final Gson gson = new Gson();
+    private final ConnectionManager connectionManager;
 
-    public ChatRepositoryImpl(ApiClient apiClient) {
+    public ChatRepositoryImpl(
+            ApiClient apiClient,
+            ConnectionManager connectionManager) {
+
         this.apiClient = apiClient;
+        this.connectionManager = connectionManager;
     }
-
     @Override
     public List<ChatConversation> getConversations(int userId)
             throws IOException {

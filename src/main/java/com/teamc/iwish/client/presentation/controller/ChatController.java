@@ -12,6 +12,7 @@ import com.teamc.iwish.client.domain.entity.CurrentUser;
 import com.teamc.iwish.client.domain.repository.ChatRepository;
 import com.teamc.iwish.client.presentation.navigation.NavigationRoutes;
 import com.teamc.iwish.client.presentation.navigation.Navigator;
+import com.teamc.iwish.client.core.ConnectionManager;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -49,6 +50,7 @@ public class ChatController implements Initializable {
 
     private List<ChatConversation> allConversations = new ArrayList<>();
     private ChatConversation selectedConversation;
+    private final ConnectionManager connectionManager;
     private String activeFilter = "ALL";
     private boolean historyLoaded = false;
     private final Set<Integer> displayedMessageIds = new HashSet<>();
@@ -80,10 +82,12 @@ public class ChatController implements Initializable {
 
     public ChatController(
             Navigator navigator,
-            ChatRepository chatRepository
+            ChatRepository chatRepository,
+            ConnectionManager connectionManager
     ) {
         this.navigator = navigator;
         this.chatRepository = chatRepository;
+        this.connectionManager = connectionManager;
     }
 
     @Override
@@ -157,7 +161,9 @@ public class ChatController implements Initializable {
                     System.out.println("Chat disconnected: " + reason);
                 });
             }
-        });
+        },
+                connectionManager
+        );
 
         webSocketClient.connect();
     }

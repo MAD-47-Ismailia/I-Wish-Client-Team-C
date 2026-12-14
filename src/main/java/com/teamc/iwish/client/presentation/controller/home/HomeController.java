@@ -101,4 +101,11 @@ public class HomeController implements Initializable {
     private void goProfile() {
         navigator.navigateTo(NavigationRoutes.ProfilePage);
     }
+
 }
+    @FXML
+    private void goFriends() {
+    navigator.navigateTo("friends/Friends");
+}   
+}
+

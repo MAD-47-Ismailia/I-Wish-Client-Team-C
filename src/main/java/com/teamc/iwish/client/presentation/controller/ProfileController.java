@@ -189,7 +189,7 @@ public class ProfileController {
     @FXML private void goHome()          { go(NavigationRoutes.HomePage); }
     @FXML private void goChat()          { go(NavigationRoutes.ChatPage); }
     @FXML private void goNotifications() { go(NavigationRoutes.NotificationPage); }
-
+    @FXML private void goFriends() { go(NavigationRoutes.FriendsPage); }
     @FXML
     private void logout() {
         if (confirmLogout()) {

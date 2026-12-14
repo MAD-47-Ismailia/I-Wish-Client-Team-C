@@ -17,7 +17,7 @@
       <padding><Insets top="28" bottom="60"/></padding>
       <Label text="🎁" styleClass="logo"/>
       <Button text="🏠" styleClass="nav-btn" onAction="#goHome"/>
-      <Button text="👥" styleClass="nav-btn" disable="true"/>
+      <Button text="👥" styleClass="nav-btn" onAction="#goFriends"/>
       <Button text="💬" styleClass="nav-btn" onAction="#goChat"/>
       <Button text="🔔" styleClass="nav-btn" onAction="#goNotifications"/>
       <Button text="👤" styleClass="nav-btn, nav-active"/>

@@ -5,25 +5,37 @@
 package com.teamc.iwish.client.presentation.controller.home;
 
 import com.teamc.iwish.client.domain.repository.ContributionRepository;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonParser;
+import com.teamc.iwish.client.data.remote.clients.ApiClient;
+import com.teamc.iwish.client.data.remote.clients.ApiResponse;
+import com.teamc.iwish.client.domain.entity.CurrentUser;
+import com.teamc.iwish.client.domain.repository.ChatRepository;
 import com.teamc.iwish.client.domain.repository.WishListRepository;
+import com.teamc.iwish.client.presentation.controller.components.FriendWishCardController;
 import com.teamc.iwish.client.presentation.navigation.NavigationRoutes;
 import com.teamc.iwish.client.presentation.navigation.Navigator;
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.control.Label;
+import javafx.scene.layout.FlowPane;
 
-
-/**
- * FXML Controller class
- *
- * @author DAR_MR
- */
 public class HomeController implements Initializable {
-    
+
     private WishListRepository wishListRepository;
     private final ContributionRepository contributionRepository;
     private Navigator navigator;
+    private final ChatRepository chatRepository;
+
+    @FXML
+    private FlowPane cardsPane;
 
     /**
      * Initializes the controller class.
@@ -31,33 +43,75 @@ public class HomeController implements Initializable {
     public HomeController(
         WishListRepository wishListRepository,
         ContributionRepository contributionRepository,
-        Navigator navigator
+        Navigator navigator,
+      ChatRepository chatRepository
     ) {
         this.wishListRepository = wishListRepository;
         this.contributionRepository = contributionRepository;
         this.navigator = navigator;
+        this.chatRepository = chatRepository;
     }
-    
+
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
-    }  
+        cardsPane.getChildren().setAll(new Label("Loading..."));
+        String path = "/friends/wishes?userId=" + CurrentUser.getId();
+        Thread thread = new Thread(() -> {
+            ApiResponse response = new ApiClient().get(path);
+            Platform.runLater(() -> showWishes(response));
+        });
+        thread.setDaemon(true);
+        thread.start();
+    }
+
+    private void showWishes(ApiResponse response) {
+        if (!response.isSuccess()) {
+            System.out.println("Wishes failed: " + response.getBody());
+            cardsPane.getChildren().setAll(new Label("Could not load wishes. Is the server running?"));
+            return;
+        }
+        try {
+            JsonArray wishes = JsonParser.parseString(response.getBody()).getAsJsonArray();
+            cardsPane.getChildren().clear();
+            for (JsonElement wish : wishes) {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource(
+                        "/com/teamc/iwish/client/components/FriendWishCard.fxml"));
+                Parent card = loader.load();
+                FriendWishCardController controller = loader.getController();
+                controller.setWish(wish.getAsJsonObject(), chatRepository, navigator);
+                cardsPane.getChildren().add(card);
+            }
+            if (wishes.isEmpty()) {
+                cardsPane.getChildren().add(new Label("No fresh wishes yet ✨"));
+            }
+        } catch (IOException | RuntimeException ex) {
+            ex.printStackTrace();
+            cardsPane.getChildren().setAll(new Label("Could not show wishes."));
+        }
+    }
+
+    @FXML
+    private void goHome() {
+        navigator.navigateTo(NavigationRoutes.HomePage);
+    }
+
     @FXML
     private void goChat() {
-    navigator.navigateTo(NavigationRoutes.ChatPage);
-} 
+        navigator.navigateTo(NavigationRoutes.ChatPage);
+    }
+
     @FXML
     private void goNotifications() {
-    navigator.navigateTo(NavigationRoutes.NotificationPage);
-}
-    
-        @FXML
-    private void goProfile() {
-        navigator.navigateTo("profile/Profile");
+        navigator.navigateTo(NavigationRoutes.NotificationPage);
     }
+
+    @FXML
+    private void goProfile() {
+        navigator.navigateTo(NavigationRoutes.ProfilePage);
+    }
+
     @FXML
     private void goFriends() {
-    navigator.navigateTo("friends/Friends");
-}
-    
+        navigator.navigateTo("friends/Friends");
+    }
 }

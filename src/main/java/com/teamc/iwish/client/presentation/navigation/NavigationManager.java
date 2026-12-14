@@ -117,7 +117,7 @@ public class NavigationManager implements Navigator {
                     return new SignupScreenController(authRepository, this);
                 }
                 if(controllerClass == HomeController.class) {
-                    return new HomeController(wishListRepository, contributionRepository,this);
+                   return new HomeController(wishListRepository, contributionRepository,this, chatRepository);
                 }
                 if (controllerClass == ChatController.class) {
                     return new ChatController(this, chatRepository, connectionManager);

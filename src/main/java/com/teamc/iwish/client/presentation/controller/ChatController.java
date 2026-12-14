@@ -42,6 +42,12 @@ public class ChatController implements Initializable {
     private final Navigator navigator;
     private final ChatRepository chatRepository;
     private ChatWebSocketClient webSocketClient;
+    private static Integer conversationToOpen;
+
+    public static void openOnLoad(Integer conversationId) {
+        conversationToOpen = conversationId;
+    }
+
     private List<ChatConversation> allConversations = new ArrayList<>();
     private ChatConversation selectedConversation;
     private final ConnectionManager connectionManager;
@@ -195,6 +201,14 @@ public class ChatController implements Initializable {
                     ? new ArrayList<>()
                     : task.getValue();
             renderConversations();
+
+            for (ChatConversation conversation : allConversations) {
+                if (conversation.getId().equals(conversationToOpen)) {
+                    conversationToOpen = null;
+                    selectConversation(conversation);
+                    break;
+                }
+            }
         });
         task.setOnFailed(event -> {
             conversationList.getChildren().clear();
@@ -391,6 +405,7 @@ public class ChatController implements Initializable {
 
             List<ChatMessage> messages = task.getValue();
             if (messages != null) {
+                java.util.Collections.reverse(messages);
                 for (ChatMessage message : messages) {
                     displayMessage(
                             message.getId(),
@@ -422,7 +437,7 @@ public class ChatController implements Initializable {
         thread.setDaemon(true);
         thread.start();
     }
-    
+
     @FXML
     private void sendMessage() {
         if (selectedConversation == null) {

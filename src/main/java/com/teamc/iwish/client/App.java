@@ -4,8 +4,10 @@ import com.teamc.iwish.client.core.ConnectionManager;
 import com.teamc.iwish.client.data.remote.clients.ApiClient;
 import com.teamc.iwish.client.data.remote.AuthRepositoryImpl;
 import com.teamc.iwish.client.data.remote.ChatRepositoryImpl;
+import com.teamc.iwish.client.data.remote.ContributionRepositoryImpl;
 import com.teamc.iwish.client.data.remote.NotificationRepositoryImpl;
 import com.teamc.iwish.client.data.remote.WishListRepositoryImpl;
+import com.teamc.iwish.client.domain.repository.ContributionRepository;
 import com.teamc.iwish.client.domain.Exceptions.AuthException;
 import com.teamc.iwish.client.domain.repository.AuthRepository;
 import com.teamc.iwish.client.domain.repository.ChatRepository;
@@ -34,6 +36,7 @@ public class App extends Application {
         ConnectionManager connectionManager = new ConnectionManager();
         ApiClient apiClient = new ApiClient(connectionManager);
 
+
         try {
             authRepo = new AuthRepositoryImpl(apiClient);
         } catch (AuthException ex) {
@@ -53,6 +56,9 @@ public class App extends Application {
         ChatRepository chatRepository =
                 new ChatRepositoryImpl(apiClient, connectionManager);
 
+        ContributionRepository contributionRepository =
+                new ContributionRepositoryImpl(apiClient);
+        
         Scene scene = new Scene(new StackPane(), 1024, 800);
 
         navigationManager = new NavigationManager(
@@ -61,6 +67,7 @@ public class App extends Application {
                 wishListRepository,
                 notificationRepository,
                 chatRepository,
+                contributionRepository,
                 connectionManager,
                 apiClient
         );

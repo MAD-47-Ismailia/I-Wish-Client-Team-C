@@ -4,7 +4,7 @@
  */
 package com.teamc.iwish.client.presentation.controller.home;
 
-import com.teamc.iwish.client.domain.repository.AuthRepository;
+import com.teamc.iwish.client.domain.repository.ContributionRepository;
 import com.teamc.iwish.client.domain.repository.WishListRepository;
 import com.teamc.iwish.client.presentation.navigation.NavigationRoutes;
 import com.teamc.iwish.client.presentation.navigation.Navigator;
@@ -20,17 +20,24 @@ import javafx.fxml.Initializable;
  * @author DAR_MR
  */
 public class HomeController implements Initializable {
-    private WishListRepository WishListRepository;
-        private Navigator navigator;
+    
+    private WishListRepository wishListRepository;
+    private final ContributionRepository contributionRepository;
+    private Navigator navigator;
 
     /**
      * Initializes the controller class.
      */
-     public HomeController(WishListRepository WishListRepository,Navigator navigator) {
-            this.WishListRepository = WishListRepository;
-            this.navigator=navigator;
-            
-        }
+    public HomeController(
+        WishListRepository wishListRepository,
+        ContributionRepository contributionRepository,
+        Navigator navigator
+    ) {
+        this.wishListRepository = wishListRepository;
+        this.contributionRepository = contributionRepository;
+        this.navigator = navigator;
+    }
+    
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // TODO

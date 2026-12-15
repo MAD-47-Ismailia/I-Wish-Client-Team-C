@@ -37,7 +37,6 @@ public class ProfileController {
     @FXML private Label nameLabel;
     @FXML private Label usernameLabel;
     @FXML private Label avatarLabel;
-    @FXML private Label railAvatarLabel;
     @FXML private Label friendsCountLabel;
     private static Integer cachedFriends = null;
     private static int cachedFor = -1;
@@ -116,7 +115,6 @@ public class ProfileController {
         usernameLabel.setText("@" + user.getUsername());
         String initials = initials(user.getFullName());
         avatarLabel.setText(initials);
-        railAvatarLabel.setText(initials);
     }
 
     private void showUser(ApiResponse response, int userId) {

@@ -124,6 +124,7 @@ import javafx.scene.control.TextField;
 
         boolean valid = true;
         
+       
         if (email.isEmpty()) {
             showError(
                     emailTextField,

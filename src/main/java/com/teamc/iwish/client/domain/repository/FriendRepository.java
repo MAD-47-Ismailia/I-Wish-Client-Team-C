@@ -20,5 +20,6 @@ public interface FriendRepository {
     List<Friend> getFriends(int userId);
     void sendRequest(int userId, String friendUsername);
     void answerRequest(int friendshipId, int userId, String decision); // "accepted" or "declined"
-    
+    void removeFriend(int userId, int friendId);
+    void cancelRequest(int userId, int friendId);
 }

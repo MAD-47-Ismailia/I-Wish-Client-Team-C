@@ -29,13 +29,18 @@ import java.util.Map;
 public class ProfileController {
 
     @FXML private GridPane wishGrid;
+    @FXML private Label friendsHint;
+    @FXML private Label friendsPointer;
     @FXML private VBox emptyState;
     @FXML private Label wishCountLabel;
     @FXML private Label messageLabel;
     @FXML private Label nameLabel;
     @FXML private Label usernameLabel;
     @FXML private Label avatarLabel;
-    @FXML private Label railAvatarLabel;
+    @FXML private Label friendsCountLabel;
+    private static Integer cachedFriends = null;
+    private static int cachedFor = -1;
+    private static User cachedUser = null;
 
     private final ApiClient apiClient = new ApiClient(new ConnectionManager());
     private final DecimalFormat money = new DecimalFormat("$#,##0.##");
@@ -50,6 +55,7 @@ public class ProfileController {
 
      @FXML
     private void initialize() {
+        startHintAnimation();
         int userId = CurrentUser.getId();
         if (userId <= 0) {
             messageLabel.setText("Please log in to see your wishlist.");
@@ -63,6 +69,7 @@ public class ProfileController {
             messageLabel.setText("Loading...");
         }
 
+        if (cachedFriends != null && cachedFor == userId) friendsCountLabel.setText(String.valueOf(cachedFriends));
         Thread wishThread = new Thread(() -> {
             ApiResponse wishes = apiClient.get("/wishlist?userId=" + userId);
             Platform.runLater(() -> {
@@ -77,25 +84,46 @@ public class ProfileController {
         wishThread.setDaemon(true);
         wishThread.start();
 
+        if (cachedUser != null && cachedUser.getId() == userId) applyUser(cachedUser);
         Thread userThread = new Thread(() -> {
             ApiResponse users = apiClient.get("/users");
             Platform.runLater(() -> showUser(users, userId));
         });
         userThread.setDaemon(true);
         userThread.start();
+        
+        Thread friendsThread = new Thread(() -> {
+            ApiResponse friends = apiClient.get("/friends?userId=" + userId);
+            Platform.runLater(() -> {
+                if (friends.isSuccess()) {
+                    List<User> friendList = JsonUtil.toList(friends.getBody(), User.class);
+                    cachedFriends = friendList.size();
+                    cachedFor = userId;
+                    friendsCountLabel.setText(String.valueOf(friendList.size()));
+                }
+                // on failure, leave it as "-" — same quiet-fail pattern as showUser()
+            });
+        });
+        friendsThread.setDaemon(true);
+        friendsThread.start();
     }
     
+    
+
+    private void applyUser(User user) {
+        nameLabel.setText(user.getFullName());
+        usernameLabel.setText("@" + user.getUsername());
+        String initials = initials(user.getFullName());
+        avatarLabel.setText(initials);
+    }
 
     private void showUser(ApiResponse response, int userId) {
         if (!response.isSuccess()) return;
         try {
             for (User user : JsonUtil.toList(response.getBody(), User.class)) {
                 if (user.getId() == userId) {
-                    nameLabel.setText(user.getFullName());
-                    usernameLabel.setText("@" + user.getUsername());
-                    String initials = initials(user.getFullName());
-                    avatarLabel.setText(initials);
-                    railAvatarLabel.setText(initials);
+                    cachedUser = user;
+                    applyUser(user);
                 }
             }
         } catch (RuntimeException ex) {
@@ -132,7 +160,8 @@ public class ProfileController {
     private HBox createCard(WishItem wish) {
         StackPane image = new StackPane(label("🎁", "wish-icon"));
         image.getStyleClass().add("wish-image");
-        ProductImage.load(image, wish.getImageUrl(), 130); 
+//        ProductImage.load(image, wish.getImageUrl(), 130);
+          ProductImage.load(image, wish.getImageUrl(), 130, 130);
 
         Label name = label(wish.getName(), "wish-name");
         name.setWrapText(true);
@@ -190,6 +219,7 @@ public class ProfileController {
     @FXML private void goChat()          { go(NavigationRoutes.ChatPage); }
     @FXML private void goNotifications() { go(NavigationRoutes.NotificationPage); }
     @FXML private void goFriends() { go(NavigationRoutes.FriendsPage); }
+    @FXML private void goMyFriends() { go(NavigationRoutes.MyFriendsPage); }
     @FXML
     private void logout() {
         if (confirmLogout()) {
@@ -254,5 +284,22 @@ public class ProfileController {
         return AppDialog.confirm(wishGrid.getScene().getWindow(), "👋", "Log Out?",
                 "Are you sure you want to log out of your account?",
                 "Stay", "Yes, Log Out", true);
+    }
+
+    private void startHintAnimation() {
+        javafx.animation.TranslateTransition bob =
+                new javafx.animation.TranslateTransition(javafx.util.Duration.seconds(1), friendsPointer);
+        bob.setByY(-6);
+        bob.setCycleCount(javafx.animation.Animation.INDEFINITE);
+        bob.setAutoReverse(true);
+        bob.play();
+
+        javafx.animation.FadeTransition fade =
+                new javafx.animation.FadeTransition(javafx.util.Duration.seconds(1), friendsPointer);
+        fade.setFromValue(0.55);
+        fade.setToValue(1.0);
+        fade.setCycleCount(javafx.animation.Animation.INDEFINITE);
+        fade.setAutoReverse(true);
+        fade.play();
     }
 }

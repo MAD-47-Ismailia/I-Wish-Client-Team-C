@@ -25,3 +25,5 @@
     -fx-cursor: hand;
 }
 .app-btn-primary.danger { -fx-background-color: #dc2f1f; }
+.app-btn-light, .app-btn-primary { -fx-font-size: 16px; -fx-font-weight: bold; }
+.app-dialog .button { -fx-font-size: 16px; }

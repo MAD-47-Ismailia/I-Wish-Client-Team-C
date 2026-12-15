@@ -1,0 +1,15 @@
+/* Only for the My Friends screen. */
+.friend-card { -fx-background-radius: 24px; -fx-border-radius: 24px; }
+.friend-card.tint-pink  { -fx-background-color: #FFF5F8; }
+.friend-card.tint-amber { -fx-background-color: #FFF9EC; }
+.friend-card.tint-green { -fx-background-color: #F3FCF5; }
+.friend-card.tint-blue  { -fx-background-color: #F2F9FF; }
+
+.friend-card .friend-remove {
+    -fx-background-color: white;
+    -fx-border-color: #D92D20; -fx-border-width: 1.5px;
+    -fx-text-fill: #D92D20;
+}
+.friend-card .friend-remove:hover {
+    -fx-background-color: #D92D20; -fx-text-fill: white;
+}

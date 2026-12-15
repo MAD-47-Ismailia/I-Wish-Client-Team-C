@@ -31,6 +31,7 @@ public class App extends Application {
     private NavigationManager navigationManager;
     private WishListRepository wishListRepository;
     
+    
     @Override
     public void start(Stage stage) throws IOException {
         ConnectionManager connectionManager = new ConnectionManager();

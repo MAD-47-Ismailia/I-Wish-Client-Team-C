@@ -35,8 +35,8 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to ed
     -fx-font-weight: bold;
 }
 .wish-card .item-name { -fx-font-size: 19px; -fx-font-weight: bold; }
-.wish-card .raised { -fx-font-size: 13px; -fx-font-weight: bold; }
-.wish-card .left { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #D7557A; }
+.wish-card .raised { -fx-font-size: 16px; -fx-font-weight: bold; }
+.wish-card .left { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #D7557A; }
 .wish-card .progress-bar { -fx-pref-height: 10px; }
 .wish-card .progress-bar .track { -fx-background-color: #FFF2F6; -fx-background-radius: 5px; }
 .wish-card .progress-bar .bar {

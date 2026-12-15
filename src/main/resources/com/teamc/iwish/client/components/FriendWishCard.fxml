@@ -28,9 +28,9 @@
     <Label fx:id="categoryLabel" text="Games &amp; Fun" styleClass="category"/>
   </HBox>
 
-  <StackPane styleClass="item-box" minHeight="112" prefHeight="112">
+  <StackPane fx:id="itemBox" styleClass="item-box" minHeight="180" prefHeight="180" maxHeight="180">
     <Label fx:id="itemPlaceholder" text="🎮" styleClass="placeholder"/>
-    <ImageView fx:id="itemImageView" fitWidth="200" fitHeight="100" preserveRatio="true"/>
+    <ImageView fx:id="itemImageView" fitWidth="438" fitHeight="180" preserveRatio="false"/>
     <Label fx:id="priceLabel" text="\$300" styleClass="price" StackPane.alignment="BOTTOM_RIGHT">      <StackPane.margin><Insets right="14" bottom="6"/></StackPane.margin>
     </Label>
   </StackPane>

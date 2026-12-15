@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox styleClass="home" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.teamc.iwish.client.presentation.controller.FriendsController">
+    <stylesheets>
+        <URL value="@../home/home.css" />
+        <URL value="@friends.css" />
+    </stylesheets>
+
+    <!-- LEFT RAIL: same order and classes as Home -->
+    <VBox alignment="TOP_CENTER" spacing="14" styleClass="rail" minWidth="110" prefWidth="110">
+        <padding><Insets top="24" bottom="24" /></padding>
+        <Label styleClass="logo" text="🎁" />
+        <Button styleClass="nav-btn" text="🏠" onAction="#goHome" />
+        <StackPane maxWidth="75">
+            <Button styleClass="nav-btn, nav-active" text="👥" />
+            <Label fx:id="railBadge" styleClass="badge" text="0" visible="false" StackPane.alignment="TOP_RIGHT" />
+        </StackPane>
+        <Button styleClass="nav-btn" text="💬" onAction="#goChat" />
+        <Button styleClass="nav-btn" text="🔔" onAction="#goNotifications" />
+        <Button styleClass="nav-btn" text="👤" onAction="#goProfile" />
+    </VBox>
+
+    <!-- CONTENT -->
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="home-scroll" HBox.hgrow="ALWAYS">
+        <VBox spacing="22" styleClass="fr-content">
+
+            <VBox spacing="4">
+                <Label styleClass="home-title" text="Find &amp; Add Friends 🤝" />
+                <Label styleClass="home-subtitle" text="Accept friend requests or search everyone on i-Wish by name." />
+                <Label fx:id="messageLabel" styleClass="fr-error" />
+            </VBox>
+
+            <HBox spacing="24">
+
+                <!-- INCOMING REQUESTS -->
+                <VBox spacing="16" styleClass="panel" prefWidth="420" minWidth="340" HBox.hgrow="ALWAYS">
+                    <HBox alignment="CENTER_LEFT">
+                        <Label styleClass="panel-title" text="Incoming Friend Requests" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="requestsBadge" styleClass="badge" text="0" visible="false" managed="false" />
+                    </HBox>
+
+                    <VBox fx:id="requestsBox" spacing="16" />
+
+                    <VBox fx:id="emptyRequests" alignment="CENTER" spacing="6" visible="false" managed="false" styleClass="fr-empty">
+                        <Label styleClass="fr-empty-icon" text="💌" />
+                        <Label styleClass="fr-name" text="No pending requests right now" />
+                        <Label styleClass="fr-handle" text="You're all caught up! Search to invite more friends." />
+                    </VBox>
+                </VBox>
+
+                <!-- PEOPLE -->
+                <VBox spacing="16" styleClass="panel" prefWidth="560" minWidth="420" HBox.hgrow="ALWAYS">
+                    <TextField fx:id="searchField" promptText="🔍  Search people by name" styleClass="fr-search" />
+
+                    <HBox alignment="CENTER_LEFT">
+                        <Label styleClass="panel-title" text="People on i-Wish" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="peopleCount" styleClass="fr-count" text="" />
+                    </HBox>
+
+                    <VBox fx:id="peopleBox" spacing="12" />
+
+                    <VBox fx:id="emptyPeople" alignment="CENTER" spacing="6" visible="false" managed="false" styleClass="fr-empty">
+                        <Label styleClass="fr-empty-icon" text="🔍" />
+                        <Label styleClass="fr-name" text="No one matched your search" />
+                        <Label styleClass="fr-handle" text="Try a different name or clear the search box." />
+                    </VBox>
+                </VBox>
+
+            </HBox>
+        </VBox>
+    </ScrollPane>
+</HBox>

@@ -66,3 +66,19 @@
 .avatar-green  { -fx-background-color: #51cf66; }
 .avatar-blue   { -fx-background-color: #4dabf7; }
 .avatar-purple { -fx-background-color: #9775fa; }
+.friends-hint {
+    -fx-background-color: #FFEAF1; -fx-text-fill: #D7557A;
+    -fx-background-radius: 14px; -fx-padding: 14 14 14 14;
+    -fx-font-family: "Nunito"; -fx-font-size: 16px; -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.friends-pointer {
+    -fx-font-size: 30px; -fx-text-fill: #D7557A; -fx-cursor: hand;
+}
+
+.stat-number { -fx-font-size: 32px; -fx-text-fill: #2B1B17; }
+.stat-label {
+    -fx-font-family: "Nunito"; -fx-font-size: 11px; -fx-font-weight: bold;
+    -fx-text-fill: #B08A80;
+}

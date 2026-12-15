@@ -124,12 +124,7 @@ import javafx.scene.control.TextField;
 
         boolean valid = true;
         
-        if (email.equals("xxxx")) {
-            CurrentUser.setId(18); // 
-            navigator.navigateTo(NavigationRoutes.HomePage);
-            return;
-        }
-     
+       
         if (email.isEmpty()) {
             showError(
                     emailTextField,

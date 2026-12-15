@@ -143,7 +143,7 @@ public class NavigationManager implements Navigator {
                         return new MyFriendsController(this);
                     }
                 if (controllerClass == FriendWishlistController.class) {
-                    return new FriendWishlistController(this);
+                    return new FriendWishlistController(this, chatRepository, contributionRepository);
                         }
                 try {
                     return controllerClass.getDeclaredConstructor().newInstance();

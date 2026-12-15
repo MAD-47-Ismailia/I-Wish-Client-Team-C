@@ -65,7 +65,8 @@ public class AddWishDialogController implements Initializable {
             gift.getStyleClass().add("card-placeholder");
 
             StackPane card = new StackPane(gift);
-            ProductImage.load(card, product.getImageUrl(), 56);
+//            ProductImage.load(card, product.getImageUrl(), 56);
+             ProductImage.load(card, product.getImageUrl(), 56, 56);
             card.setOnMouseClicked(event -> selectProduct(product));
             galleryPane.getChildren().add(card);
         }

@@ -15,20 +15,25 @@ import com.google.gson.JsonParser;
 import com.teamc.iwish.client.core.ConnectionManager;
 import com.teamc.iwish.client.data.remote.clients.ApiClient;
 import com.teamc.iwish.client.data.remote.clients.ApiResponse;
+import com.teamc.iwish.client.domain.entity.ChatConversation;
+import com.teamc.iwish.client.domain.entity.CurrentUser;
 import com.teamc.iwish.client.domain.entity.User;
+import com.teamc.iwish.client.domain.repository.ChatRepository;
+import com.teamc.iwish.client.domain.repository.ContributionRepository;
+import com.teamc.iwish.client.presentation.controller.components.FriendWishCardController;
 import com.teamc.iwish.client.presentation.navigation.NavigationRoutes;
 import com.teamc.iwish.client.presentation.navigation.Navigator;
+import java.io.IOException;
 import javafx.application.Platform;
+import javafx.concurrent.Task;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.ProgressBar;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
-import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
 public class FriendWishlistController {
@@ -50,11 +55,17 @@ public class FriendWishlistController {
     @FXML private Label emptyText;
 
     private final Navigator navigator;
+    private final ChatRepository chatRepository;
+    private final ContributionRepository contributionRepository;
     private final ApiClient apiClient = new ApiClient(new ConnectionManager());
 
-    public FriendWishlistController(Navigator navigator) {
-        this.navigator = navigator;
-    }
+    public FriendWishlistController(Navigator navigator,
+                                ChatRepository chatRepository,
+                                ContributionRepository contributionRepository) {
+    this.navigator = navigator;
+    this.chatRepository = chatRepository;
+    this.contributionRepository = contributionRepository;
+}
 
     // JavaFX calls this after the FXML is loaded
     @FXML
@@ -100,66 +111,37 @@ public class FriendWishlistController {
     private void showWishes(Iterable<JsonElement> wishes, String firstName) {
         wishGrid.getChildren().clear();
         int index = 0;
-        for (JsonElement wish : wishes) {
-            // 3 cards per row: column = remainder, row = division
-            wishGrid.add(createCard(wish.getAsJsonObject()), index % 3, index / 3);
-            index++;
+        for (JsonElement element : wishes) {
+            try {
+                // 3 cards per row: column = remainder, row = division
+                wishGrid.add(createCard(element.getAsJsonObject()), index % 3, index / 3);
+                index++;
+            } catch (IOException ex) {
+                ex.printStackTrace(); // one broken card does not stop the others
+            }
         }
         if (index == 0) {
             showMessage("No wishes yet", firstName + " hasn't added anything to the wishlist.");
         }
     }
 
-    private VBox createCard(JsonObject wish) {
-        double price = number(wish, "price");
-        double raised = number(wish, "raised");
+    // Builds one card from the shared FriendWishCard.fxml
+    private Parent createCard(JsonObject wish) throws IOException {
+        // The card needs these keys. This page already knows the owner (the friend).
+        wish.addProperty("owner_name", selectedFriend.getFullName());
+        wish.addProperty("owner_id", selectedFriend.getId());
+        wish.addProperty("product_id", wish.get("id").getAsInt());
 
-        Label emoji = new Label("🎁");
-        emoji.getStyleClass().add("gift-emoji");
-        StackPane image = new StackPane(emoji);
-        image.getStyleClass().add("gift-image");
-        image.setMinSize(110, 100);
-        image.setPrefSize(110, 100);
+        FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/com/teamc/iwish/client/components/FriendWishCard.fxml")
+        );
+        Parent card = loader.load();
 
-        Label name = new Label(wish.get("name").getAsString());
-        name.getStyleClass().add("panel-title");
-        name.setWrapText(true);
+        FriendWishCardController controller = loader.getController();
+        controller.setWish(wish, chatRepository, navigator, contributionRepository);
+        javafx.scene.Node added = card.lookup("#addedLabel");
+        if (added != null) { added.setVisible(false); added.setManaged(false); }
 
-        Label priceLabel = new Label(money(price));
-        priceLabel.getStyleClass().add("gift-price");
-
-        ProgressBar progress = new ProgressBar(price > 0 ? Math.min(raised / price, 1) : 0);
-        progress.getStyleClass().add("gift-progress");
-        progress.setMaxWidth(Double.MAX_VALUE);
-        progress.setPrefHeight(8);
-
-        String status;
-        if (raised <= 0) {
-            status = "Nobody has chipped in yet";
-        } else if (raised >= price) {
-            status = "Fully funded 🎉";
-        } else {
-            status = money(raised) + " raised • " + money(price - raised) + " left";
-        }
-        Label statusLabel = new Label(status);
-        statusLabel.getStyleClass().add("panel-text");
-
-        VBox info = new VBox(6, name, priceLabel, progress, statusLabel);
-        info.setAlignment(Pos.CENTER_LEFT);
-        HBox.setHgrow(info, Priority.ALWAYS);
-
-        HBox top = new HBox(16, image, info);
-        top.setAlignment(Pos.CENTER_LEFT);
-
-        Button chipIn = new Button("Chip In For a Gift 🎁");
-        chipIn.getStyleClass().add("add-btn");
-        chipIn.setMaxWidth(Double.MAX_VALUE);
-        chipIn.setPrefHeight(44);
-        chipIn.setDisable(true); // next step: connect to the contribution route
-
-        VBox card = new VBox(16, top, chipIn);
-        card.getStyleClass().add("wish-item");
-        card.setPadding(new Insets(14));
         GridPane.setHgrow(card, Priority.ALWAYS);
         return card;
     }
@@ -170,15 +152,6 @@ public class FriendWishlistController {
         emptyText.setText(text);
         emptyState.setVisible(true);
         emptyState.setManaged(true);
-    }
-
-    private double number(JsonObject wish, String key) {
-        JsonElement value = wish.get(key);
-        return value == null || value.isJsonNull() ? 0 : value.getAsDouble();
-    }
-
-    private String money(double value) {
-        return value == Math.floor(value) ? "$" + (long) value : String.format("$%.2f", value);
     }
 
     private String firstName(String fullName) {
@@ -193,9 +166,42 @@ public class FriendWishlistController {
         }
         return result.toUpperCase();
     }
+    @FXML
+    private void onChat(ActionEvent event) {
+     if (selectedFriend == null) {
+            return;
+        }
+    Button button = (Button) event.getSource();
+    button.setDisable(true);
+
+    int friendId = selectedFriend.getId();
+    int userId = CurrentUser.getId();
+
+    Task<ChatConversation> task = new Task<>() {
+        @Override
+        protected ChatConversation call() throws Exception {
+            return chatRepository.createPrivateChat(userId, friendId, userId);
+        }
+    };
+
+    task.setOnSucceeded(e -> {
+        ChatController.openOnLoad(task.getValue().getId());
+        navigator.navigateTo(NavigationRoutes.ChatPage);
+    });
+
+    task.setOnFailed(e -> {
+        button.setDisable(false);
+        task.getException().printStackTrace();
+    });
+
+    Thread thread = new Thread(task);
+    thread.setDaemon(true);
+    thread.start();
+}
 
     @FXML private void goHome() { go(NavigationRoutes.HomePage); }
     @FXML private void goFriends() { go(NavigationRoutes.FriendsPage); }
+    @FXML private void goMyFriends() { go(NavigationRoutes.MyFriendsPage); }
     @FXML private void goChat() { go(NavigationRoutes.ChatPage); }
     @FXML private void goNotifications() { go(NavigationRoutes.NotificationPage); }
     @FXML private void goProfile() { go(NavigationRoutes.MyProfile); }

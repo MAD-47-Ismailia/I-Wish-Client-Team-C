@@ -10,6 +10,7 @@
   <stylesheets>
     <URL value="@../home/home.css"/>
     <URL value="@../profile/profile.css"/>
+    <URL value="@my-friends.css"/>
     <URL value="@friend-wishlist.css"/>
   </stylesheets>
 
@@ -28,12 +29,12 @@
   </left>
 
   <center>
-    <ScrollPane fitToWidth="true" styleClass="home-scroll">
-      <VBox spacing="20" maxWidth="Infinity">
+    <ScrollPane fitToWidth="true" hbarPolicy="AS_NEEDED" styleClass="home-scroll">
+      <VBox spacing="20" maxWidth="Infinity" minWidth="1570">
         <padding><Insets top="30" right="60" bottom="37" left="40"/></padding>
 
         <!-- Back link -->
-        <Button fx:id="backButton" text="← Back to Friends" styleClass="link-btn" onAction="#goFriends"/>
+        <Button fx:id="backButton" text="← Back to Friends" styleClass="link-btn" onAction="#goMyFriends"/>
 
         <!-- Friend header card -->
         <HBox styleClass="wish-item" alignment="CENTER_LEFT" spacing="24" maxWidth="Infinity">
@@ -43,7 +44,7 @@
             <Label fx:id="nameLabel" text="" styleClass="home-title"/>
             <Label fx:id="usernameLabel" text="" styleClass="panel-text"/>
           </VBox>
-          <Button fx:id="chatButton" text="💬 Secret Squad Chat" disable="true" styleClass="soft-btn" prefHeight="48"/>
+          <Button fx:id="chatButton" text="💬 Private 1-1 Chat" onAction="#onChat" styleClass="soft-btn" prefHeight="64" minWidth="260"/>
         </HBox>
 
         <!-- Section title -->
@@ -56,9 +57,9 @@
         <!-- Wish cards are added by FriendWishlistController -->
         <GridPane fx:id="wishGrid" hgap="22" vgap="22" maxWidth="Infinity">
           <columnConstraints>
-            <ColumnConstraints percentWidth="33.3" minWidth="300" hgrow="ALWAYS"/>
-            <ColumnConstraints percentWidth="33.3" minWidth="300" hgrow="ALWAYS"/>
-            <ColumnConstraints percentWidth="33.3" minWidth="300" hgrow="ALWAYS"/>
+            <ColumnConstraints minWidth="474" prefWidth="474" maxWidth="474" hgrow="NEVER"/>
+            <ColumnConstraints minWidth="474" prefWidth="474" maxWidth="474" hgrow="NEVER"/>
+            <ColumnConstraints minWidth="474" prefWidth="474" maxWidth="474" hgrow="NEVER"/>
           </columnConstraints>
 
         </GridPane>

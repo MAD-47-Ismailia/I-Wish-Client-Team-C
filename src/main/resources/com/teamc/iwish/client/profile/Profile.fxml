@@ -36,23 +36,21 @@
           <Label fx:id="avatarLabel" text="-" styleClass="profile-avatar" layoutX="135" layoutY="31"/>
           <Label fx:id="nameLabel" text="-" styleClass="panel-title" layoutY="189" prefWidth="400" alignment="CENTER"/>
           <Label fx:id="usernameLabel" text="-" styleClass="panel-text" layoutY="231" prefWidth="400" alignment="CENTER"/>
-            <VBox fx:id="friendsStatBox" layoutX="40" layoutY="378" prefWidth="94" alignment="CENTER" spacing="4" onMouseClicked="#goMyFriends">
+            <VBox fx:id="friendsStatBox" layoutX="60" layoutY="378" prefWidth="120" alignment="CENTER" spacing="4" onMouseClicked="#goMyFriends">
             <Label  fx:id="friendsCountLabel" text="-" styleClass="stat-number"/>
-            <Label text="Friends →" styleClass="panel-text"/>
+            <Label text="FRIENDS →" styleClass="stat-label"/>
           </VBox>
-          <VBox layoutX="149" layoutY="378" prefWidth="94" alignment="CENTER" spacing="4">
+          <VBox layoutX="220" layoutY="378" prefWidth="120" alignment="CENTER" spacing="4">
             <Label fx:id="wishCountLabel" text="-" styleClass="stat-number"/>
-            <Label text="My Wishes" styleClass="panel-text"/>
+            <Label text="MY WISHES" styleClass="stat-label"/>
           </VBox>
-          <VBox layoutX="265" layoutY="378" prefWidth="94" alignment="CENTER" spacing="4">
-            <Label text="-" styleClass="stat-number"/>
-            <Label text="Joy Shared" styleClass="panel-text"/>
-          </VBox>
+<Label fx:id="friendsPointer" text="👆" styleClass="friends-pointer" layoutX="104" layoutY="452" onMouseClicked="#goMyFriends"/>
+<Label fx:id="friendsHint" text="Tap Friends to see your friends" styleClass="friends-hint" layoutX="40" layoutY="535" prefWidth="320" alignment="CENTER" onMouseClicked="#goMyFriends"/>
           <Button text="Logout" styleClass="outline-btn" onAction="#logout"
                   layoutX="40" layoutY="663" prefWidth="320" prefHeight="54"/>
         </Pane>
 
-        <VBox HBox.hgrow="ALWAYS">
+        <VBox HBox.hgrow="ALWAYS" minWidth="940">
           <AnchorPane prefHeight="189" minHeight="189">
             <Label text="My Wishlist" styleClass="home-title" layoutY="45"/>
             <Label text="Progress bars show how close your friends are to surprising you!"

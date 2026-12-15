@@ -67,6 +67,8 @@ public class FriendWishCardController implements Initializable {
     private Label raisedLabel;
     @FXML
     private Label leftLabel;
+    @FXML
+    private StackPane itemBox;
 
     private JsonObject wish;
 
@@ -142,11 +144,15 @@ public class FriendWishCardController implements Initializable {
 
         itemPlaceholder.setText("🎁");
 
-        ProductImage.load(
-                (StackPane) itemPlaceholder.getParent(),
-                text("image_url"),
-                100
-        );
+        ProductImage.load((StackPane) itemPlaceholder.getParent(), text("image_url"), 438, 180);
+
+//        String url = text("image_url");
+//        if (!url.isBlank()) {
+//            itemBox.setStyle("-fx-background-image: url('" + url + "');"
+//                    + "-fx-background-size: cover;"
+//                    + "-fx-background-position: center;");
+//            itemPlaceholder.setVisible(false);
+//        }
     }
 
     private String timeAgo(int minutes) {

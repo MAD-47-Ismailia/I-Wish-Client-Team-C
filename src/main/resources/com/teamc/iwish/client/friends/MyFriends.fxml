@@ -10,6 +10,7 @@
   <stylesheets>
     <URL value="@../home/home.css"/>
     <URL value="@../profile/profile.css"/>
+    <URL value="@my-friends.css"/>
   </stylesheets>
 
   <left>

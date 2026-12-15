@@ -67,4 +67,13 @@ public class FriendRepositoryImpl  implements FriendRepository{
         }
     }
     
+        @Override
+    public void removeFriend(int userId, int friendId) {
+        check(apiClient.delete("/friends?userId=" + userId + "&friendId=" + friendId));
+    }
+    @Override
+    public void cancelRequest(int userId, int friendId) {
+        check(apiClient.delete("/friends/requests?userId=" + userId + "&friendId=" + friendId));
+    }
+    
 }

@@ -1,6 +1,7 @@
 package com.teamc.iwish.client.presentation.controller;
 
 import com.teamc.iwish.client.core.ConnectionManager;
+import com.teamc.iwish.client.data.remote.FriendRepositoryImpl;
 import com.teamc.iwish.client.data.remote.clients.ApiClient;
 import com.teamc.iwish.client.data.remote.clients.ApiResponse;
 import com.teamc.iwish.client.data.remote.JsonUtil;
@@ -8,6 +9,7 @@ import com.teamc.iwish.client.data.remote.clients.ApiClient;
 import com.teamc.iwish.client.data.remote.clients.ApiResponse;
 import com.teamc.iwish.client.domain.entity.CurrentUser;
 import com.teamc.iwish.client.domain.entity.User;
+import com.teamc.iwish.client.domain.repository.FriendRepository;
 import com.teamc.iwish.client.presentation.controller.components.AppDialog;
 import com.teamc.iwish.client.presentation.navigation.NavigationRoutes;
 import com.teamc.iwish.client.presentation.navigation.Navigator;
@@ -34,6 +36,7 @@ public class MyFriendsController {
 
 private final ApiClient apiClient = new ApiClient(new ConnectionManager());
 private final Navigator navigator;
+    private final FriendRepository friendRepository = new FriendRepositoryImpl();
 
     public MyFriendsController() { this(null); }
 
@@ -41,6 +44,10 @@ private final Navigator navigator;
 
     @FXML
     private void initialize() {
+        loadFriends();
+    }
+
+    private void loadFriends() {
         int userId = CurrentUser.getId();
         if (userId <= 0) {
             showFriends(List.of());
@@ -100,8 +107,11 @@ private final Navigator navigator;
               go(NavigationRoutes.FriendWishlist);
                     });
 
-        HBox buttons = new HBox(8, viewWishlist, button("Remove", "remove-btn"));
-
+        Button remove = button("Remove", "remove-btn");
+        remove.getStyleClass().add("friend-remove");
+        remove.setOnAction(e -> confirmRemove(friend));
+        
+        HBox buttons = new HBox(8, viewWishlist, remove);
         VBox inner = new VBox(14, top, buttons);
         inner.setPadding(new Insets(16));
         inner.setAlignment(Pos.CENTER_LEFT);
@@ -109,9 +119,40 @@ private final Navigator navigator;
 
         HBox card = new HBox(inner);
         card.getStyleClass().add("wish-item");
+        card.getStyleClass().addAll("friend-card", "tint-" + AVATAR_COLORS[index % AVATAR_COLORS.length].substring(7));
         card.setMaxWidth(Double.MAX_VALUE);
         GridPane.setHgrow(card, Priority.ALWAYS);
         return card;
+    }
+    
+            private void confirmRemove(User friend) {
+        boolean yes = AppDialog.confirm(
+                friendsGrid.getScene().getWindow(),
+                "💔",
+                "Remove " + friend.getFullName() + "?",
+                "You won't see each other's wishes. You can add them again anytime.",
+                "Cancel",
+                "Remove friend",
+                false);
+        if (!yes) return;
+
+        int userId = CurrentUser.getId();
+        Thread thread = new Thread(() -> {
+            try {
+                friendRepository.removeFriend(userId, friend.getId());
+                Platform.runLater(() -> {
+                    loadFriends();
+                    AppDialog.notice(friendsGrid.getScene().getWindow(), "👋", "Friend removed",
+                            friend.getFullName() + " is no longer in your friends list.");
+                });
+            } catch (RuntimeException ex) {
+                String text = ex.getMessage() == null ? "Please try again." : ex.getMessage();
+                Platform.runLater(() -> AppDialog.notice(
+                        friendsGrid.getScene().getWindow(), "😕", "Something went wrong", text));
+            }
+        });
+        thread.setDaemon(true);
+        thread.start();
     }
 
     private Button button(String text, String style) {

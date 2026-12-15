@@ -23,6 +23,7 @@ import java.util.function.Supplier;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -149,7 +150,7 @@ public class FriendsController {
     }
 
     // the button depends on friendship_status (null, pending, accepted, declined)
-    private Button actionButton(UserSearchResult person) {
+    private Node actionButton(UserSearchResult person) {
         if (person.getUsername() == null) {      // requests are sent by username
             Button noName = button("No username", "fr-pending-btn");
             noName.setDisable(true);
@@ -164,7 +165,16 @@ public class FriendsController {
         } else if ("pending".equals(status)) {
             boolean sentByMe = person.getFriendshipSenderId() != null
                     && person.getFriendshipSenderId() == userId;
-            button = button(sentByMe ? "Pending" : "Requested you", "fr-pending-btn");
+            if (sentByMe) {                // keep Pending, and add a Cancel button beside it
+                Button pending = button("Pending", "fr-pending-btn");
+                pending.setMinWidth(114);
+                Button cancelButton = button("Cancel", "fr-decline-btn");
+                cancelButton.setOnAction(e -> cancel(person));
+                HBox both = new HBox(8, pending, cancelButton);
+                both.setAlignment(Pos.CENTER_RIGHT);
+                return both;
+            }
+            button = button("Requested you", "fr-pending-btn");
         } else {                       // no relationship, or declined
             button = button("Add", "fr-add-btn");
             button.setOnAction(e -> add(person));
@@ -185,6 +195,29 @@ public class FriendsController {
             AppDialog.notice(searchField.getScene().getWindow(), "💌", "Request sent!",
                     "Your request is on its way to @" + person.getUsername()
                     + ". We'll let you know when they respond.");
+        });
+    }
+
+    private void cancel(UserSearchResult person) {
+        boolean yes = AppDialog.confirm(
+                searchField.getScene().getWindow(),
+                "↩️",
+                "Cancel request?",
+                "Are you sure you want to cancel your request to @" + person.getUsername()
+                + "? You can send it again anytime.",
+                "Keep it",
+                "Yes, cancel",
+                false);
+        if (!yes) return;
+
+        messageLabel.setText("");
+        background(() -> {
+            friendRepository.cancelRequest(userId, person.getId());
+            return true;
+        }, done -> {
+            loadPeople(searchField.getText());          // the button turns back into Add
+            AppDialog.notice(searchField.getScene().getWindow(), "✅", "Request cancelled",
+                    "Your request to @" + person.getUsername() + " was cancelled.");
         });
     }
 

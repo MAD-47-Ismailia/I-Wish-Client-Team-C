@@ -39,8 +39,11 @@ public class AppDialog {
         try {
             Parent root = FXMLLoader.load(AppDialog.class.getResource(
                     "/com/teamc/iwish/client/components/AppDialog.fxml"));
-            ((Label) root.lookup("#iconLabel")).setText(icon);
-            ((Label) root.lookup("#titleLabel")).setText(title);
+            Label iconLabel = (Label) root.lookup("#iconLabel");
+            iconLabel.setText(icon);
+            if (icon.equals("💔")) {
+                iconLabel.setStyle("-fx-text-fill: #D92D20;");
+}            ((Label) root.lookup("#titleLabel")).setText(title);
             ((Label) root.lookup("#messageLabel")).setText(message);
 
             Button no = (Button) root.lookup("#noButton");

@@ -17,5 +17,9 @@ public class NavigationRoutes {
     public static String NotificationPage = "notification/notification";
     public static String ProfilePage = "profile/Profile";
     public static final String FriendsPage = "friends/Friends";
+    public static final String MyFriendsPage = "friends/MyFriends";
+    public static final String MyProfile = "profile/Profile";
+    public static final String FriendWishlist = "friends/FriendWishlist";
+    
 
 }

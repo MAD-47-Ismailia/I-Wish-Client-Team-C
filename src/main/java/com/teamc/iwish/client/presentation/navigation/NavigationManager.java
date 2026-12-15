@@ -9,8 +9,10 @@ import com.teamc.iwish.client.domain.repository.AuthRepository;
 import com.teamc.iwish.client.domain.repository.ChatRepository;
 import com.teamc.iwish.client.domain.repository.NotificationRepository;
 import com.teamc.iwish.client.domain.repository.WishListRepository;
-import com.teamc.iwish.client.presentation.controller.chat.ChatController;
-import com.teamc.iwish.client.presentation.controller.friends.FriendsController;
+import com.teamc.iwish.client.presentation.controller.ChatController;
+import com.teamc.iwish.client.presentation.controller.FriendWishlistController;
+import com.teamc.iwish.client.presentation.controller.FriendsController;
+import com.teamc.iwish.client.presentation.controller.MyFriendsController;
 import com.teamc.iwish.client.presentation.controller.auth.LoginScreenController;
 import com.teamc.iwish.client.presentation.controller.notification.NotificationController;
 import com.teamc.iwish.client.presentation.controller.profile.ProfileController;
@@ -133,7 +135,12 @@ public class NavigationManager implements Navigator {
                 if (controllerClass == FriendsController.class) {
                     return new FriendsController(this);
                     }       
-
+                if (controllerClass == MyFriendsController.class) {
+                        return new MyFriendsController(this);
+                    }
+                if (controllerClass == FriendWishlistController.class) {
+                    return new FriendWishlistController(this, chatRepository, contributionRepository);
+                        }
                 try {
                     return controllerClass.getDeclaredConstructor().newInstance();
                 } catch (Exception e) {

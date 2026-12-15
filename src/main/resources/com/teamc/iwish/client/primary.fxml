@@ -29,15 +29,6 @@
             <Label styleClass="heading" text="Join the Gift Squad!" />
             <Label styleClass="body-text" text="Pick your vibe, create your profile, and start wishing." />
 
-            <!-- Avatars row -->
-            <HBox alignment="CENTER_LEFT" spacing="12.0">
-               <children>
-                  <Button mnemonicParsing="false" styleClass="text-button" text="🦊" />
-                  <Button mnemonicParsing="false" styleClass="text-button" text="🐼" />
-                  <Button mnemonicParsing="false" styleClass="text-button" text="🦁" />
-                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="44.0" styleClass="btn-secondary" text="Upload from Gallery" HBox.hgrow="ALWAYS" />
-               </children>
-            </HBox>
 
             <!-- Full name + Username side by side -->
             <HBox spacing="20.0">

@@ -201,29 +201,29 @@ public class NotificationController implements Initializable {
         new Alert(Alert.AlertType.ERROR, text).show();
     }
 // كارت المساهم: الهدية اكتملت
-   private HBox buildBuyerCard(String message) {
-    Label icon = new Label("🎉");
-    icon.getStyleClass().add("buyer-icon");
+    private HBox buildBuyerCard(String message) {
+        Label icon = new Label("🎉");
+        icon.getStyleClass().add("buyer-icon");
 
-    Label title = new Label("Gift Goal Completed!");
-    title.getStyleClass().add("notif-title");
+        Label title = new Label("Gift Goal Completed!");
+        title.getStyleClass().add("notif-title");
 
-    Label text = new Label(message);
-    text.getStyleClass().add("notif-message");
-    text.setWrapText(true);
+        Label text = new Label(message);
+        text.getStyleClass().add("notif-message");
+        text.setWrapText(true);
 
-    VBox content = new VBox(6, title, text);
-    HBox.setHgrow(content, Priority.ALWAYS);
+        VBox content = new VBox(6, title, text);
+        HBox.setHgrow(content, Priority.ALWAYS);
 
-    Label badge = new Label("✓ 100% funded");
-    badge.getStyleClass().add("buyer-badge");
-    badge.setMinWidth(Region.USE_PREF_SIZE);
+        Label badge = new Label("✓ 100% funded");
+        badge.getStyleClass().add("buyer-badge");
+        badge.setMinWidth(Region.USE_PREF_SIZE);
 
-    HBox card = new HBox(22, icon, content, badge);
-    card.setAlignment(Pos.CENTER_LEFT);
-    card.getStyleClass().add("buyer-card");
-    return card;
-}
+        HBox card = new HBox(22, icon, content, badge);
+        card.setAlignment(Pos.CENTER_LEFT);
+        card.getStyleClass().add("buyer-card");
+        return card;
+    }
     private void showEmptyMessage(String text) {
         notificationList.getChildren().clear();
         Label label = new Label(text);
@@ -260,5 +260,10 @@ public class NotificationController implements Initializable {
     @FXML
     private void goChat() {
         navigator.navigateTo(NavigationRoutes.ChatPage);
+    }
+
+    @FXML
+    private void goProfile() {
+        navigator.navigateTo(NavigationRoutes.ProfilePage);
     }
 }

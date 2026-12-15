@@ -295,6 +295,15 @@ public class ChatController implements Initializable {
         }
     }
 
+    private String getConversationTitle(ChatConversation conversation) {
+        if (conversation.getName() != null && !conversation.getName().isBlank()) {
+            return conversation.getName();
+        }
+        return conversation.isSecret()
+                ? "Secret chat #" + conversation.getId()
+                : "Private conversation #" + conversation.getId();
+    }
+
     private HBox createConversationItem(ChatConversation conversation) {
 
         boolean isSecret = conversation.isSecret();
@@ -312,9 +321,7 @@ public class ChatController implements Initializable {
         }
 
         avatar.getChildren().add(avatarLabel);
-        String title = isSecret
-                ? "Secret chat #" + conversation.getId()
-                : "Private conversation #" + conversation.getId();
+        String title = getConversationTitle(conversation);
 
         Label nameLabel = new Label(title);
         nameLabel.getStyleClass().add("conv-name");
@@ -360,11 +367,7 @@ public class ChatController implements Initializable {
 
         showChat();
 
-        chatName.setText(
-                conversation.isSecret()
-                        ? "Secret chat #" + conversation.getId()
-                        : "Private conversation #" + conversation.getId()
-        );
+        chatName.setText(getConversationTitle(conversation));
 
         chatSubtitle.setText(
                 conversation.isSecret()

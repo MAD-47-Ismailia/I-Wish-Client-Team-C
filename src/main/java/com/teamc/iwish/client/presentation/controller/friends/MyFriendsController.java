@@ -1,4 +1,4 @@
-package com.teamc.iwish.client.presentation.controller;
+package com.teamc.iwish.client.presentation.controller.friends;
 
 import com.teamc.iwish.client.core.ConnectionManager;
 import com.teamc.iwish.client.data.remote.FriendRepositoryImpl;

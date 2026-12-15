@@ -7,7 +7,7 @@
  *
  * @author compumart stores
  */
-package com.teamc.iwish.client.presentation.controller;
+package com.teamc.iwish.client.presentation.controller.friends;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -20,6 +20,7 @@ import com.teamc.iwish.client.domain.entity.CurrentUser;
 import com.teamc.iwish.client.domain.entity.User;
 import com.teamc.iwish.client.domain.repository.ChatRepository;
 import com.teamc.iwish.client.domain.repository.ContributionRepository;
+import com.teamc.iwish.client.presentation.controller.chat.ChatController;
 import com.teamc.iwish.client.presentation.controller.components.FriendWishCardController;
 import com.teamc.iwish.client.presentation.navigation.NavigationRoutes;
 import com.teamc.iwish.client.presentation.navigation.Navigator;

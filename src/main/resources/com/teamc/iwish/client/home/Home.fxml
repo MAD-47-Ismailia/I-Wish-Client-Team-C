@@ -13,25 +13,14 @@
   </stylesheets>
 
   <left>
-    <VBox styleClass="rail" alignment="TOP_CENTER" spacing="30" prefWidth="120" minWidth="120">
-      <padding><Insets top="28" bottom="60"/></padding>
+    <VBox styleClass="rail" alignment="TOP_CENTER" spacing="14" minWidth="110" prefWidth="110">
+      <padding><Insets top="24" bottom="24"/></padding>
       <Label text="🎁" styleClass="logo"/>
       <Button text="🏠" styleClass="nav-btn, nav-active" onAction="#goHome"/>
-      <StackPane maxWidth="75">
-        <Button text="👥" styleClass="nav-btn" onAction="#goFriends"/>
-        <Label text="2" styleClass="badge" StackPane.alignment="TOP_RIGHT"/>
-      </StackPane>
-      <StackPane maxWidth="75">
-        <Button text="💬" styleClass="nav-btn" onAction="#goChat"/>
-        <Label text="3" styleClass="badge" StackPane.alignment="TOP_RIGHT"/>
-      </StackPane>
-      <StackPane maxWidth="75">
-        <Button text="🔔" styleClass="nav-btn" onAction="#goNotifications"/>
-        <Label text="4" styleClass="badge" StackPane.alignment="TOP_RIGHT"/>
-      </StackPane>
+      <Button text="👥" styleClass="nav-btn" onAction="#goFriends"/>
+      <Button text="💬" styleClass="nav-btn" onAction="#goChat"/>
+      <Button text="🔔" styleClass="nav-btn" onAction="#goNotifications"/>
       <Button text="👤" styleClass="nav-btn" onAction="#goProfile"/>
-      <Region VBox.vgrow="ALWAYS"/>
-      <Label text="MA" styleClass="me"/>
     </VBox>
   </left>
 

@@ -13,16 +13,14 @@
   </stylesheets>
 
   <left>
-    <VBox styleClass="rail" alignment="TOP_CENTER" spacing="30" prefWidth="120" minWidth="120">
-      <padding><Insets top="28" bottom="60"/></padding>
+    <VBox styleClass="rail" alignment="TOP_CENTER" spacing="14" minWidth="110" prefWidth="110">
+      <padding><Insets top="24" bottom="24"/></padding>
       <Label text="🎁" styleClass="logo"/>
       <Button text="🏠" styleClass="nav-btn" onAction="#goHome"/>
       <Button text="👥" styleClass="nav-btn" onAction="#goFriends"/>
       <Button text="💬" styleClass="nav-btn" onAction="#goChat"/>
       <Button text="🔔" styleClass="nav-btn" onAction="#goNotifications"/>
       <Button text="👤" styleClass="nav-btn, nav-active"/>
-      <Region VBox.vgrow="ALWAYS"/>
-      <Label fx:id="railAvatarLabel" text="-" styleClass="me"/>
     </VBox>
   </left>
 

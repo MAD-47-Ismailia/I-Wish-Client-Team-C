@@ -10,7 +10,7 @@ import com.teamc.iwish.client.domain.entity.ContributionResult;
 import com.teamc.iwish.client.domain.entity.CurrentUser;
 import com.teamc.iwish.client.domain.repository.ChatRepository;
 import com.teamc.iwish.client.domain.repository.ContributionRepository;
-import com.teamc.iwish.client.presentation.controller.ChatController;
+import com.teamc.iwish.client.presentation.controller.chat.ChatController;
 import com.teamc.iwish.client.presentation.controller.wishlist.ChipInDialogController;
 import com.teamc.iwish.client.presentation.navigation.NavigationRoutes;
 import com.teamc.iwish.client.presentation.navigation.Navigator;

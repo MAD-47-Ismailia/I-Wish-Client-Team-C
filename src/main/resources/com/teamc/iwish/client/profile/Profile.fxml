@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 
 <BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.teamc.iwish.client.presentation.controller.ProfileController"
+            fx:controller="com.teamc.iwish.client.presentation.controller.profile.ProfileController"
             styleClass="home" prefWidth="1600" prefHeight="1000">
   <stylesheets>
     <URL value="@../home/home.css"/>

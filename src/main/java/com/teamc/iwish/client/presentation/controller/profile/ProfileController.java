@@ -1,4 +1,4 @@
-package com.teamc.iwish.client.presentation.controller;
+package com.teamc.iwish.client.presentation.controller.profile;
 
 import com.teamc.iwish.client.core.ConnectionManager;
 import com.teamc.iwish.client.data.remote.clients.ApiClient;

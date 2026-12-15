@@ -5,7 +5,6 @@
 package com.teamc.iwish.client.presentation.controller.auth;
 
 import com.teamc.iwish.client.domain.Exceptions.AuthException;
-import com.teamc.iwish.client.domain.entity.CurrentUser;
 import com.teamc.iwish.client.domain.repository.AuthRepository;
 import com.teamc.iwish.client.presentation.navigation.NavigationRoutes;
 import com.teamc.iwish.client.presentation.navigation.Navigator;
@@ -16,7 +15,6 @@ import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;

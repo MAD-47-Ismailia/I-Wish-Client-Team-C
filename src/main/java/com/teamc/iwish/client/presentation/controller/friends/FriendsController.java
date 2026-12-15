@@ -7,7 +7,7 @@
  *
  * @author MGamal
  */
-package com.teamc.iwish.client.presentation.controller;
+package com.teamc.iwish.client.presentation.controller.friends;
 
 import com.teamc.iwish.client.data.remote.FriendRepositoryImpl;
 import com.teamc.iwish.client.domain.entity.CurrentUser;

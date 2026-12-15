@@ -11,14 +11,11 @@ package com.teamc.iwish.client.presentation.navigation;
 public class NavigationRoutes {
     public static String login = "loginScreen";
     public static String Signup ="primary";
-    public static String wishlistMain = "wishList/MainPage";
     public static String wishlistDialog = "wishList/AddWishDialog";
     public static String HomePage = "home/Home";
     public static String ChatPage = "chat/chat";
     public static String NotificationPage = "notification/notification";
-
-    public static String ProfilePage = "profile/profile";
-    
+    public static String ProfilePage = "profile/Profile";
     public static final String FriendsPage = "friends/Friends";
     public static final String MyFriendsPage = "friends/MyFriends";
     public static final String MyProfile = "profile/Profile";
